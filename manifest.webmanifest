@@ -1,0 +1,16 @@
+{
+  "name": "دفتري", "short_name": "دفتري", "description": "دفتر شخصي للمواعيد والمهام والمال",
+  "lang": "ar", "dir": "rtl", "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#eef1f8", "theme_color": "#eef1f8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "مصروف جديد", "url": "./?add=out", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "مهمة جديدة", "url": "./?add=task", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "موعد جديد", "url": "./?add=ev", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "بيع جديد", "url": "./?add=sale", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
