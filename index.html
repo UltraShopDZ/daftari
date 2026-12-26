@@ -99,6 +99,7 @@ svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.box .acts{margin-bottom:0}
 .note,.alert{display:flex;gap:12px;align-items:center;border-radius:12px;padding:12px 14px;margin-bottom:16px}
 .note{background:var(--tint)}.note p{font-size:14px;color:var(--soft)}
+.steps{margin:0 0 12px;padding-inline-start:22px}.steps li{margin-bottom:10px;padding-inline-start:4px}.steps b{unicode-bidi:isolate;font-weight:600}
 .alert{background:var(--badbg);color:var(--bad);align-items:flex-start;font-size:15px}
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;padding:1px 9px;border-radius:7px;background:var(--tint);color:var(--main)}
 .chip.bad{background:var(--badbg);color:var(--bad)}.chip.warn{background:var(--warnbg);color:var(--warn)}
@@ -1122,6 +1123,7 @@ function vHome() {
   const tile = (label, v, fn, cls) => h('button', { type: 'button', class: 'tile ' + (cls || ''), onclick: fn }, h('span', {}, label), h('b', {}, M(v)));
   return [
     !st.linked && h('div', { class: 'note' }, ic('cloudoff'), h('div', { class: 'grow' }, h('b', {}, 'بياناتك على هذا الجهاز فقط'), h('p', {}, 'اربطه بحسابك لتظهر على هاتفك وحاسوبك وتصلك التنبيهات.')), btn('go', 'ربط', () => go('set'))),
+    !asApp() && !Store.ls.get('df.app') && h('div', { class: 'note' }, ic('down'), h('div', { class: 'grow' }, h('b', {}, /ios|android/.test(device()) ? 'ثبّت دفتري على هاتفك' : 'ثبّت دفتري على حاسوبك'), h('p', {}, /ios|android/.test(device()) ? 'يفتح من الشاشة الرئيسية مثل أي تطبيق.' : 'يفتح من سطح المكتب في نافذة مستقلة.')), btn('go', 'تثبيت', setupApp), icoBtn('x', 'إخفاء', () => { Store.ls.set('df.app', 1); render(); toast('تجد التثبيت في الإعدادات، تحت المظهر.'); })),
     h('div', { class: 'home' },
       h('div', { class: 'c1' },
         h('section', { class: 'today' }, h('div', { class: 'date' }, h('b', {}, String(+T.slice(8))), h('div', {}, h('h2', {}, Core.DAYS[Core.dow(T)]), h('p', {}, Core.MONTHS[+T.slice(5, 7) - 1] + ' ' + T.slice(0, 4)))),
@@ -1320,7 +1322,7 @@ function vSet() {
       : [h('p', {}, st.key ? 'الرابط الخاص تغيّر، فتوقفت المزامنة على هذا الجهاز. ألصق الرابط الجديد.' : 'ألصق رابطك الخاص مرة واحدة على كل جهاز.'), link, lerr, btn('go', 'ربط هذا الجهاز', doLink)])),
     sec('التنبيهات', null, h('div', { class: 'box' }, !st.linked ? h('p', { class: 'soft' }, 'تعمل بعد ربط الجهاز بحسابك.') : !B.can() ? h('p', { class: 'soft' }, 'هذا المتصفح لا يدعم التنبيهات. افتح الأداة في Chrome أو Edge.') : [swt('تنبيهات على هذا الجهاز', on, (v, el) => act(el, () => v ? B.on() : B.off()), 'فعّلها على الهاتف وعلى الحاسوب'), on && btn('', [ic('bell'), 'إرسال تنبيه تجريبي'], e => act(e.currentTarget, async () => { await B.test(); toast('أُرسل. يصلك خلال ثوانٍ.'); })), info && info.now - info.tick > 1800000 && h('p', { class: 'alert' }, ic('warn'), 'مؤقت التنبيهات في Google متوقف. شغّل setup من محرر Apps Script.')],
       swt('تنبيهات تقويم Google أيضا', !!s.cal, v => save({ cal: v ? 1 : 0 }), 'أوقفها إن اكتفيت بتنبيهات الأداة'), pair(hour.el, urg.el))),
-    sec('المظهر', null, h('div', { class: 'box' }, (() => { const f = F.seg('المظهر', theme.pick, [['', 'حسب الجهاز'], ['light', 'فاتح'], ['dark', 'داكن']], { quiet: 1 }); f.el.addEventListener('input', () => theme.set(f.get())); return f.el; })(), (() => { const f = F.seg('اللون', theme.hue, [['', [h('i', { style: 'background:#2f4fc0' }), 'أزرق']], ['green', [h('i', { style: 'background:#0f8a70' }), 'أخضر']], ['plum', [h('i', { style: 'background:#8e46aa' }), 'بنفسجي']]]); f.el.lastChild.classList.add('hue'); f.el.addEventListener('input', () => theme.color(f.get())); return f.el; })(), install && btn('', [ic('down'), 'تثبيت الأداة على هذا الجهاز'], async () => { install.prompt(); await install.userChoice; install = null; render(); })))),
+    sec('المظهر', null, h('div', { class: 'box' }, (() => { const f = F.seg('المظهر', theme.pick, [['', 'حسب الجهاز'], ['light', 'فاتح'], ['dark', 'داكن']], { quiet: 1 }); f.el.addEventListener('input', () => theme.set(f.get())); return f.el; })(), (() => { const f = F.seg('اللون', theme.hue, [['', [h('i', { style: 'background:#2f4fc0' }), 'أزرق']], ['green', [h('i', { style: 'background:#0f8a70' }), 'أخضر']], ['plum', [h('i', { style: 'background:#8e46aa' }), 'بنفسجي']]]); f.el.lastChild.classList.add('hue'); f.el.addEventListener('input', () => theme.color(f.get())); return f.el; })(), !asApp() && btn('', [ic('down'), 'تثبيت الأداة على هذا الجهاز'], setupApp)))),
   h('div', {},
     sec('النسخ الاحتياطي', null, h('div', { class: 'box' }, st.linked && h('p', { class: 'soft' }, 'تُحفظ نسخة في Google Drive كل أسبوع، ويبقى آخر 8 نسخ.'), infoErr && st.linked && h('p', { class: 'soft sm' }, infoErr),
       info && info.backups.map(b => h('div', { class: 'payrow' }, h('span', { class: 'grow' }, clock(b.at), h('small', {}, Core.count(b.n, 'عنصر واحد', 'عنصران', 'عناصر', 'عنصرا'))), btn('sm', 'استرجاع', e => act(e.currentTarget, async () => restore(await Store.call('backupGet', { id: b.id })))))),
@@ -1339,6 +1341,22 @@ function restore(file) {
 
 /* ───── الهيكل والتنقل ───── */
 let install = null;
+/* التثبيت كتطبيق: نافذة المتصفح نفسها إن سمح بها، وإلا خطوات متصفحك */
+const asApp = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
+const device = () => { const u = navigator.userAgent; return /iPhone|iPad/.test(u) || (/Mac/.test(u) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(u) ? 'android' : / Edg\//.test(u) ? 'edge' : /Firefox\//.test(u) ? 'other' : / Chrome\//.test(u) ? 'chrome' : 'other'; };
+const STEPS = {
+  edge: ['اضغط القائمة ⋯ في أعلى المتصفح.', ['اختر ', 'Apps', ' (التطبيقات).'], ['اختر ', 'Install this site as an app', ' (تثبيت هذا الموقع كتطبيق).'], 'في النافذة التي تظهر بعد التثبيت، اختر إنشاء اختصار على سطح المكتب.'],
+  chrome: ['اضغط القائمة ⋮ في أعلى المتصفح.', ['اختر ', 'Cast, save and share', ' (إرسال وحفظ ومشاركة).'], ['اختر ', 'Install page as app', ' (تثبيت الصفحة كتطبيق).'], 'إن لم يظهر على سطح المكتب، فاسحبه إليه من قائمة ابدأ.'],
+  android: ['اضغط القائمة ⋮ في أعلى المتصفح.', ['اختر ', 'Add to Home screen', ' (إضافة إلى الشاشة الرئيسية).'], ['اختر ', 'Install', ' (تثبيت).']],
+  ios: ['انسخ رابطك الخاص أولا، فستحتاجه بعد التثبيت.', 'افتح الأداة في Safari، ثم اضغط زر المشاركة.', ['اختر ', 'Add to Home Screen', ' (إضافة إلى الشاشة الرئيسية).'], 'افتح دفتري من أيقونتها، وألصق الرابط في الإعدادات.'],
+  other: ['افتح رابطك الخاص في Chrome أو Edge، فهذا المتصفح لا يثبّت المواقع.', 'اضغط زر التثبيت هذا من جديد هناك.'],
+};
+async function setupApp() {
+  if (install) { const e = install; install = null; e.prompt(); await e.userChoice; return; }
+  const dlg = h('dialog', { class: 'small', 'aria-label': 'تثبيت دفتري' });
+  dlg.append(dlgHead(dlg, 'تثبيت دفتري'), h('div', { class: 'db' }, h('ol', { class: 'steps' }, STEPS[device()].map(s => h('li', {}, Array.isArray(s) ? [s[0], h('b', { dir: 'ltr' }, s[1]), s[2]] : s))), h('p', { class: 'soft sm' }, 'إن كان في القائمة «فتح في دفتري» بدل التثبيت، فهو مثبّت على هذا الجهاز من قبل.')));
+  openDlg(dlg);
+}
 const VIEWS = { home: vHome, cal: vCal, tasks: vTasks, money: vMoney, debts: vDebts, shop: vShop, notes: vNotes, set: vSet };
 const PLUS = { cal: () => formEv(null, { date: S.day }), tasks: () => formTask(), money: () => S.money === 'sale' ? formSale() : S.money === 'wal' ? formTx({ kind: 'move' }) : formTx(), debts: () => formDebt({ dir: S.debt }), shop: () => formShop(), notes: () => formNote() };
 const MAIN = ['home', 'cal', 'tasks', 'money'], MORE = ['debts', 'shop', 'notes', 'set'];
@@ -1393,7 +1411,8 @@ async function start() {
   addEventListener('online', () => Store.sync());
   addEventListener('hashchange', () => { if (Store.parseLink(location.hash)) location.reload(); });
 }
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; if (S.page === 'set') render(); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; });
+addEventListener('appinstalled', () => { install = null; Store.ls.set('df.app', 1); toast('ثُبّت دفتري على هذا الجهاز.'); render(); });
 addEventListener('keydown', e => { if (!stack.length && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === '+' || e.code === 'KeyN')) { e.preventDefault(); (PLUS[S.page] || addMenu)(); } });
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(e => console.warn(e));
