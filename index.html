@@ -11,12 +11,12 @@
 <meta name="theme-color" content="#eef1f8">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>
-/* المظهر: فاتح أو داكن أو حسب الجهاز، ولون من ثلاثة. يُطبّق قبل الرسم حتى لا تومض الصفحة. */
-const theme = { sys: matchMedia('(prefers-color-scheme:dark)'), pick: '', hue: '', BAR: { '': ['#eef1f8', '#11141f'], green: ['#edf4f1', '#0e1715'], plum: ['#f5f0f7', '#17111b'] }, dark() { return this.pick ? this.pick === 'dark' : this.sys.matches; },
+/* المظهر: فاتح أو داكن أو حسب الجهاز، ولون من أربعة. يُطبّق قبل الرسم حتى لا تومض الصفحة. */
+const theme = { sys: matchMedia('(prefers-color-scheme:dark)'), pick: '', hue: '', BAR: { '': ['#eef1f8', '#11141f'], green: ['#edf4f1', '#0e1715'], plum: ['#f5f0f7', '#17111b'], red: ['#f8f1f0', '#1a1110'] }, dark() { return this.pick ? this.pick === 'dark' : this.sys.matches; },
   apply() { const d = this.dark(); const e = document.documentElement; e.dataset.theme = d ? 'dark' : 'light'; e.dataset.color = this.hue || 'blue'; document.querySelector('meta[name=theme-color]').content = this.BAR[this.hue][+d]; if (this.show) this.show(); },
   set(p) { this.pick = p; try { if (p) localStorage.setItem('df.theme', p); else localStorage.removeItem('df.theme'); } catch (e) { /* الذاكرة ممنوعة */ } this.apply(); },
   color(c) { this.hue = c; try { if (c) localStorage.setItem('df.color', c); else localStorage.removeItem('df.color'); } catch (e) { /* الذاكرة ممنوعة */ } this.apply(); } };
-try { theme.pick = { light: 'light', dark: 'dark' }[localStorage.getItem('df.theme')] || ''; theme.hue = { green: 'green', plum: 'plum' }[localStorage.getItem('df.color')] || ''; } catch (e) { /* الذاكرة ممنوعة */ }
+try { theme.pick = { light: 'light', dark: 'dark' }[localStorage.getItem('df.theme')] || ''; theme.hue = { green: 'green', plum: 'plum', red: 'red' }[localStorage.getItem('df.color')] || ''; } catch (e) { /* الذاكرة ممنوعة */ }
 theme.sys.addEventListener('change', () => theme.apply()); theme.apply();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,11 +25,13 @@ theme.sys.addEventListener('change', () => theme.apply()); theme.apply();
 /* ورقة دفتر: حبر أزرق، وخط هامش أحمر يفصل الوقت والتاريخ عن النص */
 :root{color-scheme:light;--bg:#eef1f8;--card:#fff;--ink:#1a2138;--soft:#566080;--line:#dde2ee;--rule:#e9edf7;--main:#2f4fc0;--on:#fff;--tint:#e3e9fb;--margin:#e58a97;--bad:#b9243b;--badbg:#fde8eb;--good:#12704a;--goodbg:#e0f3ea;--warn:#8a5200;--warnbg:#fdf0d8;--in:#2f55c8;--out:#d0702a;--shade:rgba(20,28,60,.42);--lift:0 1px 2px rgba(26,33,56,.06)}
 :root[data-theme=dark]{color-scheme:dark;--bg:#11141f;--card:#191d2d;--ink:#e6e9f5;--soft:#a3acc8;--line:#2d3349;--rule:#242a3d;--main:#9db0ff;--on:#111838;--tint:#252d4b;--margin:#94495a;--bad:#ff95a3;--badbg:#3c1f2a;--good:#74d3a4;--goodbg:#17342b;--warn:#f2bd6c;--warnbg:#382b16;--in:#6d8bf5;--out:#cf7a35;--shade:rgba(0,0,0,.6);--lift:none}
-/* لونان آخران للاختيار. ألوان التنبيه والدخل والمصروف ثابتة لأن لها معنى. */
+/* ثلاثة ألوان أخرى للاختيار. ألوان التنبيه والدخل والمصروف ثابتة لأن لها معنى. */
 :root[data-color=green]{--bg:#edf4f1;--ink:#15261f;--soft:#4f665d;--line:#d5e3dd;--rule:#e2eee9;--main:#0f6a58;--tint:#d8eee7}
 :root[data-color=plum]{--bg:#f5f0f7;--ink:#28182e;--soft:#6a5872;--line:#e6dbea;--rule:#f0e8f3;--main:#7b3a93;--tint:#f0e0f6}
+:root[data-color=red]{--bg:#f8f1f0;--ink:#2c1715;--soft:#6f5855;--line:#ecdcda;--rule:#f5e9e7;--main:#b01e16;--tint:#fbe2de}
 :root[data-theme=dark][data-color=green]{--bg:#0e1715;--card:#16221f;--ink:#e2efea;--soft:#9cb5ac;--line:#293a35;--rule:#20302b;--main:#6fd0b8;--on:#07241d;--tint:#1c3d35}
 :root[data-theme=dark][data-color=plum]{--bg:#17111b;--card:#221a28;--ink:#f0e6f4;--soft:#b9a6c2;--line:#3b2e44;--rule:#302538;--main:#d9a5ee;--on:#2f1140;--tint:#432c50}
+:root[data-theme=dark][data-color=red]{--bg:#1a1110;--card:#261a18;--ink:#f6e8e6;--soft:#c4aaa6;--line:#432f2c;--rule:#372522;--main:#ff8a75;--on:#3b0b04;--tint:#54271f}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
@@ -267,7 +269,7 @@ textarea{resize:vertical;display:block}
 @media (min-width:900px){
  body{padding:0 236px 40px 0}
  .nav{inset:0 0 0 auto;width:236px;border:0;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:3px;padding:18px 14px;overflow-y:auto}
- .nav .brand{display:flex;align-items:center;gap:12px;font-size:28px;color:var(--main);padding:0 8px 14px;line-height:1.3}.mark{width:36px;height:36px;stroke:none}[data-color=green] .mark rect{fill:#0f6a58}[data-color=plum] .mark rect{fill:#7b3a93}
+ .nav .brand{display:flex;align-items:center;gap:12px;font-size:28px;color:var(--main);padding:0 8px 14px;line-height:1.3}.mark{width:36px;height:36px;stroke:none}[data-color=green] .mark rect{fill:#0f6a58}[data-color=plum] .mark rect{fill:#7b3a93}[data-color=red] .mark rect{fill:#b01e16}
  .nav button{flex-direction:row;gap:13px;font-size:16px;padding:10px 14px}.nav .only-d{display:flex}.nav .only-m{display:none}
  .nav button[aria-current]{background:var(--tint)}
  .nav .add{position:relative;bottom:auto;inset-inline-end:auto;width:100%;height:48px;border-radius:10px;margin-bottom:12px;box-shadow:none;font-weight:500}.nav .add svg{width:22px;height:22px}.nav .add span{position:static;width:auto;height:auto;clip-path:none}
@@ -278,7 +280,7 @@ textarea{resize:vertical;display:block}
  .p-tasks,.p-debts,.p-shop{max-width:900px!important;margin:0!important}.p-tasks .tabs,.p-money>.tabs,.p-cal>.tabs{max-width:520px}
  .toast{bottom:28px;inset-inline-start:252px}dialog .toast{inset-inline-start:16px}
 }
-@media (max-width:699px){.qd .ct{display:none}.qd .ttl{font-size:15px;line-height:1.45}}
+@media (max-width:699px){.hue button{flex-direction:column;gap:4px;padding:8px 2px}.qd .ct{display:none}.qd .ttl{font-size:15px;line-height:1.45}}
 @media (max-width:380px){.tiles.three .tile b{font-size:14px}.tabs button{padding:4px 9px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -1322,7 +1324,7 @@ function vSet() {
       : [h('p', {}, st.key ? 'الرابط الخاص تغيّر، فتوقفت المزامنة على هذا الجهاز. ألصق الرابط الجديد.' : 'ألصق رابطك الخاص مرة واحدة على كل جهاز.'), link, lerr, btn('go', 'ربط هذا الجهاز', doLink)])),
     sec('التنبيهات', null, h('div', { class: 'box' }, !st.linked ? h('p', { class: 'soft' }, 'تعمل بعد ربط الجهاز بحسابك.') : !B.can() ? h('p', { class: 'soft' }, 'هذا المتصفح لا يدعم التنبيهات. افتح الأداة في Chrome أو Edge.') : [swt('تنبيهات على هذا الجهاز', on, (v, el) => act(el, () => v ? B.on() : B.off()), 'فعّلها على الهاتف وعلى الحاسوب'), on && btn('', [ic('bell'), 'إرسال تنبيه تجريبي'], e => act(e.currentTarget, async () => { await B.test(); toast('أُرسل. يصلك خلال ثوانٍ.'); })), info && info.now - info.tick > 1800000 && h('p', { class: 'alert' }, ic('warn'), 'مؤقت التنبيهات في Google متوقف. شغّل setup من محرر Apps Script.')],
       swt('تنبيهات تقويم Google أيضا', !!s.cal, v => save({ cal: v ? 1 : 0 }), 'أوقفها إن اكتفيت بتنبيهات الأداة'), pair(hour.el, urg.el))),
-    sec('المظهر', null, h('div', { class: 'box' }, (() => { const f = F.seg('المظهر', theme.pick, [['', 'حسب الجهاز'], ['light', 'فاتح'], ['dark', 'داكن']], { quiet: 1 }); f.el.addEventListener('input', () => theme.set(f.get())); return f.el; })(), (() => { const f = F.seg('اللون', theme.hue, [['', [h('i', { style: 'background:#2f4fc0' }), 'أزرق']], ['green', [h('i', { style: 'background:#0f8a70' }), 'أخضر']], ['plum', [h('i', { style: 'background:#8e46aa' }), 'بنفسجي']]]); f.el.lastChild.classList.add('hue'); f.el.addEventListener('input', () => theme.color(f.get())); return f.el; })(), !asApp() && btn('', [ic('down'), 'تثبيت الأداة على هذا الجهاز'], setupApp)))),
+    sec('المظهر', null, h('div', { class: 'box' }, (() => { const f = F.seg('المظهر', theme.pick, [['', 'حسب الجهاز'], ['light', 'فاتح'], ['dark', 'داكن']], { quiet: 1 }); f.el.addEventListener('input', () => theme.set(f.get())); return f.el; })(), (() => { const f = F.seg('اللون', theme.hue, [['', [h('i', { style: 'background:#2f4fc0' }), 'أزرق']], ['green', [h('i', { style: 'background:#0f8a70' }), 'أخضر']], ['plum', [h('i', { style: 'background:#8e46aa' }), 'بنفسجي']], ['red', [h('i', { style: 'background:#d0342a' }), 'أحمر']]]); f.el.lastChild.classList.add('hue'); f.el.addEventListener('input', () => theme.color(f.get())); return f.el; })(), !asApp() && btn('', [ic('down'), 'تثبيت الأداة على هذا الجهاز'], setupApp)))),
   h('div', {},
     sec('النسخ الاحتياطي', null, h('div', { class: 'box' }, st.linked && h('p', { class: 'soft' }, 'تُحفظ نسخة في Google Drive كل أسبوع، ويبقى آخر 8 نسخ.'), infoErr && st.linked && h('p', { class: 'soft sm' }, infoErr),
       info && info.backups.map(b => h('div', { class: 'payrow' }, h('span', { class: 'grow' }, clock(b.at), h('small', {}, Core.count(b.n, 'عنصر واحد', 'عنصران', 'عناصر', 'عنصرا'))), btn('sm', 'استرجاع', e => act(e.currentTarget, async () => restore(await Store.call('backupGet', { id: b.id })))))),
