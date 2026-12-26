@@ -188,6 +188,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{font-weight:500;colo
 .side.in b{color:var(--good)}.side.out b{color:var(--bad)}.side[aria-pressed=true]{border-color:var(--main)}.side[aria-pressed=true] span{color:var(--ink);font-weight:500}
 .sum{border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;background:var(--goodbg);margin-bottom:16px}.sum.neg{background:var(--badbg)}
 .sum b{font-size:22px;font-weight:600}.sum small{width:100%}
+.tip2{margin:-4px 0 10px}.db .box+h3,.db h3.gap{margin:18px 0 8px}.log{border:1px solid var(--line);border-radius:12px;overflow:hidden}.log .t{flex-direction:column;align-items:flex-end;justify-content:center}.log .t small{color:var(--soft);white-space:nowrap}
 .payrow{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--rule);margin-top:0!important;padding:4px 0}.payrow small{display:block;color:var(--soft)}
 .line{display:flex;gap:12px;align-items:flex-start;padding:5px 0}.line svg{color:var(--soft);margin-top:2px}.line.bad svg{color:inherit}
 
@@ -423,25 +424,28 @@ const Core = (() => {
   /**
    * يعيد الحركات كلها بترتيبها ويحسب رصيد كل محفظة ومتوسط سعر شرائها بالدينار.
    * ترتيب اليوم الواحد كما سُجّل، إلا إن لم يكفِ الرصيد فيُقدَّم شحن اليوم نفسه. وإن خرج من العملة أكثر مما فيها قُدّر الناقص بآخر سعر معروف.
+   * logs: حركات كل محفظة بترتيب حسابها، ومع كل حركة سجلها ومقدارها والرصيد بعدها.
    */
   function book(g) {
-    const rates = g.set.rates, W = {}, moves = [], costs = {}, vals = {}, gains = {};
-    g.wallet.forEach(w => { const q = +w.open || 0, r = w.cur === 'DZD' ? 1 : +w.rate || rates[w.cur] || 1; W[w.id] = { id: w.id, cur: w.cur, qty: q, val: q * r, last: r, used: 0 }; });
-    const get = id => W[id] || null;
-    const into = (w, q, v) => {
+    const rates = g.set.rates, W = {}, moves = [], costs = {}, vals = {}, gains = {}, logs = {}; let now = null;
+    g.wallet.forEach(w => { const q = +w.open || 0, r = w.cur === 'DZD' ? 1 : +w.rate || rates[w.cur] || 1; W[w.id] = { id: w.id, cur: w.cur, qty: q, val: q * r, last: r, used: 0 }; logs[w.id] = []; });
+    const get = id => W[id] || null, six = n => Math.round(n * 1e6) / 1e6 || 0;
+    const log = (w, q) => { if (q) logs[w.id].push({ r: now.r, d: now.d, q: six(q), bal: w.cur === 'DZD' ? r2(w.qty) : six(w.qty) }); };
+    const into = (w, q, v) => { add2(w, q, v); log(w, q); }, from = (w, q) => { const c = take(w, q); log(w, -q); return c; };
+    const add2 = (w, q, v) => {
       w.used++; if (w.cur === 'DZD') { w.qty += q; w.val = w.qty; return; }
       const n = w.qty + q, rate = q ? v / q : w.last;
       w.val = w.qty >= 0 ? w.val + v : n * (n > 0 ? rate : w.last);
       w.qty = n; if (q) w.last = n > 1e-9 ? w.val / n : rate;
     };
-    const from = (w, q) => {
+    const take = (w, q) => {
       w.used++; if (w.cur === 'DZD') { w.qty -= q; w.val = w.qty; return q; }
       const have = Math.max(0, w.qty), avg = have > 1e-9 ? w.val / have : w.last, part = Math.min(have, q), cost = part * avg + (q - part) * w.last;
       w.last = avg; w.qty -= q; if (Math.abs(w.qty) < 1e-9) w.qty = 0;
       w.val = w.qty * avg; return cost;
     };
     /* plus: المحفظة التي يدخلها المال. minus وq: التي يخرج منها ومقداره */
-    const push = (r, date, plus, minus, q, fn) => moves.push({ d: date || '', plus: plus, minus: minus, q: +q || 0, c: r.c || 0, fn: fn });
+    const push = (r, date, plus, minus, q, fn) => moves.push({ r: r, d: date || '', plus: plus, minus: minus, q: +q || 0, c: r.c || 0, fn: fn });
     const curOf = id => (W[id] || { cur: 'DZD' }).cur, worth = (q, cur, rate) => cur === 'DZD' ? q : q * (+rate || rates[cur] || 1);
 
     g.tx.forEach(x => {
@@ -474,14 +478,14 @@ const Core = (() => {
       push(p, p.date, x.dir === 'in' && p.w, x.dir === 'out' && p.w, q, () => { if (x.dir === 'in') into(w, q, worth(+p.amount, x.cur || 'DZD', x.rate)); else from(w, q); });
     });
     moves.sort((a, b) => a.d.localeCompare(b.d) || a.c - b.c);
-    const run = m => { if (!m.ok) { m.ok = 1; m.fn(); } };
+    const run = m => { if (!m.ok) { m.ok = 1; now = m; m.fn(); } };
     moves.forEach((m, i) => {
       const w = m.minus && !m.ok && get(m.minus);
       if (w && w.cur !== 'DZD') for (let j = i + 1; j < moves.length && moves[j].d === m.d && w.qty < m.q; j++) if (moves[j].plus === m.minus) run(moves[j]);
       run(m);
     });
     Object.keys(W).forEach(id => { const w = W[id]; w.qty = w.cur === 'DZD' ? r2(w.qty) : Math.round(w.qty * 1e6) / 1e6; w.avg = w.cur === 'DZD' ? 1 : r2(w.qty > 0 ? w.val / w.qty : w.last); w.val = r2(w.val); });
-    return { wallets: W, costs: costs, vals: vals, gains: gains, debts: debts(g) };
+    return { wallets: W, costs: costs, vals: vals, gains: gains, logs: logs, debts: debts(g) };
   }
   /** السلف المسجلة، ومعها ما بقي على الزبائن من المبيعات. */
   function debts(g) {
@@ -747,6 +751,8 @@ function closeDlg(dlg, force) {
   dlg.close(); dlg.remove(); if (dlg.after) dlg.after();
   return true;
 }
+/** إعادة رسم نافذة مفتوحة، مع إبقاء شريط الرسالة والتراجع إن كان فيها. */
+const redraw = (dlg, ...kids) => { const t = $('toast'), mine = t.parentNode === dlg; fill(dlg, ...kids, mine && t); };
 const dlgHead = (dlg, title, extra) => h('div', { class: 'dh' }, h('h2', {}, title), extra, icoBtn('x', 'إغلاق', () => closeDlg(dlg)));
 /** سؤال قصير: كل زر [النص، الشكل، الفعل]. */
 function ask(text, acts, more) {
@@ -996,12 +1002,13 @@ function formSale(r, sell) {
 /* ───── سلفة أو دين ───── */
 function formDebt(r) {
   const old = r && r.id ? r : null, { g } = D(), s = g.set; r = Object.assign({ dir: 'in', cur: 'DZD', date: today(), w: old ? '' : s.w }, r);
-  const dir = F.seg('الاتجاه', r.dir, [['in', 'لي عنده'], ['out', 'عليّ له']], { quiet: 1 }), who = F.pick('الشخص', r.who, people(), { 'data-first': !old }), amt = F.num('المبلغ', r.amount), cur = F.sel('العملة', r.cur, CUR_OPTS), rate = F.num('سعر الصرف', r.rate), w = F.sel('', r.w || '', []), date = F.date('التاريخ', r.date), due = F.date('أجل التسديد (اختياري)', r.due), note = F.text('ملاحظة', r.note);
-  let want = r.w || '';
+  const dir = F.seg('الاتجاه', r.dir, [['in', 'لي عنده'], ['out', 'عليّ له']], { quiet: 1 }), who = F.pick('الشخص', r.who, people(), { 'data-first': !old }), amt = F.num('المبلغ', r.amount), cur = F.sel('العملة', r.cur, CUR_OPTS), rate = F.num('سعر الصرف', r.rate), w = F.sel('', r.w || '', []), date = F.date('التاريخ', r.date), due = F.date('أجل التسديد (اختياري)', r.due), note = F.text('ملاحظة', r.note), past = h('small', { class: 'hint' });
+  w.el.append(past); let want = r.w || '';
   w.input.addEventListener('input', () => { want = w.get(); }); // قبل أن يعيد upd بناء القائمة
   return form(old ? 'تعديل الدين' : 'سلفة أو دين', dlg => ({
     body: [dir.el, who.el, pair(amt.el, cur.el), rate.el, w.el, pair(date.el, due.el), note.el],
-    upd() { const c = cur.get(); show(rate, c !== 'DZD'); rate.input.placeholder = String(s.rates[c] || ''); w.opts([...wOpts(r.w, x => x.cur === c).filter(x => curOf(x[0]) === c), ['', 'دين قديم، لا تغيّر أرصدتي']]); w.set(curOf(want) === c || !want ? want : ''); if (w.input.selectedIndex < 0) w.input.selectedIndex = w.input.options.length - 1; w.el.firstChild.textContent = dir.get() === 'in' ? 'خرج المال من' : 'دخل المال إلى'; },
+    upd() { const c = cur.get(); show(rate, c !== 'DZD'); rate.input.placeholder = String(s.rates[c] || ''); w.opts([...wOpts(r.w, x => x.cur === c).filter(x => curOf(x[0]) === c), ['', 'دين قديم، لا تغيّر أرصدتي']]); w.set(curOf(want) === c || !want ? want : ''); if (w.input.selectedIndex < 0) w.input.selectedIndex = w.input.options.length - 1; w.el.firstChild.textContent = dir.get() === 'in' ? 'خرج المال من' : 'دخل المال إلى';
+      past.textContent = w.get() && date.get() && date.get() < today() ? 'تاريخه قديم. إن كان هذا المال محسوبا في رصيد المحفظة من قبل، فاختر «دين قديم» حتى لا يُحسب مرتين.' : ''; },
     save() {
       const o = { t: 'debt', dir: dir.get(), who: need(who.get(), 'اكتب اسم الشخص.'), amount: needNum(amt, 'اكتب المبلغ.'), cur: cur.get(), rate: cur.get() === 'DZD' ? '' : rate.get() || s.rates[cur.get()], w: w.get(), date: need(date.get(), 'اختر التاريخ.'), due: due.get(), note: note.get() };
       return [old ? 'حُفظ التعديل.' : o.dir === 'in' ? 'سُجّل لك عند ' + o.who + '.' : 'سُجّل عليك لـ ' + o.who + '.', upsert(old, o)];
@@ -1015,14 +1022,14 @@ function openDebt(id) {
   const draw = () => {
     const d = D().b.debts.find(x => x.id === id); if (!d) return closeDlg(dlg, true);
     const pct = Math.min(100, Math.round(d.paid / d.amount * 100));
-    fill(dlg, dlgHead(dlg, d.who), h('div', { class: 'db' },
+    redraw(dlg, dlgHead(dlg, d.who), h('div', { class: 'db' },
       h('div', { class: 'sum ' + (d.dir === 'in' ? 'pos' : 'neg') }, h('span', {}, d.open ? (d.dir === 'in' ? 'بقي لك عنده' : 'بقي عليك له') : 'سُدّد كله'), h('b', {}, M(Math.max(0, d.left), d.cur)), h('small', {}, 'من أصل ' + M(d.amount, d.cur) + (d.cur !== 'DZD' && d.open ? '، نحو ' + M(d.dz) : ''))),
       h('div', { class: 'meter', role: 'img', 'aria-label': 'سُدّد ' + pct + '%' }, h('i', { style: 'width:' + pct + '%' })),
       h('p', { class: 'line' }, ic('cal'), h('span', {}, 'منذ ' + Core.dayAr(d.date, true))), d.due && h('p', { class: 'line' + (d.late ? ' bad' : '') }, ic('clock'), h('span', {}, 'الأجل ' + Core.dayAr(d.due, true) + (d.late ? '، تأخر ' + Core.count(Core.gap(d.due, today()), 'يوما واحدا', 'يومين', 'أيام', 'يوما') : ''))), d.note && h('p', { class: 'pre' }, d.note),
       d.pays.length > 0 && h('h3', {}, 'التسديدات'), d.pays.map(p => h('div', { class: 'payrow' }, h('span', { class: 'grow' }, Core.dayAr(p.date), h('small', {}, wName(p.w) || 'خارج المحافظ')), h('b', {}, M(p.amount, d.cur)), icoBtn('trash', 'حذف التسديد', () => { const undo = Store.remove([p.id]); draw(); toast('حُذف التسديد.', () => { undo(); if (dlg.isConnected) draw(); }); })))),
     h('div', { class: 'df' }, d.open && btn('go grow', 'تسجيل تسديد', () => { formPay(d).after = () => { if (dlg.isConnected) draw(); }; }), btn(d.open ? '' : 'grow', d.sale ? 'عملية البيع' : 'تعديل', () => { const f = d.sale ? formSale(d.sale) : formDebt(d.rec); f.after = () => { if (dlg.isConnected) draw(); }; })));
   };
-  openDlg(dlg); draw();
+  openDlg(dlg); draw(); return dlg;
 }
 function formPay(d) {
   const s = D().g.set, amt = F.num('المبلغ (' + Core.CURS[d.cur] + ')', d.left, { 'data-first': true }), w = F.sel(d.dir === 'in' ? 'دخل المال إلى' : 'خرج المال من', d.cur === 'DZD' ? s.w : (walletsOf(x => x.cur === d.cur)[0] || {}).id, [...wOpts(), ['', 'لا تغيّر أرصدتي']]), wamt = F.num('المبلغ في المحفظة'), date = F.date('التاريخ', today()); let typed = false;
@@ -1036,6 +1043,41 @@ function formPay(d) {
 }
 
 /* ───── محفظة ───── */
+/** وصف حركة في محفظة: مصدرها ونوعها وما يفتحها. */
+function moveInfo(e) {
+  const { g, b } = D(), r = e.r, plus = e.q > 0, said = (...l) => l.filter(Boolean).join('، ');
+  if (r.t === 'tx' && r.kind === 'move') {
+    const other = plus ? r.w : r.w2, c = curOf(r.w), c2 = curOf(r.w2), dz = c === 'DZD' ? r.amount / r.amount2 : c2 === 'DZD' ? r.amount2 / r.amount : 0;
+    return { k: 'move', icon: 'swap', title: (plus ? 'تحويل من ' : 'تحويل إلى ') + (wName(other) || 'محفظة محذوفة'), sub: said(c !== c2 && (plus ? 'مقابل ' + M(r.amount, c) : 'وصل ' + M(r.amount2, c2)), c !== c2 && dz > 0 && 'بسعر ' + Core.num(dz), r.note), open: () => formTx(r) };
+  }
+  if (r.t === 'tx') return { k: r.kind, icon: r.kind, title: r.note || r.cat || (plus ? 'دخل' : 'مصروف'), sub: said(plus ? 'دخل' : 'مصروف', r.note && r.cat, r.scope === 'biz' && 'تجارة'), open: () => formTx(r) };
+  if (r.t === 'sale') return plus ? { k: 'sale', icon: 'tag', title: 'بيع ' + r.item, sub: said('ثمن دفعه ' + (r.who || 'الزبون'), +r.paid < +r.price && 'من أصل ' + M(r.price)), open: () => formSale(r) } : { k: 'buy', icon: 'tag', title: 'شراء ' + r.item, sub: r.sold ? 'تكلفة ما بعته' : 'بضاعة لم تُبع بعد', open: () => formSale(r) };
+  if (r.t === 'debt') return { k: 'debt', icon: 'debt', title: (plus ? 'سلفة من ' : 'سلفة إلى ') + r.who, sub: said(plus ? 'دين عليك' : 'دين لك', r.note), open: () => openDebt(r.id) };
+  const d = b.debts.find(x => x.id === r.debt); return { k: 'debt', icon: 'debt', title: (plus ? 'تسديد من ' : 'تسديد إلى ') + (d ? d.who : ''), sub: d && d.sale ? 'باقي بيع ' + d.sale.item : plus ? 'من دين لك' : 'من دين عليك', open: () => openDebt(r.debt) };
+}
+const FROM = [['in', 'دخل'], ['sale', 'أموال من البيع'], ['debt', 'سلف وتسديدات'], ['move', 'تحويلات بين المحافظ'], ['buy', 'شراء ما تبيعه'], ['out', 'مصروف']];
+/** كيف حُسب رصيد المحفظة: الرصيد الأول، ثم مجموع كل مصدر، ثم كل حركة بتاريخها والرصيد بعدها. */
+function openWallet(id) {
+  const dlg = h('dialog', { 'aria-label': 'سجل المحفظة' }), slash = d => d.replace(/-/g, '/'); let seen = '', max = 60;
+  dlg.draw = force => {
+    const { g, b } = D(), w = g.wallet.find(x => x.id === id); if (!w) return closeDlg(dlg, true);
+    const now = JSON.stringify([w, b.logs[id], b.wallets[id], g.debt.map(d => d.who), g.wallet.map(x => x.name), max]); if (now === seen && !force) return; seen = now;
+    const v = b.wallets[id], c = w.cur, log = b.logs[id].map(e => Object.assign({ i: moveInfo(e) }, e)).reverse(), at = (dlg.querySelector('.db') || {}).scrollTop || 0, T = today();
+    const kv = (t, el, cls) => h('div', { class: 'kv ' + (cls || '') }, h('span', { class: 'grow' }, t), el), by = FROM.map(([k, t]) => { const l = log.filter(e => e.i.k === k); return l.length > 0 && kv(t + (l.length > 1 ? ' (' + l.length + ')' : ''), signed(l.reduce((a, e) => a + e.q, 0), c)); });
+    const row = e => h('button', { type: 'button', class: 'ln', onclick: () => e.i.open() }, h('span', { class: 'm' }, dm(e.d), e.d.slice(0, 4) !== T.slice(0, 4) && h('small', {}, e.d.slice(0, 4))),
+      h('span', { class: 'b' }, h('span', { class: 'ttl' }, e.i.title), h('span', { class: 'sub2' }, e.i.sub), e.r.c > 1e12 && Core.iso(e.r.c) !== e.d && h('span', { class: 'sub2' }, 'كتبتها هنا يوم ' + slash(Core.iso(e.r.c)))), h('span', { class: 't' }, signed(e.q, c), h('small', {}, 'صار ' + M(e.bal, c))));
+    const first = +w.open || 0, base = h('button', { type: 'button', class: 'ln', onclick: () => formWallet(w) }, h('span', { class: 'm' }, ic('money')), h('span', { class: 'b' }, h('span', { class: 'ttl' }, 'الرصيد الأول'), h('span', { class: 'sub2' }, 'كتبته أنت في بيانات المحفظة' + (w.at > 1e12 ? '، آخر تعديل لها ' + slash(Core.iso(w.at)) : ''))), h('span', { class: 't' }, h('b', { class: 'amt' }, M(first, c))));
+    redraw(dlg, dlgHead(dlg, w.name), h('div', { class: 'db' },
+      h('div', { class: 'sum ' + (v.qty < 0 ? 'neg' : 'pos') }, h('span', {}, 'الرصيد الآن'), h('b', {}, M(v.qty, c)), c !== 'DZD' && h('small', {}, '= ' + M(v.val) + '، بمتوسط سعر ' + Core.num(v.avg))),
+      h('h3', { class: 'gap' }, 'كيف حُسب'), h('div', { class: 'box' }, kv('الرصيد الأول', h('b', {}, M(first, c))), by, kv('الرصيد الآن', h('b', {}, M(v.qty, c)), 'tot')),
+      h('h3', { class: 'gap' }, 'كل الحركات'), !log.length && h('p', { class: 'soft sm' }, first ? 'لم يدخل إليها ولم يخرج منها شيء بعد. رصيدها هو ما كتبته أول مرة.' : 'لا حركات بعد.'),
+      (log.length > 0 || first !== 0) && h('div', { class: 'log' }, log.slice(0, max).map(row), log.length <= max && first !== 0 && base), log.length > max && btn('wide', 'عرض حركات أقدم (' + (log.length - max) + ')', () => { max += 100; dlg.draw(); }),
+      log.length > 0 && h('p', { class: 'foot soft sm' }, 'اضغط على أي حركة لتفتحها أو تعدّلها.')),
+    h('div', { class: 'df' }, btn('grow', 'تعديل المحفظة', () => formWallet(w)), btn('grow', [ic('swap'), 'تحويل'], () => formTx({ kind: 'move', w: id, w2: c === 'DZD' ? '' : g.set.bw }))));
+    dlg.querySelector('.db').scrollTop = at;
+  };
+  openDlg(dlg); dlg.draw(); return dlg;
+}
 function formWallet(r) {
   const old = r || null, used = old && D().b.wallets[old.id].used > 0; r = r || { cur: 'DZD', open: 0 };
   const name = F.text('الاسم', r.name, { 'data-first': !old, placeholder: 'مثال: Binance' }), cur = F.sel('العملة', r.cur, CUR_OPTS), open = F.num('الرصيد الأول', r.open || 0), rate = F.num('سعر شرائه', r.rate), arch = F.sw('إخفاء من القوائم', r.arch, 'يبقى رصيدها وتاريخها');
@@ -1215,7 +1257,7 @@ function matrix(open, T, s) {
 
 /* ───── المال ───── */
 const monthBar = () => h('div', { class: 'mv' }, icoBtn('prev', 'الشهر السابق', () => set({ month: Core.addMonths(S.month + '-01', -1).slice(0, 7) })), h('h2', { 'aria-live': 'polite' }, Core.MONTHS[+S.month.slice(5) - 1] + ' ' + S.month.slice(0, 4)), icoBtn('next', 'الشهر التالي', () => set({ month: Core.addMonths(S.month + '-01', 1).slice(0, 7) })), S.month !== today().slice(0, 7) && btn('sm', 'هذا الشهر', () => set({ month: today().slice(0, 7) })));
-const signed = n => h('b', { class: 'amt ' + (n < 0 ? 'neg' : n > 0 ? 'pos' : '') }, n > 0 ? M(n).replace('\u2066', '\u2066+') : M(n));
+const signed = (n, cur) => h('b', { class: 'amt ' + (n < 0 ? 'neg' : n > 0 ? 'pos' : '') }, n > 0 ? M(n, cur).replace('\u2066', '\u2066+') : M(n, cur));
 function vMoney() { return [tabs('أقسام المال', 'money', [['sum', 'الملخص'], ['tx', 'العمليات'], ['sale', 'البيع'], ['wal', 'المحافظ']]), ...({ sum: mSum, tx: mTx, sale: mSale, wal: mWal }[S.money])()]; }
 function mSum() {
   const { g, b } = D(), at = m => Core.stats(g, b, m + '-01', m + '-31'), s = at(S.month), W = Core.wealth(g, b), pick = x => S.scope ? x[S.scope] : x, v = pick(s);
@@ -1265,11 +1307,11 @@ function mSale() {
     sold.length ? sheet(sold.map(x => line(dm(x.date), [h('span', { class: 'ttl' }, x.item), h('span', { class: 'sub2' }, [x.who, 'بيع بـ ' + M(x.price), 'كلّف ' + cost(x)].filter(Boolean).join('، ')), left[x.id] && left[x.id].open && h('span', { class: 'chip warn' }, 'بقي ' + M(left[x.id].left))], signed(Core.r2(x.price - b.costs[x.id])), () => formSale(x)))) : empty('لا مبيعات في هذا الشهر.')];
 }
 function mWal() {
-  const { g, b } = D(), W = Core.wealth(g, b), row = w => { const v = b.wallets[w.id]; return h('button', { type: 'button', class: 'wal' + (v.qty < 0 ? ' neg' : ''), onclick: () => formWallet(w) }, h('span', {}, w.name), h('b', {}, M(v.qty, v.cur)), h('small', {}, v.cur === 'DZD' ? '\u00a0' : '= ' + M(v.val) + '، بمتوسط ' + Core.num(v.avg))); };
+  const { g, b } = D(), W = Core.wealth(g, b), row = w => { const v = b.wallets[w.id]; return h('button', { type: 'button', class: 'wal' + (v.qty < 0 ? ' neg' : ''), onclick: () => openWallet(w.id) }, h('span', {}, w.name), h('b', {}, M(v.qty, v.cur)), h('small', {}, v.cur === 'DZD' ? '\u00a0' : '= ' + M(v.val) + '، بمتوسط ' + Core.num(v.avg))); };
   const live = g.wallet.filter(w => !w.arch), old = g.wallet.filter(w => w.arch), rt = c => F.num(c, g.set.rates[c], { 'aria-label': 'سعر ' + c }), R = ['USDT', 'USD', 'EUR'].map(c => [c, rt(c)]);
   R.forEach(([c, f]) => f.input.addEventListener('change', () => { const v = f.get(); if (!(v > 0)) return f.set(g.set.rates[c]); const s = D().g.set; if (v !== s.rates[c]) toast('حُفظ سعر ' + c + '.', upsert(s, { rates: Object.assign({}, s.rates, { [c]: v }) })); }));
   return [h('div', { class: 'hero' }, h('span', {}, 'مجموع المحافظ'), h('b', { class: W.wallets < 0 ? 'bad' : '' }, M(W.wallets))), h('div', { class: 'acts' }, btn('go', [ic('swap'), 'تحويل أو شحن عملة'], () => formTx({ kind: 'move' })), btn('', [ic('plus'), 'محفظة'], () => formWallet())),
-    h('div', { class: 'wals' }, live.map(row)), old.length > 0 && h('details', {}, h('summary', {}, 'محافظ مخفية (' + old.length + ')'), h('div', { class: 'wals' }, old.map(row))),
+    h('p', { class: 'soft sm tip2' }, 'اضغط على محفظة لترى من أين جاء رصيدها.'), h('div', { class: 'wals' }, live.map(row)), old.length > 0 && h('details', {}, h('summary', {}, 'محافظ مخفية (' + old.length + ')'), h('div', { class: 'wals' }, old.map(row))),
     sec('سعر الصرف المعتاد', null, h('div', { class: 'box' }, h('div', { class: 'pair three' }, R.map(x => x[1].el)), h('p', { class: 'soft sm' }, 'يُستعمل حين لا تكتب سعرا. أما العملات التي شحنتها فتُحسب بمتوسط سعر شرائها الفعلي.')))];
 }
 
@@ -1393,6 +1435,7 @@ function render() {
   const a = document.activeElement; if (S.page === 'set' && a && a.closest('#view') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && shown === 'set') { frame(); return; } // لا نمسح ما يُكتب
   frame(); $('view').className = 'p-' + S.page;
   try { fill($('view'), ...[VIEWS[S.page]()].flat(9).filter(Boolean)); } catch (e) { console.error(e); fill($('view'), h('div', { class: 'empty' }, h('p', {}, 'تعذر عرض هذه الصفحة: ' + e.message), btn('', 'الرئيسية', () => go('home')))); }
+  stack.forEach(d => d.draw && d.draw());
   shown = S.page; document.title = S.page === 'home' ? APP : PAGES[S.page][0] + ' · ' + APP;
 }
 theme.show = () => { if (shown) render(); };
