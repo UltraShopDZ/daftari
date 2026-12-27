@@ -1167,7 +1167,7 @@ function vHome() {
   const tile = (label, v, fn, cls) => h('button', { type: 'button', class: 'tile ' + (cls || ''), onclick: fn }, h('span', {}, label), h('b', {}, M(v)));
   return [
     !st.linked && h('div', { class: 'note' }, ic('cloudoff'), h('div', { class: 'grow' }, h('b', {}, 'بياناتك على هذا الجهاز فقط'), h('p', {}, 'اربطه بحسابك لتظهر على هاتفك وحاسوبك وتصلك التنبيهات.')), btn('go', 'ربط', () => go('set'))),
-    !asApp() && !Store.ls.get('df.app') && h('div', { class: 'note' }, ic('down'), h('div', { class: 'grow' }, h('b', {}, /ios|android/.test(device()) ? 'ثبّت دفتري على هاتفك' : 'ثبّت دفتري على حاسوبك'), h('p', {}, /ios|android/.test(device()) ? 'يفتح من الشاشة الرئيسية مثل أي تطبيق.' : 'يفتح من سطح المكتب في نافذة مستقلة.')), btn('go', 'تثبيت', setupApp), icoBtn('x', 'إخفاء', () => { Store.ls.set('df.app', 1); render(); toast('تجد التثبيت في الإعدادات، تحت المظهر.'); })),
+    !asApp() && !Store.ls.get('df.inst') && h('div', { class: 'note' }, ic('down'), h('div', { class: 'grow' }, h('b', {}, /ios|android/.test(device()) ? 'ثبّت دفتري على هاتفك' : 'ثبّت دفتري على حاسوبك'), h('p', {}, /ios|android/.test(device()) ? 'يفتح من الشاشة الرئيسية مثل أي تطبيق.' : 'يفتح من سطح المكتب في نافذة مستقلة.')), btn('go', 'تثبيت', setupApp), icoBtn('x', 'إخفاء', () => { Store.ls.set('df.inst', 1); render(); toast('تجد التثبيت في الإعدادات، تحت المظهر.'); })),
     h('div', { class: 'home' },
       h('div', { class: 'c1' },
         h('section', { class: 'today' }, h('div', { class: 'date' }, h('b', {}, String(+T.slice(8))), h('div', {}, h('h2', {}, Core.DAYS[Core.dow(T)]), h('p', {}, Core.MONTHS[+T.slice(5, 7) - 1] + ' ' + T.slice(0, 4)))),
@@ -1457,7 +1457,7 @@ async function start() {
   addEventListener('hashchange', () => { if (Store.parseLink(location.hash)) location.reload(); });
 }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; });
-addEventListener('appinstalled', () => { install = null; Store.ls.set('df.app', 1); toast('ثُبّت دفتري على هذا الجهاز.'); render(); });
+addEventListener('appinstalled', () => { install = null; Store.ls.set('df.inst', 1); toast('ثُبّت دفتري على هذا الجهاز.'); render(); });
 addEventListener('keydown', e => { if (!stack.length && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === '+' || e.code === 'KeyN')) { e.preventDefault(); (PLUS[S.page] || addMenu)(); } });
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(e => console.warn(e));

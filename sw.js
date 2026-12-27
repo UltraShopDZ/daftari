@@ -1,5 +1,5 @@
 /* يفتح دفتري دون اتصال، ويعرض التنبيهات. */
-const V = 'df-76851f318b', FONTS = 'df-fonts', PUSH = 'df-push';
+const V = 'df-b539d4df08', FONTS = 'df-fonts', PUSH = 'df-push';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 /* رزنامة على العنوان نفسه، فلا نمس إلا مخازن دفتري */
