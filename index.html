@@ -20,7 +20,7 @@ try { theme.pick = { light: 'light', dark: 'dark' }[localStorage.getItem('df.the
 theme.sys.addEventListener('change', () => theme.apply()); theme.apply();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" crossorigin media="print" onload="this.media='all'">
 <style>
 /* ورقة دفتر: حبر أزرق، وخط هامش أحمر يفصل الوقت والتاريخ عن النص */
 :root{color-scheme:light;--bg:#eef1f8;--card:#fff;--ink:#1a2138;--soft:#566080;--line:#dde2ee;--rule:#e9edf7;--main:#2f4fc0;--on:#fff;--tint:#e3e9fb;--margin:#e58a97;--bad:#b9243b;--badbg:#fde8eb;--good:#12704a;--goodbg:#e0f3ea;--warn:#8a5200;--warnbg:#fdf0d8;--in:#2f55c8;--out:#d0702a;--shade:rgba(20,28,60,.42);--lift:0 1px 2px rgba(26,33,56,.06)}
@@ -93,6 +93,7 @@ svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:
 .sec+.mv{margin-top:22px}
 .mv h2{min-width:132px;text-align:center;font-size:18px}.mv .btn{margin-inline-start:auto}
 .search{width:100%;margin:0 0 14px}
+.boot{text-align:center;color:var(--soft);padding:40vh 0 0;animation:boot 0s .7s both}@keyframes boot{from{visibility:hidden}to{visibility:visible}}
 .empty{text-align:center;padding:52px 16px;color:var(--soft)}.empty .btn{margin-top:14px}
 .blank{color:var(--soft);padding:14px 16px}
 .foot{margin-top:18px;text-align:center}
@@ -389,7 +390,7 @@ p.lead:has(>svg){display:flex;align-items:center;gap:8px;font-weight:600}p.lead>
 <template id="logo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f4fc0"/><path d="M12 22h28M12 34h28M12 46h28" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path d="M47 10v44" stroke="#ff8a97" stroke-width="3.500" stroke-linecap="round"/><path d="M14 33l9 9 17-22" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
 <nav id="nav" class="nav" aria-label="الأقسام"></nav>
 <header id="top" class="top"></header>
-<main id="view"></main>
+<main id="view"><p class="boot">يفتح دفتري…</p></main>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>تحتاج هذه الأداة إلى JavaScript.</noscript>
 <script>
@@ -864,11 +865,16 @@ const Store = (() => {
 
   const wrap = q => new Promise((ok, no) => { q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
   async function open() {
-    try {
+    const load = async () => {
       const q = indexedDB.open('daftari', 1);
       q.onupgradeneeded = () => { q.result.createObjectStore('rec', { keyPath: 'id' }); q.result.createObjectStore('kv'); };
-      db = await wrap(q);
-      const t = db.transaction(['rec', 'kv']), [rows, m] = await Promise.all([wrap(t.objectStore('rec').getAll()), wrap(t.objectStore('kv').get('meta'))]);
+      const d = await wrap(q), t = d.transaction(['rec', 'kv']); return [d, ...await Promise.all([wrap(t.objectStore('rec').getAll()), wrap(t.objectStore('kv').get('meta'))])];
+    };
+    try {
+      /* قد لا يرد مخزن الهاتف على الطلب الأول أبدا، فنعيد الطلب. ولا نفتح دفترا فارغا مكان بياناتك. */
+      const tries = []; let got = null;
+      while (!got) { const p = load(); p.catch(() => {}); tries.push(p); got = await Promise.race(tries.length < 5 ? [...tries, new Promise(ok => setTimeout(ok, 2000))] : tries); }
+      const [d, rows, m] = got; db = d;
       rows.forEach(x => mem.set(x.id, x)); if (m) meta = m;
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     } catch (e) { console.warn(e); broken = true; }
@@ -1274,7 +1280,13 @@ const walletsOf = f => D().g.wallet.filter(w => !w.arch && (!f || f(w)));
 const wName = id => { const w = D().g.wallet.find(x => x.id === id); return w ? w.name : ''; };
 const curOf = id => { const w = D().b.wallets[id]; return w ? w.cur : 'DZD'; };
 /** المحفظة المستعملة تبقى في القائمة ولو أُخفيت. */
-const wOpts = (keep, f) => D().g.wallet.filter(w => (!w.arch && (!f || f(w))) || w.id === keep).map(w => [w.id, w.name + (w.cur !== 'DZD' && !w.name.includes(w.cur) ? ' (' + w.cur + ')' : '')]);
+const wOpts = (keep, f) => D().g.wallet.filter(w => (!w.arch && (!f || f(w))) || w.id === keep).map(w => [w.id, w.name + '\u200f: ' + M(D().b.wallets[w.id].qty, w.cur)]);
+/** كم يصير في المحفظة بعد الحفظ. l: [[المحفظة، ما يدخلها أو يخرج منها بالسالب]]، وold العملية قبل تعديلها حتى لا تُحسب مرتين. */
+function walLine(el, l, old) {
+  const was = id => !old ? 0 : (old.w === id ? (old.kind === 'in' ? 1 : -1) * (+old.amount || 0) : 0) + (old.kind === 'move' && old.w2 === id ? +old.amount2 || 0 : 0);
+  const out = l.filter(([id, q]) => id && q).map(([id, q]) => { const w = D().b.wallets[id], left = Math.round((w.qty - was(id) + q) * 1e6) / 1e6, n = '«' + wName(id) + '»'; return q > 0 ? 'يصير في ' + n + ' ' + M(left, w.cur) : left < 0 ? { bad: 'رصيد ' + n + ' لا يكفي، ينقصه ' + M(-left, w.cur) } : 'يبقى في ' + n + ' ' + M(left, w.cur); });
+  const bad = out.some(x => x.bad); el.hidden = !out.length; el.className = 'room' + (bad ? ' bad' : ''); fill(el, ic(bad ? 'warn' : 'money'), h('span', {}, out.map((x, i) => [i ? '، و' : '', x.bad || x])));
+}
 const CUR_OPTS = Object.keys(Core.CURS).map(k => [k, k === 'DZD' ? 'دينار' : k]);
 const people = () => { const { g } = D(); return g.debt.map(d => d.who).concat(g.sale.map(s => s.who)); };
 const REP_OPTS = [['', 'لا يتكرر'], ...Object.entries(Core.REPS)];
@@ -1365,7 +1377,7 @@ function toggleTask(k) {
 function formTx(r) {
   const old = r && r.id ? r : null, { g, b } = D(), s = g.set; r = Object.assign({ kind: 'out', date: today(), scope: 'me' }, r);
   const kind = F.seg('النوع', r.kind, [['out', 'مصروف', 'out'], ['in', 'دخل', 'in'], ['move', 'تحويل أو شحن عملة', 'swap']], { quiet: 1 });
-  const amt = F.num('المبلغ', r.kind === 'move' ? '' : r.amount, { 'data-first': !old && r.kind !== 'move' }), w = F.sel('المحفظة', r.w || s.w, wOpts(r.w)), rate = F.num('سعر الصرف', r.rate), catO = F.cat('التصنيف', r.kind === 'out' ? r.cat : '', 'catOut'), catI = F.cat('التصنيف', r.kind === 'in' ? r.cat : '', 'catIn'), scope = F.seg('القسم', r.scope || 'me', [['me', 'شخصي', 'user'], ['biz', 'تجارة', 'work']]), date = F.date('التاريخ', r.date), note = F.text('ملاحظة', r.note), room = h('p', { class: 'room', hidden: true }), again = F.sw('يتكرر كل شهر', false, 'يُضاف إلى مصاريفك الثابتة، فتسجله لاحقا بضغطة');
+  const amt = F.num('المبلغ', r.kind === 'move' ? '' : r.amount, { 'data-first': !old && r.kind !== 'move' }), w = F.sel('المحفظة', r.w || s.w, wOpts(r.w)), rate = F.num('سعر الصرف', r.rate), catO = F.cat('التصنيف', r.kind === 'out' ? r.cat : '', 'catOut'), catI = F.cat('التصنيف', r.kind === 'in' ? r.cat : '', 'catIn'), scope = F.seg('القسم', r.scope || 'me', [['me', 'شخصي', 'user'], ['biz', 'تجارة', 'work']]), date = F.date('التاريخ', r.date), note = F.text('ملاحظة', r.note), room = h('p', { class: 'room', hidden: true }), wl = h('p', { class: 'room', hidden: true, 'aria-live': 'polite' }), ml = h('p', { class: 'room', hidden: true, 'aria-live': 'polite' }), again = F.sw('يتكرر كل شهر', false, 'يُضاف إلى مصاريفك الثابتة، فتسجله لاحقا بضغطة');
   /* التحويل: من محفظة إلى أخرى، وإن اختلفت العملة فالكمية × السعر = المبلغ */
   const mw = F.sel('من', r.kind === 'move' ? r.w : s.w, wOpts(r.w)), mw2 = F.sel('إلى', r.w2 || (walletsOf(x => x.cur !== 'DZD')[0] || {}).id || s.bw, wOpts(r.w2)), dzFrom = () => curOf(mw.get()) === 'DZD', dzTo = () => curOf(mw2.get()) === 'DZD', mixed = () => dzFrom() !== dzTo();
   const a0 = r.kind === 'move' ? [r.amount, r.amount2] : ['', ''], fz = r.kind === 'move' && curOf(r.w) !== 'DZD' && curOf(r.w2) === 'DZD';
@@ -1374,17 +1386,19 @@ function formTx(r) {
   qty.input.addEventListener('input', () => { const q = qty.get(), x = mrate.get() || s.rates[foreign()]; if (q) { if (!mrate.get()) mrate.set(x); total.set(Core.r2(q * x)); } });
   mrate.input.addEventListener('input', () => { const q = qty.get(), x = mrate.get(); if (q && x) total.set(Core.r2(q * x)); });
   total.input.addEventListener('input', () => { const q = qty.get(), t = total.get(); if (q && t) mrate.set(Math.round(t / q * 1e4) / 1e4); });
-  const plain = h('div', {}, amt.el, w.el, rate.el, catO.el, room, catI.el, scope.el, !old && !r.fix && !r.nid && again.el), move = h('div', {}, pair(mw.el, mw2.el), qty.el, pair(mrate.el, total.el), m1.el, m2.el);
+  const plain = h('div', {}, amt.el, w.el, wl, rate.el, catO.el, room, catI.el, scope.el, !old && !r.fix && !r.nid && again.el), move = h('div', {}, mw.el, mw2.el, qty.el, pair(mrate.el, total.el), m1.el, m2.el, ml);
   return form(old ? 'تعديل العملية' : 'عملية جديدة', dlg => ({
     body: [fromNote(r), kind.el, plain, move, date.el, note.el],
     upd() {
       const k = kind.get(), c = curOf(w.get()); show(plain, k !== 'move'); show(move, k === 'move'); show(catO, k === 'out'); show(catI, k === 'in'); show(again, k === 'out'); show(rate, k === 'in' && c !== 'DZD');
       amt.label('المبلغ (' + Core.CURS[c] + ')'); rate.input.placeholder = String(s.rates[c] || ''); amt.hint.textContent = c !== 'DZD' && amt.get() > 0 ? '= ' + M(amt.get() * (k === 'in' ? rate.get() || s.rates[c] : b.wallets[w.get()].avg)) : '';
+      walLine(wl, [[w.get(), amt.get() > 0 ? (k === 'in' ? 1 : -1) * amt.get() : 0]], old);
       const R = k === 'out' && scope.get() === 'me' && date.get() ? budRoom(catO.get(), date.get().slice(0, 7), old) : null; room.hidden = !R;
       if (R) { const left = Core.r2(R.left - (amt.get() || 0) * (c === 'DZD' ? 1 : b.wallets[w.get()].avg)); room.className = 'room' + (left < 0 ? ' bad' : ''); fill(room, ic(partIcon(R)), left < 0 ? 'يتجاوز «' + R.name + '» بـ' + M(-left) : 'يبقى في «' + R.name + '» ' + M(left)); }
       if (k !== 'move') return;
       const x = mixed(), f = foreign(), two = !x && curOf(mw.get()) !== curOf(mw2.get()); show(qty, x); show(mrate, x); show(total, x); show(m1, !x); show(m2, two); qty.label('الكمية (' + f + ')'); mrate.input.placeholder = String(s.rates[f] || ''); m1.label('المبلغ (' + Core.CURS[curOf(mw.get())] + ')'); m2.label('المبلغ الذي وصل (' + Core.CURS[curOf(mw2.get())] + ')');
       const wf = b.wallets[mw.get()]; total.hint.textContent = x && !dzFrom() && qty.get() && total.get() ? 'ربح الصرف ' + M(total.get() - qty.get() * wf.avg) : '';
+      const mout = x ? (dzFrom() ? total : qty) : m1, min = x ? (dzFrom() ? qty : total) : two ? m2 : m1, ok = mw.get() !== mw2.get(); walLine(ml, [[mw.get(), ok && mout.get() > 0 ? -mout.get() : 0], [mw2.get(), ok && min.get() > 0 ? min.get() : 0]], old);
     },
     save() {
       const k = kind.get(), o = { t: 'tx', kind: k, date: date.get(), note: note.get() }; need(Core.isDate(o.date), 'اختر تاريخا صحيحا.');
@@ -1413,7 +1427,7 @@ function formSale(r, sell) {
   const auto = () => cw.get() ? b.wallets[cw.get()].avg : s.rates[cur.get()] || 1, costDz = () => same() ? b.costs[old.id] : Core.r2((cost.get() || 0) * (cc() === 'DZD' ? 1 : rate.get() || auto()));
   const box = h('div', { class: 'sub' }, pair(price.el, date.el), full.el, pair(paid.el, due.el), pw.el, who.el);
   return form(old && !sell ? 'تعديل البيع' : 'بيع جديد', dlg => ({
-    body: [item.el, pair(cost.el, cw.el), pair(cur.el, rate.el), sold.el, pair(n.el, bdate.el), box, res, note.el],
+    body: [item.el, cost.el, cw.el, pair(cur.el, rate.el), sold.el, pair(n.el, bdate.el), box, res, note.el],
     upd() {
       const c = cc(), on = sold.get(), part = !full.get(); show(cur, !cw.get()); show(rate, c !== 'DZD'); cost.label('التكلفة (' + Core.CURS[c] + ')'); rate.input.placeholder = String(auto()); cost.hint.textContent = c !== 'DZD' && cost.get() > 0 ? '= ' + M(costDz()) : '';
       show(box, on); show(n, !on && !old); show(bdate, !on); show(paid, part); show(due, part); pw.el.hidden = part && !(paid.get() > 0);
@@ -1592,9 +1606,9 @@ function formShopMany(r) {
 }
 function buyShop(x) {
   if (x.done) { const tx = D().g.tx.filter(k => k.shop === x.id), undo = Store.save([Object.assign({}, x, { done: '', real: '' }), ...tx.map(k => ({ id: k.id, t: 'tx', c: k.c, del: 1 }))]); return toast(tx.length ? 'عاد إلى القائمة، وحُذف مصروفه.' : 'عاد إلى القائمة.', undo); }
-  const s = D().g.set, real = F.num('كم دفعت؟ (دج)', shopSum(x) || '', { 'data-first': true }), log = F.sw('سجّله في المصروف', Store.ls.get('df.shoplog') !== 0), w = F.sel('المحفظة', s.w, wOpts('', k => k.cur === 'DZD'));
+  const s = D().g.set, real = F.num('كم دفعت؟ (دج)', shopSum(x) || '', { 'data-first': true }), log = F.sw('سجّله في المصروف', Store.ls.get('df.shoplog') !== 0), w = F.sel('المحفظة', s.w, wOpts('', k => k.cur === 'DZD')), wl = h('p', { class: 'room', hidden: true, 'aria-live': 'polite' });
   form('اشتريت: ' + x.title, () => ({
-    body: [real.el, log.el, w.el], ok: 'تم الشراء', upd() { show(w, log.get()); },
+    body: [real.el, log.el, w.el, wl], ok: 'تم الشراء', upd() { show(w, log.get()); walLine(wl, [[w.get(), log.get() && real.get() > 0 ? -real.get() : 0]]); },
     save() { const p = log.get() ? needNum(real, 'اكتب كم دفعت، أو أوقف التسجيل في المصروف.') : real.get(); need(!Number.isNaN(p), 'المبلغ غير صحيح.'); Store.ls.set('df.shoplog', log.get() ? 1 : 0); const id = x.id; return ['تم شراء ' + x.title + '.', Store.save([Object.assign({}, x, { done: Date.now(), real: p }), log.get() && { t: 'tx', kind: 'out', amount: p, w: w.get(), cat: x.cat === 'بقالة' ? 'طعام' : 'مصروف آخر', scope: 'me', date: today(), note: x.title, shop: id }].filter(Boolean))]; },
   }));
 }
@@ -1750,7 +1764,7 @@ function formFix(r) {
   const old = r && r.id ? r : null, s = D().g.set, was = old && Core.fixes(D().g, today()).find(x => x.id === old.id), next = was && was.now ? was.now.date : today(); r = Object.assign({ w: s.w, scope: 'me' }, r);
   const name = F.pick('المصروف', r.name, ['الكراء', 'الأنترنت', 'الكهرباء والغاز', 'الماء', 'الهاتف', 'النقل المدرسي', 'اشتراك'], { 'data-first': !old, placeholder: 'مثال: الأنترنت' }), amt = F.num('المبلغ', r.amount, { placeholder: 'اختياري' }), every = F.sel('التكرار', String(r.every || 1), Object.entries(Core.EVERY)), date = F.date('موعد الدفع القادم', next), w = F.sel('المحفظة', fixW(r), wOpts(r.w)), cat = F.cat('التصنيف', r.cat, 'catOut'), scope = F.seg('القسم', r.scope, [['me', 'شخصي', 'user'], ['biz', 'تجارة', 'work']]), rem = F.sw('ذكّرني يوم الدفع', r.rem !== '0'), off = F.sw('متوقف', !!r.off, 'يبقى ما سجلته منه');
   return form(old ? 'تعديل المصروف الثابت' : 'مصروف ثابت', dlg => ({
-    body: [name.el, pair(amt.el, w.el), pair(every.el, date.el), cat.el, scope.el, rem.el, old && off.el],
+    body: [name.el, amt.el, w.el, pair(every.el, date.el), cat.el, scope.el, rem.el, old && off.el],
     upd() { amt.label('المبلغ (' + Core.CURS[curOf(w.get())] + ')'); amt.hint.textContent = amt.get() > 0 ? '' : 'اتركه فارغا إن كان يتغير كل مرة، كفاتورة الكهرباء.'; show(date, !off.get()); },
     save() {
       const a = amt.get(), d = date.get(), stop = !!(old && off.get()); need(name.get(), 'اكتب اسم المصروف.'); need(!Number.isNaN(a) && !(a < 0), 'المبلغ غير صحيح.'); need(stop || d, 'اختر موعد الدفع القادم.');
@@ -2830,7 +2844,7 @@ function vSet() {
     sec('المزامنة مع حسابك', null, h('div', { class: 'box' }, st.linked && !st.key ? [
       h('p', { class: 'line' }, ic(st.err || st.off ? 'cloudoff' : 'cloud'), h('span', { class: 'grow' }, st.err || (st.off ? 'دون إنترنت الآن. ' : '') + (st.wait ? Core.count(st.wait, 'تغيير واحد ينتظر', 'تغييران ينتظران', 'تغييرات تنتظر', 'تغييرا ينتظر') + ' الرفع.' : 'كل بياناتك محفوظة في Google.') + (st.last ? ' آخر مزامنة ' + clock(st.last) + '.' : ''))),
       h('div', { class: 'acts' }, btn('', [ic('sync'), 'مزامنة الآن'], () => Store.sync()), info && h('a', { class: 'btn', href: info.sheet, target: '_blank', rel: 'noopener' }, 'فتح جدول Google'))]
-      : [h('p', {}, st.key ? 'الرابط الخاص تغيّر، فتوقفت المزامنة على هذا الجهاز. ألصق الرابط الجديد.' : 'ألصق رابطك الخاص مرة واحدة على كل جهاز.'), link, lerr, btn('go', 'ربط هذا الجهاز', doLink)])),
+      : [h('p', {}, st.key ? 'الرابط الخاص تغيّر، فتوقفت المزامنة على هذا الجهاز. ألصق الرابط الجديد.' : 'ألصق رابطك الخاص مرة واحدة على كل جهاز.'), link, lerr, btn('go', 'ربط هذا الجهاز', doLink)], Offline.ok != null && h('p', { class: 'line' }, ic(Offline.ok ? 'check' : 'warn'), h('span', { class: 'grow' }, Offline.ok ? 'دفتري محفوظ على هذا الجهاز، ويفتح دون إنترنت.' : 'لم يُحفظ دفتري على هذا الجهاز بعد، فلن يفتح دون إنترنت.')), Offline.ok === false && 'serviceWorker' in navigator && btn('', [ic('down'), 'احفظه الآن'], e => act(e.currentTarget, async () => { if (!await Offline.keep()) throw new Error('لم يُحفظ. تأكد من الاتصال ثم أعد المحاولة.'); toast('حُفظ. يفتح الآن دون إنترنت.'); })))),
     sec('التنبيهات', null, h('div', { class: 'box' }, !st.linked ? h('p', { class: 'soft' }, 'تعمل بعد ربط الجهاز بحسابك.') : !B.can() ? h('p', { class: 'soft' }, 'هذا المتصفح لا يدعم التنبيهات. افتح الأداة في Chrome أو Edge.') : [swt('تنبيهات على هذا الجهاز', on, (v, el) => act(el, () => v ? B.on() : B.off()), 'فعّلها على الهاتف وعلى الحاسوب'), on && btn('', [ic('bell'), 'إرسال تنبيه تجريبي'], e => act(e.currentTarget, async () => { await B.test(); toast('أُرسل. يصلك خلال ثوانٍ.'); })), info && info.now - info.tick > 1800000 && h('p', { class: 'alert' }, ic('warn'), 'مؤقت التنبيهات في Google متوقف. شغّل setup من محرر Apps Script.')],
       swt('تنبيهات تقويم Google أيضا', !!s.cal, v => save({ cal: v ? 1 : 0 }), 'أوقفها إن اكتفيت بتنبيهات الأداة'), pair(hour.el, urg.el), h('div', {}, pair(wd.el, wh.el), linkBtn('اعرض ملخص هذا الأسبوع', () => openWeek())))),
     sec('المظهر', null, h('div', { class: 'box' }, (() => { const f = F.seg('المظهر', theme.pick, [['', 'حسب الجهاز', 'laptop'], ['light', 'فاتح', 'sun'], ['dark', 'داكن', 'moon']], { quiet: 1 }); f.el.addEventListener('input', () => theme.set(f.get())); return f.el; })(), (() => { const f = F.seg('اللون', theme.hue, [['', [h('i', { style: 'background:#2f4fc0' }), 'أزرق']], ['green', [h('i', { style: 'background:#0f8a70' }), 'أخضر']], ['plum', [h('i', { style: 'background:#8e46aa' }), 'بنفسجي']], ['red', [h('i', { style: 'background:#d0342a' }), 'أحمر']]]); f.el.lastChild.classList.add('hue'); f.el.addEventListener('input', () => theme.color(f.get())); return f.el; })(), !asApp() && btn('', [ic('down'), 'تثبيت الأداة على هذا الجهاز'], setupApp)))),
@@ -2862,6 +2876,16 @@ const STEPS = {
   ios: ['انسخ رابطك الخاص أولا، فستحتاجه بعد التثبيت.', 'افتح الأداة في Safari، ثم اضغط زر المشاركة.', ['اختر ', 'Add to Home Screen', ' (إضافة إلى الشاشة الرئيسية).'], 'افتح دفتري من أيقونتها، وألصق الرابط في الإعدادات.'],
   other: ['افتح رابطك الخاص في Chrome أو Edge، فهذا المتصفح لا يثبّت المواقع.', 'اضغط زر التثبيت هذا من جديد هناك.'],
 };
+/* النسخة المحفوظة التي يفتح بها دفتري دون إنترنت */
+const Offline = {
+  ok: null,
+  async look() { try { this.ok = !!(navigator.serviceWorker && (await navigator.serviceWorker.getRegistration() || {}).active && await caches.match('./')); } catch (e) { this.ok = false; } if (S.page === 'set') render(); return this.ok; },
+  async keep() {
+    const wait = f => new Promise(ok => { f(ok); setTimeout(ok, 20000); }), r = await navigator.serviceWorker.register('sw.js');
+    await wait(ok => r.update().then(ok, ok)); const n = r.installing || r.waiting; if (n) await wait(ok => { n.onstatechange = () => { if (/^(activated|redundant)$/.test(n.state)) ok(); }; });
+    const w = (await Store.bell.reg()).active; await wait(ok => { const ch = new MessageChannel(); ch.port1.onmessage = ok; w.postMessage({ keep: 1 }, [ch.port2]); }); return this.look();
+  },
+};
 async function setupApp() {
   if (install) { const e = install; install = null; e.prompt(); await e.userChoice; return; }
   const dlg = h('dialog', { class: 'small', 'aria-label': 'تثبيت دفتري' });
@@ -2874,7 +2898,7 @@ const MAIN = ['home', 'cal', 'tasks', 'money'], MORE = ['plan', 'ideas', 'debts'
 function go(p, quiet) {
   if (p === S.page) { scrollTo(0, 0); return render(); }
   if (!quiet) { const s = { p }; if (pushed) { history.replaceState(s, ''); pushed = false; } else if (S.page === 'home') history.pushState(s, ''); else history.replaceState(s, ''); } // زر الرجوع يعود إلى الرئيسية
-  if (p === 'set') { info = null; infoErr = ''; }
+  if (p === 'set') { info = null; infoErr = ''; Offline.look(); }
   S.page = p; S.q = S.nq = ''; S.pick = null; render(); scrollTo(0, 0);
 }
 addEventListener('popstate', e => {
@@ -2909,9 +2933,11 @@ function render() {
 theme.show = () => { if (shown) render(); };
 /* فتح ما يشير إليه التنبيه أو اختصار الشاشة */
 function goTo(t) { const [k, ...id] = String(t || '').split(':'), x = id.join(':'); if (k === 'ev') { const m = x.match(/^(.+):(\d{4}-\d\d-\d\d)$/); if (m) openEv(m[1], m[2]); } else if (k === 'task') { const r = Store.find(x); if (r) formTask(r); } else if (k === 'debt') openDebt(x); else if (k === 'fix') openFix(x); else if (k === 'week') openWeek(x); else if (k === 'plan') { if (Core.isDate(x)) S.pday = x; go('plan'); } }
+const stuck = t => fill($('view'), h('div', { class: 'empty' }, h('p', {}, t), btn('go', 'إعادة المحاولة', () => location.reload())));
 async function start() {
   const q = new URLSearchParams(location.search), here = location.origin + location.pathname, came = Store.parseLink(location.hash), was = Store.ls.get('df.link');
-  await Store.open();
+  const slow = setTimeout(() => stuck('تأخر فتح بياناتك المحفوظة على هذا الجهاز. لم يتغير فيها شيء. إن لم يفتح بعد إعادة المحاولة، فأغلق التطبيق تماما ثم افتحه.'), 5000);
+  await Store.open(); clearTimeout(slow);
   history.replaceState({ p: 'home' }, '', here);
   if (came && was && (came.id !== was.id || came.key !== was.key)) setTimeout(() => ask('هذا الجهاز مربوط برابط آخر. هل تستبدله بالرابط الجديد؟', [['استبداله', 'go', () => { Store.connect('#' + came.id + '.' + came.key); location.reload(); }]]));
   else if (came && !was) { Store.connect('#' + came.id + '.' + came.key); toast('رُبط هذا الجهاز بحسابك.'); }
@@ -2928,10 +2954,10 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; 
 addEventListener('appinstalled', () => { install = null; Store.ls.set('df.inst', 1); toast('ثُبّت دفتري على هذا الجهاز.'); render(); });
 addEventListener('keydown', e => { const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable; if (((e.ctrlKey || e.metaKey) && e.code === 'KeyK' && !e.target.isContentEditable) || (e.key === '/' && !typing && !e.ctrlKey && !e.altKey && !stack.length)) { e.preventDefault(); openFind(); return; } if (!stack.length && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === '+' || e.code === 'KeyN')) { e.preventDefault(); (PLUS[S.page] || addMenu)(); } });
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(e => console.warn(e));
+  Offline.keep().catch(e => console.warn(e)); addEventListener('online', () => { if (!Offline.ok) Offline.keep().catch(e => console.warn(e)); });
   navigator.serviceWorker.addEventListener('message', e => { if (e.data && 'open' in e.data) goTo(e.data.open); });
 }
-start();
+start().catch(e => { console.error(e); stuck('تعذر فتح دفتري: ' + e.message); });
 
 </script>
 </body>

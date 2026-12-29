@@ -1,22 +1,31 @@
 /* يفتح دفتري دون اتصال، ويعرض التنبيهات. */
-const V = 'df-1d7a8029f0', FONTS = 'df-fonts', PUSH = 'df-push';
+const V = 'df-a7d64384bc', FONTS = 'df-fonts', PUSH = 'df-push';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
-self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+/* الصفحة وحدها شرط، فلا يمنع تعثر أيقونة على شبكة ضعيفة حفظ دفتري */
+const bring = async (c, f) => { const x = await fetch(new Request(f, { cache: 'reload' })); if (!x.ok) throw new Error(f + ' ' + x.status); await c.put(f, x); };
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(async c => { await bring(c, './'); await Promise.allSettled(FILES.slice(1).map(f => bring(c, f))); }).then(() => self.skipWaiting())));
+/* تطلبه الصفحة عند كل فتح: يعيد حفظ ما ينقص، إن أفرغ الهاتف المخزن أو لم يكتمل */
+async function keep() { const c = await caches.open(V); await Promise.allSettled(FILES.map(async f => await c.match(f) || bring(c, f))); return !!await c.match('./'); }
+self.addEventListener('message', e => { if (e.data && e.data.keep) e.waitUntil(keep().catch(() => false).then(ok => { if (e.ports[0]) e.ports[0].postMessage(ok); })); });
 /* رزنامة على العنوان نفسه، فلا نمس إلا مخازن دفتري */
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(all => Promise.all(all.filter(k => k.startsWith('df-') && ![V, FONTS, PUSH].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET') return;
-  if (r.mode === 'navigate' && u.origin === location.origin) return e.respondWith(page(r));
+  if (r.mode === 'navigate' && u.origin === location.origin) return e.respondWith(page(e));
   if (/^https:\/\/fonts\.(googleapis|gstatic)\.com$/.test(u.origin)) return e.respondWith(caches.open(FONTS).then(async c => await c.match(r) || fetch(r).then(x => { if (x.ok) c.put(r, x.clone()); return x; })));
   if (u.origin === location.origin) e.respondWith(caches.open(V).then(c => c.match(r)).then(x => x || fetch(r)));
 });
 /* نسخة الشبكة إن وصلت بسرعة، وإلا فالمحفوظة فورا */
-async function page(r) {
-  const had = await (await caches.open(V)).match('./'), net = fetch(r).then(x => x.ok || x.type === 'opaqueredirect' ? x : Promise.reject(x));
-  if (!had) return net;
-  return Promise.race([net.catch(() => had), new Promise(ok => setTimeout(() => ok(had), 1200))]);
+async function page(e) {
+  const c = await caches.open(V).catch(() => null), had = c && await c.match('./').catch(() => null), net = fetch(e.request).then(x => x.ok || x.type === 'opaqueredirect' ? x : Promise.reject(x));
+  const after = (ms, x) => new Promise(ok => setTimeout(() => ok(x), ms));
+  if (had) return Promise.race([net.catch(() => had), after(1200, had)]);
+  /* لا نسخة محفوظة: نحفظ ما يصل، ولا ننتظر بلا حد شبكة لا ترد */
+  e.waitUntil(net.then(x => c && x.ok && !x.redirected && c.put('./', x.clone())).catch(() => {}));
+  return Promise.race([net.then(x => x.clone()).catch(none), after(8000).then(none)]);
 }
+const none = () => new Response('<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دفتري</title><style>:root{color-scheme:light dark}body{font:17px/1.8 system-ui,sans-serif;display:grid;place-content:center;min-height:90vh;margin:0;padding:24px;text-align:center}button{font:inherit;padding:10px 28px;border:0;border-radius:10px;background:#2f4fc0;color:#fff;margin:auto}</style><body><h1>لا يوجد اتصال</h1><p>لم تُحفظ نسخة من دفتري على هذا الجهاز بعد. افتحه مرة والإنترنت متصل، وسيعمل بعدها دون إنترنت.</p><button onclick="location.reload()">إعادة المحاولة</button>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 /* الإشارة تصل فارغة، فنجلب نص التنبيه من خادم صاحب الأداة ولا يمر على خدمة التنبيهات */
 self.addEventListener('push', e => e.waitUntil(notify()));
 async function notify() {
