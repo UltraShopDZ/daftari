@@ -343,6 +343,46 @@ textarea{resize:vertical;display:block}
 @media (max-width:560px){.p-money>.tabs:first-child{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* المجموعات والوسوم وأدوات الفهرس */
+.ncw{position:relative;break-inside:avoid}.ncw>.ico{position:absolute;top:4px;inset-inline-end:4px;width:40px;height:40px;color:var(--soft)}.ncw>.ico.on{top:8px;inset-inline-end:8px;background:var(--card);color:var(--ink);box-shadow:0 1px 6px var(--shade)}.ncw .nc small{padding-inline-end:34px}
+.tk>.ico{flex:none;width:38px;color:var(--soft);margin-inline:4px -10px}
+.tools{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:6px}.tools .link{display:inline-flex;align-items:center;gap:6px}
+.tiles.duo{grid-template-columns:1fr 1fr}
+.sh>.ico{width:38px;height:38px;margin-inline-end:-6px;color:var(--main)}
+.grp{margin-top:10px}.gh{display:flex;align-items:center;gap:8px;margin-bottom:4px}.gh>.ico{width:38px;height:38px;margin-inline-end:-6px;color:var(--main)}.gt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:42px;text-align:start}.gt b{font-weight:600;overflow-wrap:anywhere}.gt span{flex:none}.gt svg{width:18px;height:18px;flex:none;color:var(--soft);transition:transform .15s}.gt[aria-expanded=true] svg{transform:rotate(-90deg)}
+.grphint{margin:0 0 12px;flex-wrap:wrap}.grphint .grow{min-width:180px}
+.tk.sel .ck svg{border-radius:50%}.tk.sel .ck[aria-checked=true] svg{background:var(--main);border-color:var(--main);color:var(--on)}.tk.sel.on{background:var(--tint)}
+.pickbar{position:fixed;inset:auto 0 0 0;z-index:7;display:flex;align-items:center;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:7px 12px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px var(--shade)}.pickbar b{flex:1;font-weight:600}.pickbar button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:58px;padding:5px 4px;border-radius:10px;font-size:12px}.pickbar button:disabled{opacity:.4}.pickbar .bad{color:var(--bad)}.picking .nav .add{display:none}
+.chips.kids{margin-top:-4px;padding-inline-start:14px}.chips.kids button,.tagpick .kid{min-height:36px;font-size:13.5px;border-radius:10px}
+.tagpick{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.tagin{grid-column:1/-1;display:flex;gap:6px;align-items:center}.tagin input{flex:1;min-width:0}.tagin .ico{flex:none}
+.tgr{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;text-align:start}.tgr+.tgr{border-top:1px solid var(--rule)}.tgr svg{width:18px;height:18px;flex:none;color:var(--soft)}.tgr>svg:first-child{color:var(--main)}.tgr .grow{overflow-wrap:anywhere}.tgr.kid{padding-inline-start:42px;min-height:46px}
+.adds button.bad,.adds button.bad svg{color:var(--bad)}
+@media (min-width:900px){.pickbar{position:sticky;bottom:12px;border:1px solid var(--line);border-radius:14px;margin-top:16px}.picking .nav .add{display:flex}.picking .toast{bottom:104px}}
+
+/* خطة اليوم */
+.pr0{display:grid;grid-template-columns:64px 44px minmax(0,1fr) auto;align-items:stretch;min-height:60px}.sheet>*+.pr0,.pr0+.ln,.gapr+.ln{border-top:1px solid var(--rule)}
+.pr0>.m,.gapr>.m{display:flex;flex-direction:column;align-items:center;justify-content:center;border-inline-end:2px solid var(--margin);line-height:1.3;color:var(--soft);padding:8px 0;text-align:center}.pr0>.m b{font-size:16px;font-weight:600;color:var(--ink)}.pr0>.m small,.gapr small{font-size:12px}.pr0>.m .nowt{color:var(--bad);font-size:14px}.pr0>.m svg{width:18px;height:18px}
+.pr0 .ck{width:44px}.pr0>.b{padding:9px 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;text-align:start}.pr0 .sub2{display:flex;flex-wrap:wrap;gap:0 12px}.pr0>.ico{width:42px;color:var(--soft);align-self:center}.pr0.done{opacity:.62}.pr0.done .ttl{text-decoration:line-through}
+.gapr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:stretch;width:100%;min-height:42px;color:var(--soft);font-size:14px;text-align:start;border-top:1px solid var(--rule)}.gapr:first-child{border-top:0}.gapr .b{padding:8px 14px;align-self:center}.gapr>svg{width:18px;height:18px;align-self:center;margin-inline-end:12px;color:var(--main)}
+.dchips em{font-style:normal;font-size:12px;min-width:20px;height:20px;border-radius:10px;padding:0 5px;background:var(--tint);color:var(--main);display:inline-flex;align-items:center;justify-content:center}.dchips [aria-pressed=true] em{background:var(--on);color:var(--main)}
+.dayh{padding:12px 16px 14px}.dayh .sh{margin-bottom:6px}.dayh .link{display:inline-flex;align-items:center;gap:6px}.daybar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}.daybar i{display:block;height:100%}.daybar .e,.dot.e{background:var(--out)}.daybar .p,.dot.p{background:var(--main)}.daybar .o{background:var(--bad)}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--line);margin-inline-end:6px}.dayh>div svg{width:16px;height:16px}
+.dsay{margin:0 0 14px}.planbtn{width:100%;margin-top:14px}
+.picks .list{max-height:min(46dvh,420px);overflow-y:auto}.pk{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:7px 12px;text-align:start}.pk+.pk{border-top:1px solid var(--rule)}.pk u{width:22px;height:22px;flex:none;border:2px solid var(--soft);border-radius:6px;display:flex;color:transparent;text-decoration:none}.pk u svg{width:18px;height:18px;stroke-width:3.5}.pk[aria-checked=true] u{background:var(--main);border-color:var(--main);color:var(--on)}.pk[aria-checked=mixed] u{background:linear-gradient(var(--main),var(--main)) center/10px 3px no-repeat;border-color:var(--main)}.pk .ttl{display:block;overflow-wrap:anywhere}.pk .sub2 i{display:inline-flex;align-items:center;gap:4px}.pk.hd{background:var(--rule)}.pk.hd .ttl{font-weight:600}.pk.kid{padding-inline-start:36px;min-height:44px}
+.sgr{display:flex;align-items:center;gap:6px;padding-inline-end:10px}.sgr+.sgr{border-top:1px solid var(--rule)}.sgr .pk{flex:1;min-width:0;width:auto}.sgr select{width:auto;flex:none;min-height:40px;padding:4px 8px;font-size:14px}.sgr:has([aria-checked=false]) select{visibility:hidden}
+.adds .up svg{transform:rotate(-90deg)}.adds .dn svg{transform:rotate(90deg)}
+p.lead:has(>svg){display:flex;align-items:center;gap:8px;font-weight:600}p.lead>svg{width:20px;height:20px;color:var(--main);flex:none}
+@media (min-width:900px){.pr0{grid-template-columns:78px 44px minmax(0,1fr) auto}.gapr{grid-template-columns:78px minmax(0,1fr) auto}.p-plan{max-width:900px!important;margin:0!important}}
+
+/* الأفكار */
+.cap{display:flex;gap:8px;margin-bottom:14px}.cap input{flex:1;min-width:0}.cap .btn{flex:none;width:52px;padding:0}
+.idr{padding-inline-start:4px;padding-inline-end:2px}.idr .ist{color:var(--main)}.idr .ist.study{color:var(--warn)}.idr .ist.do,.idr .good{color:var(--good)}.idr .ist.later,.idr .ist.done{color:var(--soft)}.idr .ico{flex:none;width:46px;margin:0}.idr .b{text-align:start}
+.idold{align-items:flex-start;margin:0 0 14px}.idold small{color:var(--soft);display:block}.idold .ttl{text-align:start;padding:2px 0;min-height:32px}.idold .acts{margin:8px 0 0;gap:8px}.acts.gap{margin-top:14px}p.say.idh{margin:0 0 16px}
+.stc{display:flex;align-items:center;gap:12px;min-height:40px}.stc>b{font-size:26px;font-weight:600;color:var(--main)}.stm{margin:2px 0 14px}.stm i{background:var(--main)}.storm .cap{margin-bottom:0}.storm .say{margin:12px 0}.storm .q{margin-bottom:8px;overflow-wrap:anywhere}
+.storm .list+.f,.storm div:has(>.list)+.f{margin-top:16px}.stl{display:flex;align-items:center;gap:10px;min-height:46px;padding-inline-start:14px}.stl+.stl{border-top:1px solid var(--rule)}.stl small{color:var(--soft);min-width:20px}.stl .grow{overflow-wrap:anywhere;padding:8px 0}.stl .ico{color:var(--soft);flex:none}
+.pk:disabled{opacity:.6}.f .list .pk>svg{width:20px;height:20px;color:var(--main);flex:none}
+@media (min-width:900px){.p-ideas{max-width:900px!important;margin:0!important}}
+
 </style>
 </head>
 <body>
@@ -410,6 +450,7 @@ const Core = (() => {
     TYPES.forEach(t => { out[t] = []; });
     list.forEach(r => { have[r.id] = 1; if (!r.del && out[r.t]) out[r.t].push(r); });
     DEFAULTS.forEach(r => { if (!have[r.id]) out[r.t].push(Object.assign({ at: 0, c: 0 }, r)); });
+    const kind = k => out.note.filter(n => n.kind === k); out.idea = kind('idea'); out.storm = kind('storm'); out.note = out.note.filter(n => n.kind !== 'idea' && n.kind !== 'storm'); // الأفكار وجلساتها مذكرات لها صفحتها
     out.set = Object.assign({}, DEFAULTS[0], out.set[0]);
     out.set.rates = Object.assign({}, DEFAULTS[0].rates, out.set.rates);
     out.wallet.sort((a, b) => (a.ord || 99) - (b.ord || 99) || (a.c || 0) - (b.c || 0));
@@ -475,7 +516,7 @@ const Core = (() => {
     const base = k.due > today ? k.due : today, first = k.anchor || k.due; let next;
     if (k.rep === 'd' || k.rep === 'w') next = occurs({ date: first, rep: k.rep }, add(base, 1), add(base, 8))[0];
     else for (let n = 1; !next; n++) { const d = addMonths(first, n * (k.rep === 'y' ? 12 : 1)); if (d > base) next = d; } // فاتورة يوم 31 تأتي في آخر الأشهر الأقصر
-    return { due: next, anchor: first, last: now, urg: '' };
+    return Object.assign({ due: next, anchor: first, last: now, urg: '' }, k.pd ? { pd: '', ps: '', px: k.pd } : null); // تبقى منجزة في خطة يومها
   }
 
   // ───────── الدفتر المالي ─────────
@@ -715,10 +756,97 @@ const Core = (() => {
       if (dow(d) !== +wk.d || !hit(ms(d, wk.h))) continue;
       const body = weekText(week(g, book(g), d)); if (body) out.push({ at: ms(d, wk.h), tag: 'week', go: 'week:' + d, title: 'ملخص أسبوعك', body: body });
     }
+    if (!(g.set.day || {}).off) for (let d = a; d <= z; d = add(d, 1)) { // في أول يومك، إن كانت له خطة
+      const t = ms(d, dayWin(g).a); if (!hit(t)) continue; const l = planned(g, d).filter(x => !x.done);
+      if (l.length) out.push({ at: t, tag: 'plan', go: 'plan:' + d, title: 'خطة يومك: ' + count(l.length, 'شيء واحد', 'شيئان', 'أشياء', 'شيئا'), body: l.slice(0, 3).map(x => x.title).join('\n') + (l.length > 3 ? '\nو' + count(l.length - 3, 'شيء آخر', 'شيئان آخران', 'أشياء أخرى', 'شيئا آخر') : '') });
+    }
     return out.sort((x, y) => x.at - y.at);
   }
 
-  return { DAYS, MONTHS, CURS, TYPES, DEFAULTS, REPS, QUADS, LEADS, LEADS_ALL, HOUR, DAY, two, iso, hm, ms, add, addMonths, lastDay, dow, gap, isDate, isTime, dayAr, when, r2, num, money, parse, count, fold,
+  // ───────── خطة اليوم: السجل نفسه يحمل يومه pd ومدته pm وترتيبه po ووقته المثبّت ps، والساعات تُحسب عند العرض ─────────
+  const MIN = 60000, dayWin = g => { const w = g.set.day || {}, a = isTime(w.a) ? w.a : '08:00', z = isTime(w.z) ? w.z : '22:00'; return z > a ? { a: a, z: z } : { a: a, z: '23:59' }; };
+  const tripMin = n => Math.min(120, 30 + 5 * n), openLines = n => Math.max(0, ((n.body || '').match(/^☐ *\S/gm) || []).length - ((n.html || '').match(/ data-ref="/g) || []).length);
+  /** ما في خطة يوم. العناصر التي تُشترى معا (pt واحد) مشوار واحد. px: يوم أُنجزت فيه وهي لا تُغلق (مذكرة أو مهمة متكررة). */
+  function planned(g, d) {
+    const out = [], trips = {}, on = r => r.pd === d || r.px === d, base = (key, kind, r, title, done) => ({ key: key, kind: kind, recs: [r], title: title, min: +r.pm || 30, ord: +r.po || 0, at: isTime(r.ps) ? r.ps : '', done: done });
+    g.task.filter(on).forEach(k => out.push(base('t' + k.id, 'task', k, k.title, k.px === d || !!k.done)));
+    g.note.filter(on).forEach(n => out.push(base('n' + n.id, 'note', n, n.title || (n.body || '').split('\n').map(x => x.replace(/^[☐☑•-] */, '').trim()).filter(Boolean)[0] || 'مذكرة', n.px === d)));
+    g.shop.filter(x => x.pd === d).forEach(x => { const k = 's' + (x.pt || x.id); if (trips[k]) trips[k].recs.push(x); else out.push(trips[k] = base(k, 'shop', x, '', false)); });
+    Object.keys(trips).forEach(k => { const t = trips[k], names = t.recs.map(x => x.sub || x.cat || '').filter((x, i, l) => x && l.indexOf(x) === i); t.recs.sort((a, b) => (a.c || 0) - (b.c || 0)); t.done = t.recs.every(x => x.done); t.title = 'شراء: ' + (t.recs.length === 1 ? t.recs[0].title : names.length ? names.slice(0, 2).join('، ') : 'مشتريات'); });
+    return out.sort((a, b) => a.ord - b.ord || (a.recs[0].c || 0) - (b.recs[0].c || 0));
+  }
+  /**
+   * اليوم بساعاته: المواعيد والأوقات المثبتة في مكانها، والباقي يملأ الفراغ بينها بترتيبه.
+   * خطة اليوم الحالي تبدأ من الآن، فما تأخر ينزلق وحده. over: ما لم يتسع له اليوم.
+   */
+  function dayPlan(g, d, now) {
+    const T = iso(now), w = dayWin(g), five = 5 * MIN, a = ms(d, w.a), z = ms(d, w.z), from = d === T ? Math.max(a, Math.ceil(now / five) * five) : a, all = planned(g, d), todo = all.filter(x => !x.done);
+    const near = instances(g.ev, add(d, -1), d), evs = near.filter(x => !x.all && x.end > ms(d) && x.start < ms(add(d, 1))), busy = evs.map(x => [x.start, x.end]), over = [], placed = [];
+    const put = (x, s) => { const e = s + x.min * MIN; placed.push(Object.assign({}, x, { start: s, end: e, late: !!x.at && d <= T && e <= now })); busy.push([s, e]); };
+    todo.filter(x => x.at).forEach(x => put(x, ms(d, x.at)));
+    const gaps = () => { const out = []; let c = from; busy.slice().sort((p, q) => p[0] - q[0]).forEach(b => { if (b[0] > c) out.push([c, Math.min(b[0], z)]); c = Math.max(c, Math.ceil(b[1] / five) * five); }); if (c < z) out.push([c, z]); return out.filter(x => x[1] > x[0]); };
+    todo.filter(x => !x.at).forEach(x => { const s = gaps().find(y => y[1] - y[0] >= x.min * MIN); if (s) put(x, s[0]); else over.push(x); });
+    const free = gaps(), len = l => Math.round(l.reduce((n, x) => n + x[1] - x[0], 0) / MIN);
+    return { date: d, from: from, a: a, z: z, all: near.filter(x => x.all && x.date === d), evs: evs, blocks: placed.sort((p, q) => p.start - q.start), over: over, done: all.filter(x => x.done), gaps: free, free: len(free), load: todo.reduce((n, x) => n + x.min, 0), evMin: len(evs.map(x => [Math.max(x.start, from), Math.min(x.end, z)]).filter(x => x[1] > x[0])) };
+  }
+  /** ما بقي دون إنجاز من خطط أيام فاتت. */
+  const planLeft = (g, T) => g.task.filter(k => k.pd && k.pd < T && !k.done).concat(g.shop.filter(x => x.pd && x.pd < T && !x.done), g.note.filter(n => n.pd && n.pd < T && n.px !== n.pd));
+  /**
+   * اقتراح خطة لأيام: العاجل أولا، ثم مشوار شراء واحد ومذكرة واحدة في اليوم، ثم الباقي حسب الأولوية.
+   * نترك ثلث الوقت الفارغ لما يطرأ، ولا نتجاوز 6 أشياء في اليوم.
+   */
+  function suggest(g, days, now) {
+    const T = iso(now), urg = g.set.urg, busy = r => !!r.pd && r.pd >= T, old = r => !!r.pd && r.pd < T, out = [];
+    let tasks = g.task.filter(k => !k.done && !busy(k)), notes = g.note.filter(n => !n.arch && n.kind !== 'day' && !busy(n) && !(n.px && n.px >= add(T, -2)) && (openLines(n) > 0 || (old(n) && n.px !== n.pd))).sort((a, b) => old(b) - old(a) || (b.pin || 0) - (a.pin || 0) || String(b.date).localeCompare(String(a.date))), shop = g.shop.filter(x => !x.done && !x.wish && !busy(x));
+    days.forEach(d => {
+      const P = dayPlan(g, d, now); let room = Math.floor(P.free * 2 / 3), n = 6 - P.blocks.length - P.over.length;
+      const take = o => { if (n < 1 || o.min > room) return false; n--; room -= o.min; out.push(Object.assign({ d: d, at: '' }, o)); return true; };
+      const by = byTask(d, urg), rank = tasks.filter(k => !(k.due > d && (isTime(k.time) || (k.rep && gap(d, k.due) > 2) || (quad(k, d, urg) === 4 && gap(d, k.due) > 7)))).sort((a, b) => quad(a, d, urg) - quad(b, d, urg) || old(b) - old(a) || by(a, b));
+      const why = k => k.due && k.due < T ? 'متأخرة عن أجلها' : k.due === d ? 'أجلها في هذا اليوم' : k.due && k.due < d ? 'فات أجلها' : k.due && gap(d, k.due) < 8 ? 'أجلها بعد ' + count(gap(d, k.due), 'يوم', 'يومين', 'أيام', 'يوما') : old(k) ? 'بقيت من خطة سابقة' : k.imp ? 'مهمة، دون استعجال' : 'من قائمة مهامك';
+      const got = l => l.forEach(k => { const at = k.due === d && isTime(k.time) && ms(d, k.time) > now ? k.time : ''; if (take({ kind: 'task', recs: [k], title: k.title, min: +k.pm || 30, at: at, why: why(k) })) tasks = tasks.filter(x => x !== k); });
+      const hot = rank.filter(k => (k.due && k.due <= d) || quad(k, d, urg) === 1); got(hot);
+      const groups = {}; shop.forEach(x => { const k = 'k' + (x.cat || '') + '/' + (x.sub || ''); (groups[k] = groups[k] || []).push(x); });
+      const big = Object.keys(groups).map(k => groups[k]).sort((a, b) => b.filter(old).length - a.filter(old).length || b.length - a.length)[0];
+      if (big) { const l = big.slice(0, 12); if (take({ kind: 'shop', recs: l, title: 'شراء: ' + (l.length === 1 ? l[0].title : l[0].sub || l[0].cat || 'مشتريات'), min: tripMin(l.length), why: l.length === 1 ? 'من قائمة مشترياتك' : count(l.length, '', 'عنصران', 'عناصر', 'عنصرا') + ' في مشوار واحد' })) shop = shop.filter(x => l.indexOf(x) < 0); }
+      const m = notes[0]; if (m && take({ kind: 'note', recs: [m], title: m.title || (m.body || '').split('\n').map(x => x.replace(/^[☐☑•-] */, '').trim()).filter(Boolean)[0] || 'مذكرة', min: +m.pm || 30, why: openLines(m) ? 'فيها ' + count(openLines(m), 'بند لم يُشطب', 'بندان لم يُشطبا', 'بنود لم تُشطب', 'بندا لم يُشطب') : 'بقيت من خطة سابقة' })) notes = notes.slice(1);
+      got(rank.filter(k => hot.indexOf(k) < 0));
+    });
+    return out;
+  }
+
+  // ───────── الأفكار: val الفائدة وeff الجهد من 1 إلى 3. وما خرج من الفكرة (مهمة أو غيرها) يحمل iid ─────────
+  const IDEA_ST = { new: 'جديدة', study: 'أدرسها', do: 'أنفذها', later: 'مؤجلة', done: 'تمت' };
+  /** [go أو no، جملة] إن قُيّمت الفائدة والجهد معا، وكان الفرق يقول شيئا. */
+  const ideaHint = r => { const v = +r.val, e = +r.eff; return !v || !e ? null : v > e ? ['go', 'ابدأ بها'] : v === 3 ? ['no', 'مشروع كبير'] : v < e ? ['no', 'جهدها أكبر من فائدتها'] : null; };
+  /** st: ما اختاره المستخدم، إلا إن خرج من الفكرة شيء بعد اختياره (sl عدد ما خرج منها حينها). */
+  function ideas(g) {
+    const by = {}; ['task', 'shop', 'goal', 'note'].forEach(t => g[t].forEach(r => { if (r.iid) (by['k' + r.iid] = by['k' + r.iid] || []).push(r); }));
+    return g.idea.map(r => {
+      const links = by['k' + r.id] || [], acts = links.filter(x => x.t !== 'note').length, v = +r.val || 2, e = +r.eff || 2;
+      return { id: r.id, r: r, links: links, acts: acts, rated: !!(+r.val && +r.eff), score: r2(v - e + v / 10), st: IDEA_ST[r.st] && acts <= (+r.sl || 0) ? r.st : acts ? 'do' : IDEA_ST[r.st] ? r.st : links.length ? 'study' : 'new' };
+    });
+  }
+  /** فكرة منسية واحدة كل أسبوع: أقدم ما لم يُنظر فيه منذ أسبوعين. */
+  function ideaRecall(list, now) {
+    if (list.some(x => x.r.seen > now - 7 * DAY)) return null; const at = x => Math.max(x.r.c || 0, x.r.seen || 0);
+    return list.filter(x => (x.st === 'new' || x.st === 'study') && at(x) < now - 14 * DAY).sort((a, b) => at(a) - at(b))[0] || null;
+  }
+
+  // ───────── الوسوم: «سفر/وثائق» وسم يتبع وسما، بمستويين لا أكثر ─────────
+  const tagNorm = t => { const p = String(t || '').replace(/[،,#]/g, ' ').split('/').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean); return p.length > 1 ? p[0] + '/' + p.slice(1).join(' ') : p[0] || ''; };
+  const tagIn = (list, t) => (list || []).some(x => x === t || x.startsWith(t + '/'));
+  /** ينقل وسما وتوابعه إلى اسم آخر. to الفارغ يحذفه، وتصير توابعه مستقلة. */
+  const tagMove = (list, from, to) => [...new Set((list || []).map(x => x === from ? to : x.startsWith(from + '/') ? (to ? to + x.slice(from.length) : x.slice(from.length + 1)) : x).map(tagNorm).filter(Boolean))];
+  /** من وسوم كل المذكرات: [{name, up, lv, n, kids}] مرتبة بالاسم. */
+  const tagTree = lists => {
+    const tops = {}, by = (a, b) => a.name.localeCompare(b.name, 'ar');
+    lists.forEach(l => (l || []).forEach(t => { const [a, b] = t.split('/'), x = tops['k' + a] || (tops['k' + a] = { name: a, up: '', lv: 1, n: 0, kids: [] }); if (b && !x.kids.some(k => k.name === b)) x.kids.push({ name: b, up: a, lv: 2, n: 0, kids: [] }); }));
+    const all = Object.keys(tops).map(k => tops[k]).sort(by);
+    all.forEach(x => { x.n = lists.filter(l => tagIn(l, x.name)).length; x.kids.sort(by).forEach(k => { k.n = lists.filter(l => tagIn(l, x.name + '/' + k.name)).length; }); });
+    return all;
+  };
+
+  return { IDEA_ST, ideaHint, ideas, ideaRecall, dayWin, tripMin, openLines, planned, dayPlan, planLeft, suggest, tagNorm, tagIn, tagMove, tagTree, DAYS, MONTHS, CURS, TYPES, DEFAULTS, REPS, QUADS, LEADS, LEADS_ALL, HOUR, DAY, two, iso, hm, ms, add, addMonths, lastDay, dow, gap, isDate, isTime, dayAr, when, r2, num, money, parse, count, fold,
     group, occurs, span, instances, hits, clashes, clashOf, autoUrg, isUrg, quad, toQuad, byTask, finish, book, debts, stats, wealth, WAYS, makeParts, plan, budget, EVERY, fixes, goals, week, weekText, remindAt, notices };
 })();
 
@@ -873,6 +1001,8 @@ const ICONS = {
   search: 'M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M21 21l-4.34 -4.34',
   chat: 'M7.9 20A9 9 0 1 0 4 16.1L2 22Z',
   skip: 'M19 4L9 12L19 20ZM5 5L5 19',
+  bolt: 'M13 3v7h6l-8 11v-7H5z',
+  route: 'M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M3 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M15 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
   home: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
   cal: 'M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2zM3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01',
   task: 'M4 5h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1zM3 17l2 2 4-4M13 6h8M13 12h8M13 18h8',
@@ -1011,7 +1141,7 @@ function h(tag, props, ...kids) {
 const fill = (e, ...kids) => e.replaceChildren(...kids.flat(9).filter(x => x !== null && x !== undefined && x !== false && x !== ''));
 function ic(n) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICONS[n] || ''); s.append(p); return s; }
 /* رمز يناسب النص: لعناوين الحقول والأقسام والتصنيفات. القائمة الأولى للعناوين، والثانية لتصنيفاتك أنت. */
-const SIGNS = [[/^(تاريخ|التاريخ|منذ)/, 'cal'], [/^(أجل|الوقت|ساعة|يتوقف)/, 'clock'], [/^(من|إلى)$/, 'swap'], [/^(المبلغ|الرصيد|كم دفعت|دفع الآن|الدفع|سعر البيع|مجموع)/, 'cash'], [/^(سعر|بكم)/, 'rate'], [/^(ملاحظ)/, 'pen'], [/^(الشخص|الزبون)/, 'user'], [/^المكان/, 'pin'], [/^التكرار/, 'rep'], [/^التذكير|^تنبيه|^التنبيهات/, 'bell'], [/^(التصنيف|التصنيفات|تصنيف)/, 'tags'], [/^(محفظ|المحفظ|في المحافظ|خرج المال|دخل المال|دفعت ثمنه|العملة)/, 'money'], [/^(القسم)/, 'layers'], [/^(العدد|الكمية)/, 'hash'], [/^(المهمة$|هل هي مهمة)/, 'flag'], [/^هل هي عاجلة|^مهام عاجلة/, 'siren'], [/^(الموعد|قريبا|في تقويم)/, 'calcheck'], [/^(العنصر|ماذا بعت|ماذا اشتريت|لم يُبع)/, 'box'], [/^(التكلفة|البيع|ربح البيع)/, 'tag'], [/^الاسم/, 'letters'],
+const SIGNS = [[/^الفكرة/, 'bulb'], [/^المجال/, 'tags'], [/^الفائدة/, 'gem'], [/^الجهد/, 'gym'], [/^الحالة/, 'flag'], [/^السؤال/, 'help'], [/^المدة/, 'clock'], [/^تفاصيل/, 'pen'], [/^(تاريخ|التاريخ|منذ)/, 'cal'], [/^(أجل|الوقت|ساعة|يتوقف)/, 'clock'], [/^(من|إلى)$/, 'swap'], [/^(المبلغ|الرصيد|كم دفعت|دفع الآن|الدفع|سعر البيع|مجموع)/, 'cash'], [/^(سعر|بكم)/, 'rate'], [/^(ملاحظ)/, 'pen'], [/^(الشخص|الزبون)/, 'user'], [/^المكان/, 'pin'], [/^التكرار/, 'rep'], [/^التذكير|^تنبيه|^التنبيهات/, 'bell'], [/^(التصنيف|التصنيفات|تصنيف)/, 'tags'], [/^(محفظ|المحفظ|في المحافظ|خرج المال|دخل المال|دفعت ثمنه|العملة)/, 'money'], [/^(القسم|المجموعة|يتبع)/, 'layers'], [/^(العدد|الكمية)/, 'hash'], [/^(المهمة$|هل هي مهمة)/, 'flag'], [/^هل هي عاجلة|^مهام عاجلة/, 'siren'], [/^(الموعد|قريبا|في تقويم)/, 'calcheck'], [/^(العنصر|ماذا بعت|ماذا اشتريت|لم يُبع)/, 'box'], [/^(التكلفة|البيع|ربح البيع)/, 'tag'], [/^الاسم/, 'letters'],
   [/^المال هذا الشهر|^آخر 6/, 'grow'], [/^أين ذهب/, 'pie'], [/^ما تملكه/, 'gem'], [/^المزامنة/, 'cloud'], [/^(المظهر|اللون|لون)/, 'palette'], [/^النسخ/, 'data'], [/^التسجيل المالي/, 'coins'], [/^متأخرة/, 'warn'], [/^اليوم/, 'sun'], [/^خلال أسبوع/, 'range'], [/^لاحقا/, 'hist'], [/^دون تاريخ/, 'more'], [/^اشتُري/, 'done'], [/^باقي للشراء/, 'shop'], [/^لي عند/, 'in'], [/^علي/, 'out'], [/^الراتب/, 'cash'], [/^النسبة/, 'percent'], [/^الدفعات|^التسديدات/, 'coins'], [/^المصروف$/, 'receipt'], [/^(الهدف|المبلغ الذي تحتاجه)/, 'target'], [/^موعد الدفع|^تريده قبل/, 'cal'], [/^أين تضع/, 'money'], [/^ما جمعته/, 'coins'], [/^رقم هاتف/, 'phone'], [/^الرسالة/, 'chat'], [/^الملخص/, 'bell'], [/^مصروف$/, 'out'], [/^دخل$/, 'in']];
 const CATS = [[/طعام|أكل|بقال|مطعم|خضر/, 'food'], [/بنزين|وقود/, 'fuel'], [/سيارة/, 'car'], [/مواصل|نقل/, 'bus'], [/فواتير|فاتور|كهرب/, 'receipt'], [/بيت|منزل|سكن|كراء/, 'home'], [/هاتف|انترنت|إنترنت|أنترنت/, 'phone'], [/صح|دواء|طب/, 'health'], [/عرس|زواج|خطوب|مجوهر/, 'gem'], [/عائل|أولاد|أطفال/, 'users'], [/ملابس|لباس/, 'shirt'], [/صدق|زكا/, 'heart'], [/راتب|أجر/, 'cash'], [/هدي|هداي/, 'gift'], [/خدم|تصليح/, 'tool'], [/إلكترون|حاسوب/, 'laptop'], [/شخصي/, 'user'], [/إدار|وثائق/, 'doc'], [/تعليم|دراس|مدرس/, 'school'], [/سفر|رحل/, 'plane'], [/رياض/, 'gym'], [/ادخار|توفير/, 'pig'], [/طوار/, 'siren'], [/استثمار/, 'grow'], [/ترفيه|كمالي|رغب|تسو/, 'bag'], [/أساسي|احتياج/, 'home'], [/كتب|كتاب|قرا/, 'book'], [/ميلاد/, 'cake'], [/عمل|تجار|طباع|تصميم/, 'work']];
 const signOf = (l, t) => { const x = l.find(([r]) => r.test(t || '')); return x && x[1]; };
@@ -1051,6 +1181,8 @@ function closeDlg(dlg, force) {
 /** إعادة رسم نافذة مفتوحة، مع إبقاء شريط الرسالة والتراجع إن كان فيها. */
 const redraw = (dlg, ...kids) => { const t = $('toast'), mine = t.parentNode === dlg; fill(dlg, ...kids, mine && t); };
 const dlgHead = (dlg, title, extra) => h('div', { class: 'dh' }, h('h2', {}, title), extra, icoBtn('x', 'إغلاق', () => closeDlg(dlg)));
+/** قائمة أفعال: كل زر [الرمز، النص، الفعل]. */
+function actions(title, list) { const d = h('dialog', { class: 'small', 'aria-label': title }); d.append(dlgHead(d, title), h('div', { class: 'db adds one' }, list.filter(Boolean).map(([i, t, fn, cls]) => h('button', { type: 'button', class: cls || null, onclick: () => { closeDlg(d, true); fn(); } }, ic(i), t)))); return openDlg(d); }
 /** سؤال قصير: كل زر [النص، الشكل، الفعل]. */
 function ask(text, acts, more) {
   const dlg = h('dialog', { class: 'small', 'aria-label': text }), err = h('p', { class: 'err', role: 'alert' });
@@ -1101,18 +1233,19 @@ const F = {
     const box = h('div', { class: (o && o.chips) || many ? 'chips wrap' : 'seg', role: 'group', 'aria-label': label }, bs); draw();
     return { el: h('div', { class: 'f' }, o && o.quiet ? null : h('span', {}, lab(label)), box), get: () => many ? opts.map(x => x[0]).filter(k => val.has(k)) : val.v, set: x => { if (!many) val.v = x; draw(); } };
   },
-  /* تصنيف من قائمتك، مع إضافة جديد في مكانه */
-  cat(label, v, key) {
-    const list = [...Store.data().g.set[key]]; let cur = v || '';
-    if (cur && !list.includes(cur)) list.push(cur);
+  /* اختيار واحد من أسماء، مع إضافة اسم جديد في مكانه */
+  one(label, v, list, onNew, word) {
+    let cur = v || ''; const fresh = []; list = [...list]; if (cur && !list.includes(cur)) list.push(cur);
     const box = h('div', { class: 'chips wrap', role: 'group', 'aria-label': label }), fire = () => box.dispatchEvent(new Event('input', { bubbles: true }));
     const draw = () => fill(box, ...list.map(c => h('button', { type: 'button', 'aria-pressed': String(c === cur), onclick: () => { cur = c === cur ? '' : c; draw(); fire(); } }, ic(catIcon(c)), c)), h('button', { type: 'button', class: 'add', onclick: () => {
-      const i = h('input', { type: 'text', maxlength: 30, 'aria-label': 'تصنيف جديد', placeholder: 'تصنيف جديد' });
-      const ok = () => { const t = i.value.trim(); if (t) { cur = t; if (!list.includes(t)) { list.push(t); const s = Store.data().g.set; Store.save([Object.assign({}, s, { [key]: [...s[key], t] })]); } } draw(); fire(); };
+      const i = h('input', { type: 'text', maxlength: 30, 'aria-label': word, placeholder: word });
+      const ok = () => { const t = i.value.trim(); if (t) { cur = t; if (!list.includes(t)) { list.push(t); fresh.push(t); if (onNew) onNew(t); } } draw(); fire(); };
       i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); i.blur(); } }; i.onblur = ok; box.lastChild.replaceWith(i); i.focus();
     } }, '+ جديد'));
-    draw(); return { el: h('div', { class: 'f' }, h('span', {}, lab(label)), box), get: () => cur, set: c => { cur = c || ''; if (cur && !list.includes(cur)) list.push(cur); draw(); } };
+    draw(); return { el: h('div', { class: 'f' }, h('span', {}, lab(label)), box), get: () => cur, set: c => { cur = c || ''; if (cur && !list.includes(cur)) list.push(cur); draw(); }, list: l => { list = [...new Set([...l, ...fresh])]; if (!list.includes(cur)) cur = ''; draw(); } };
   },
+  /* تصنيف من قائمتك */
+  cat(label, v, key) { return F.one(label, v, Store.data().g.set[key], t => { const s = Store.data().g.set; Store.save([Object.assign({}, s, { [key]: [...s[key], t] })]); }, 'تصنيف جديد'); },
   sw(label, on, sub) { const b = h('button', { type: 'button', class: 'sw', role: 'switch', 'aria-checked': String(!!on), onclick: () => { b.setAttribute('aria-checked', String(b.getAttribute('aria-checked') !== 'true')); b.dispatchEvent(new Event('input', { bubbles: true })); } }, h('span', { class: 'grow' }, label, sub && h('small', {}, sub)), h('u', {})); return { el: b, get: () => b.getAttribute('aria-checked') === 'true', set: v => b.setAttribute('aria-checked', String(!!v)) }; },
 };
 const pair = (...k) => h('div', { class: 'pair' }, k);
@@ -1147,7 +1280,7 @@ const people = () => { const { g } = D(); return g.debt.map(d => d.who).concat(g
 const REP_OPTS = [['', 'لا يتكرر'], ...Object.entries(Core.REPS)];
 
 /* الإضافة من أي مكان */
-const ADD = [['out', 'مصروف', 'out', () => formTx({ kind: 'out' })], ['in', 'دخل', 'in', () => formTx({ kind: 'in' })], ['sale', 'بيع', 'tag', () => formSale()], ['task', 'مهمة', 'task', () => formTask()], ['ev', 'موعد', 'cal', () => formEv()], ['debt', 'سلفة أو دين', 'debt', () => formDebt()], ['shop', 'مشتريات', 'shop', () => formShop()], ['note', 'مذكرة', 'note', () => formNote()], ['fix', 'مصروف ثابت', 'rep', () => formFix()], ['goal', 'هدف ادخار', 'target', () => formGoal()]];
+const ADD = [['out', 'مصروف', 'out', () => formTx({ kind: 'out' })], ['in', 'دخل', 'in', () => formTx({ kind: 'in' })], ['sale', 'بيع', 'tag', () => formSale()], ['task', 'مهمة', 'task', () => formTask()], ['ev', 'موعد', 'cal', () => formEv()], ['debt', 'سلفة أو دين', 'debt', () => formDebt()], ['shop', 'مشتريات', 'shop', () => formShop()], ['note', 'مذكرة', 'note', () => formNote()], ['idea', 'فكرة', 'bulb', () => formIdea()], ['fix', 'مصروف ثابت', 'rep', () => formFix()], ['goal', 'هدف ادخار', 'target', () => formGoal()]];
 function addMenu() {
   const dlg = h('dialog', { class: 'small', 'aria-label': 'إضافة' });
   dlg.append(dlgHead(dlg, 'ماذا تضيف؟'), h('div', { class: 'db adds' }, ADD.map(([, t, i, fn]) => h('button', { type: 'button', onclick: () => { closeDlg(dlg, true); fn(); } }, ic(i), t))));
@@ -1212,16 +1345,17 @@ function formTask(r, preset) {
   const old = r && r.id ? r : null, s = D().g.set; r = Object.assign({}, preset, r);
   const title = F.text('المهمة', r.title, { 'data-first': !old, placeholder: 'مثال: تجديد جواز السفر' }), due = F.date('تاريخ الاستحقاق', r.due), time = F.time('الوقت (اختياري)', r.time), cat = F.cat('التصنيف', r.cat, 'catTask'), imp = F.seg('هل هي مهمة؟', r.imp ? 1 : 0, [[1, 'مهمة', 'flag'], [0, 'غير مهمة']]), urg = F.seg('هل هي عاجلة؟', r.urg || '', [['', 'حسب التاريخ', 'cal'], ['1', 'عاجلة', 'siren'], ['0', 'غير عاجلة']]);
   const rep = F.sel('التكرار', r.rep, REP_OPTS), rem = F.sw('ذكّرني يوم الاستحقاق', r.rem !== '0'), note = F.text('ملاحظة', r.note, { rows: 3, maxlength: 4000 }), res = h('p', { class: 'quadline' });
-  const make = () => ({ t: 'task', title: title.get(), due: due.get(), time: due.get() ? time.get() : '', cat: cat.get(), imp: imp.get(), urg: urg.get(), rep: due.get() ? rep.get() : '', rem: rem.get() ? '' : '0', note: note.get(), nid: r.nid || '', anchor: old && old.due === due.get() && old.rep === rep.get() ? old.anchor : '' });
+  const make = () => ({ t: 'task', title: title.get(), due: due.get(), time: due.get() ? time.get() : '', cat: cat.get(), imp: imp.get(), urg: urg.get(), rep: due.get() ? rep.get() : '', rem: rem.get() ? '' : '0', note: note.get(), nid: r.nid || '', iid: r.iid || '', anchor: old && old.due === due.get() && old.rep === rep.get() ? old.anchor : '' });
   return form(old ? 'تعديل المهمة' : 'مهمة جديدة', dlg => ({
     body: [fromNote(r), title.el, pair(due.el, time.el), imp.el, urg.el, res, cat.el, rep.el, rem.el, note.el],
     upd() { const d = !!due.get(); show(time, d); show(rep, d); show(rem, d); const q = Core.quad(make(), today(), s.urg); res.className = 'quadline q' + q; fill(res, h('b', {}, 'الأولوية ' + q + ': ' + Core.QUADS[q].name), ' (' + Core.QUADS[q].sub + ')'); },
     save() { const o = make(); need(o.title, 'اكتب المهمة.'); o.id = old ? old.id : Store.uid(); if (r.onsave) setTimeout(() => r.onsave(o.id)); return [old ? 'حُفظ التعديل.' : 'أُضيفت المهمة.', upsert(old, o)]; },
+    extra: old && !old.done && icoBtn('route', 'إلى خطة يوم', () => { if (closeDlg(dlg)) formBlock('task', [Store.find(old.id)]); }),
     del: old && (() => { closeDlg(dlg, true); toast('حُذفت المهمة.', Store.remove([old.id])); }),
   }));
 }
-/* من أي مذكرة جاء هذا العنصر */
-function fromNote(r) { const n = r.nid && Store.find(r.nid); return n && h('button', { type: 'button', class: 'chip from', onclick: () => formNote(n) }, ic('note'), 'من مذكرة: ' + (n.title || Core.dayAr(n.date))); }
+/* من أي مذكرة أو فكرة جاء هذا العنصر */
+function fromNote(r) { const n = r.nid && Store.find(r.nid), i = r.iid && Store.find(r.iid); return i ? h('button', { type: 'button', class: 'chip from', onclick: () => formIdea(i) }, ic('bulb'), 'من فكرة: ' + short(i.title, 60)) : n && h('button', { type: 'button', class: 'chip from', onclick: () => formNote(n) }, ic('note'), 'من مذكرة: ' + (n.title || Core.dayAr(n.date))); }
 function toggleTask(k) {
   if (k.done) return toast('عادت المهمة إلى القائمة.', upsert(k, { done: '' }));
   const f = Core.finish(k, Date.now()); toast(f.done ? 'أُنجزت: ' + k.title : 'أُنجزت. موعدها التالي ' + Core.dayAr(f.due) + '.', upsert(k, f));
@@ -1422,16 +1556,16 @@ function formWallet(r) {
 const shopSum = x => Core.r2((+x.price || 0) * (+x.qty || 1));
 function formShop(r, preset) {
   const old = r && r.id ? r : null; if (!old) return formShopMany(preset || r);
-  const title = F.pick('العنصر', r.title, D().g.shop.map(x => x.title)), qty = F.num('العدد', r.qty || 1), price = F.num('سعر الواحد التقديري', r.price), cat = F.cat('التصنيف', r.cat, 'catShop'), note = F.text('ملاحظة', r.note);
+  const title = F.pick('العنصر', r.title, D().g.shop.map(x => x.title)), qty = F.num('العدد', r.qty || 1), price = F.num('سعر الواحد التقديري', r.price), cat = F.cat('التصنيف', r.cat, 'catShop'), sub = subField(r.sub, r.cat), to = F.seg('القائمة', r.wish ? 1 : '', LISTS, { quiet: 1 }), note = F.text('ملاحظة', r.note);
   return form('تعديل العنصر', dlg => ({
-    body: [fromNote(r), title.el, pair(price.el, qty.el), cat.el, note.el], upd() { const t = (price.get() || 0) * (qty.get() || 1); qty.hint.textContent = t && qty.get() !== 1 ? 'المجموع ' + M(t) : ''; },
-    save() { const p = price.get(); need(!Number.isNaN(p) && !(p < 0), 'السعر غير صحيح.'); return ['حُفظ التعديل.', upsert(old, { t: 'shop', title: need(title.get(), 'اكتب اسم العنصر.'), qty: needNum(qty, 'اكتب العدد.'), price: p, cat: cat.get(), note: note.get() })]; },
+    body: [fromNote(r), !r.done && to.el, title.el, pair(price.el, qty.el), cat.el, sub.el, note.el], upd() { sub.sync(cat.get()); const t = (price.get() || 0) * (qty.get() || 1); qty.hint.textContent = t && qty.get() !== 1 ? 'المجموع ' + M(t) : ''; },
+    save() { const p = price.get(); need(!Number.isNaN(p) && !(p < 0), 'السعر غير صحيح.'); return ['حُفظ التعديل.', upsert(old, { t: 'shop', title: need(title.get(), 'اكتب اسم العنصر.'), qty: needNum(qty, 'اكتب العدد.'), price: p, cat: cat.get(), sub: sub.get(), wish: to.get(), note: note.get() })]; },
     del: () => { closeDlg(dlg, true); toast('حُذف العنصر.', Store.remove([old.id])); },
   }));
 }
 /** عدة عناصر معا: سطر لكل عنصر، وEnter يفتح السطر التالي، ولصق قائمة يوزعها على الأسطر. */
 function formShopMany(r) {
-  r = r || {}; const past = D().g.shop, id = 'dl' + Store.uid(), rows = [], box = h('div', { class: 'many' }), sum = h('p', { class: 'room', hidden: true }), cat = F.cat('التصنيف (لكل العناصر)', r.cat, 'catShop'), note = F.text('ملاحظة', r.note);
+  r = r || {}; const past = D().g.shop, id = 'dl' + Store.uid(), rows = [], box = h('div', { class: 'many' }), sum = h('p', { class: 'room', hidden: true }), cat = F.cat('التصنيف (لكل العناصر)', r.cat, 'catShop'), sub = subField(r.sub, r.cat), to = F.seg('القائمة', r.wish ? 1 : '', LISTS, { quiet: 1 }), note = F.text('ملاحظة', r.note);
   const was = t => { const k = Core.fold(t.trim()); return k && past.filter(x => Core.fold(x.title) === k).sort((a, b) => b.at - a.at)[0]; };
   const add = (after, v) => {
     const o = { t: h('input', { type: 'text', list: id, dir: 'auto', autocomplete: 'off', maxlength: 300, enterkeyhint: 'next', 'aria-label': 'العنصر', placeholder: rows.length ? 'عنصر آخر' : 'مثال: زيت', value: v || '' }), p: h('input', { type: 'text', inputmode: 'decimal', dir: 'ltr', class: 'num', autocomplete: 'off', enterkeyhint: 'next', 'aria-label': 'سعر الواحد' }), q: h('input', { type: 'text', inputmode: 'decimal', dir: 'ltr', class: 'num', autocomplete: 'off', enterkeyhint: 'next', 'aria-label': 'العدد', value: '1' }) };
@@ -1444,14 +1578,14 @@ function formShopMany(r) {
   };
   (r.titles || [[r.title || '']]).forEach(([t, p], i) => { const o = add(null, t); o.src = i; if (p) o.p.value = String(p); }); const val = i => i.value.trim() === '' ? null : Core.parse(i.value);
   const more = btn('wide', [ic('plus'), 'عنصر آخر'], () => add().t.focus());
-  const dlg = form('إضافة إلى المشتريات', () => ({
-    body: [h('datalist', { id }, [...new Set(past.map(x => x.title))].slice(0, 200).map(x => h('option', { value: x }))), h('div', { class: 'mrow mh', 'aria-hidden': 'true' }, h('span', {}, ic('box'), 'العنصر'), h('span', {}, 'السعر'), h('span', {}, 'العدد'), h('i', {})), box, more, sum, cat.el, note.el],
-    upd() { const l = rows.filter(o => o.t.value.trim()), t = l.reduce((a, o) => a + (val(o.p) || 0) * (val(o.q) || 0), 0); sum.hidden = !(t > 0); fill(sum, ic('cash'), Core.count(l.length, 'عنصر واحد', 'عنصران', 'عناصر', 'عنصرا') + '، المجموع التقديري ' + M(t)); },
+  const dlg = form('عناصر جديدة', () => ({
+    body: [to.el, h('datalist', { id }, [...new Set(past.map(x => x.title))].slice(0, 200).map(x => h('option', { value: x }))), h('div', { class: 'mrow mh', 'aria-hidden': 'true' }, h('span', {}, ic('box'), 'العنصر'), h('span', {}, 'السعر'), h('span', {}, 'العدد'), h('i', {})), box, more, sum, cat.el, sub.el, note.el],
+    upd() { sub.sync(cat.get()); const l = rows.filter(o => o.t.value.trim()), t = l.reduce((a, o) => a + (val(o.p) || 0) * (val(o.q) || 0), 0); sum.hidden = !(t > 0); fill(sum, ic('cash'), Core.count(l.length, 'عنصر واحد', 'عنصران', 'عناصر', 'عنصرا') + '، المجموع التقديري ' + M(t)); },
     save() {
       const bad = (i, t) => { i.focus(); throw Object.assign(new Error(t), { soft: 1 }); };
-      const made = []; const l = rows.filter(o => o.t.value.trim() || o.p.value.trim()).map(o => { const t = o.t.value.trim() || bad(o.t, 'اكتب اسم العنصر.'), p = val(o.p), q = val(o.q); if (Number.isNaN(p) || p < 0) bad(o.p, 'سعر «' + t + '» غير صحيح.'); if (!(q > 0)) bad(o.q, 'عدد «' + t + '» غير صحيح.'); const x = was(t); const id = Store.uid(); if (o.src >= 0) made[o.src] = id; return { id, t: 'shop', title: t, price: p, qty: q, cat: cat.get() || (x && x.cat) || '', note: note.get(), nid: r.nid || '' }; });
+      const made = []; const l = rows.filter(o => o.t.value.trim() || o.p.value.trim()).map(o => { const t = o.t.value.trim() || bad(o.t, 'اكتب اسم العنصر.'), p = val(o.p), q = val(o.q); if (Number.isNaN(p) || p < 0) bad(o.p, 'سعر «' + t + '» غير صحيح.'); if (!(q > 0)) bad(o.q, 'عدد «' + t + '» غير صحيح.'); const x = was(t); const id = Store.uid(); if (o.src >= 0) made[o.src] = id; return { id, t: 'shop', title: t, price: p, qty: q, cat: cat.get() || (x && x.cat) || '', sub: sub.get() || (x && !cat.get() && x.sub) || '', wish: to.get(), note: note.get(), nid: r.nid || '', iid: r.iid || '' }; });
       need(l.length, 'اكتب عنصرا واحدا على الأقل.'); const now = Date.now(); l.forEach((x, i) => { x.c = now + i; }); if (r.onsave) setTimeout(() => r.onsave(made)); // قد يُحذف سطر قبل الحفظ، فيبقى مكانه فارغا
-      return [l.length === 1 ? 'أُضيف إلى القائمة.' : 'أُضيف ' + Core.count(l.length, '', 'عنصران', 'عناصر', 'عنصرا') + ' إلى القائمة.', Store.save(l)];
+      const where = to.get() ? 'إلى الأمنيات.' : 'إلى المشتريات.'; return [l.length === 1 ? 'أُضيف ' + where : 'أُضيف ' + Core.count(l.length, '', 'عنصران', 'عناصر', 'عنصرا') + ' ' + where, Store.save(l)];
     },
   }));
   rows[0].t.focus(); return dlg;
@@ -1681,7 +1815,7 @@ function formGoal(r) {
   const old = r && r.id ? r : null, { g, b } = D(); r = r || {};
   const name = F.text('الهدف', r.name, { 'data-first': !old, placeholder: 'مثال: العرس' }), amt = F.num('المبلغ الذي تحتاجه (دج)', r.amount), date = F.date('تريده قبل (اختياري)', r.date), w = F.sel('أين تضع المال؟', r.w || '', [['', 'أكتب ما أجمعه هنا فقط'], ...wOpts(r.w), ['+', '+ محفظة جديدة لهذا الهدف']]), had = F.num('ما جمعته من قبل (دج)', '', { placeholder: '0' }), res = h('div', { class: 'say', hidden: true }), hint = h('small', { class: 'hint' }); w.el.append(hint);
   return form(old ? 'تعديل الهدف' : 'هدف ادخار جديد', dlg => ({
-    body: [name.el, pair(amt.el, date.el), w.el, had.el, res],
+    body: [fromNote(r), name.el, pair(amt.el, date.el), w.el, had.el, res],
     upd() {
       const k = w.get(), v = amt.get() || 0, id = old ? old.id : 'new', both = g.goal.filter(x => !x.done && x.id !== id && x.w && x.w === k); show(had, !old && !k);
       hint.textContent = k === '+' ? 'تُنشأ بهذا الاسم، وتحوّل إليها ما تدخره.' : !k ? 'لا تتغير أرصدة محافظك.' : 'فيها الآن ' + M(b.wallets[k].val) + '. كل ما فيها يُحسب لهذا الهدف' + (both.length ? '، بعد «' + both.map(x => x.name).join('» و«') + '» إن كان أقرب.' : '.');
@@ -1690,7 +1824,7 @@ function formGoal(r) {
       if (!res.hidden) { const p = goalPlan(x); res.className = 'say ' + p[0]; fill(res, ic(p[1]), h('span', { class: 'grow' }, p[2])); }
     },
     save() {
-      const o = { t: 'goal', name: need(name.get(), 'اكتب اسم الهدف.'), amount: needNum(amt, 'اكتب المبلغ الذي تحتاجه.'), date: date.get(), w: w.get() }, list = [], h0 = had.get(); need(!o.date || old || o.date > today(), 'اختر تاريخا بعد اليوم.');
+      const o = { t: 'goal', name: need(name.get(), 'اكتب اسم الهدف.'), amount: needNum(amt, 'اكتب المبلغ الذي تحتاجه.'), date: date.get(), w: w.get(), iid: r.iid || '' }, list = [], h0 = had.get(); need(!o.date || old || o.date > today(), 'اختر تاريخا بعد اليوم.');
       if (o.w === '+') { o.w = Store.uid(); list.push({ id: o.w, t: 'wallet', name: o.name, cur: 'DZD', open: 0, logo: 'pig' }); }
       if (!old && !o.w && h0 !== null) { need(h0 >= 0, 'ما جمعته من قبل غير صحيح.'); if (h0 > 0) o.adds = [{ d: Core.add(today().slice(0, 8) + '01', -1), a: h0, n: 'ما جمعته من قبل' }]; } // قبل هذا الشهر، فلا يُحسب من ادخاره
       list.push(Object.assign({}, old || {}, o)); return [old ? 'حُفظ التعديل.' : 'أُضيف الهدف.', Store.save(list)];
@@ -1762,16 +1896,36 @@ function noteDom(n) { let f = noteMemo.get(n); if (!f) { f = n.html ? cleanNote(
 function refOf(id) { const r = id && Store.find(id); return !r ? null : r.t === 'task' ? { k: 'task', done: !!r.done, r } : r.t === 'shop' ? { k: 'shop', done: !!r.done, r } : r.t === 'tx' ? { k: 'tx', done: true, r } : null; }
 const itemDone = li => { const x = refOf(li.dataset.ref); return x ? x.done : !!li.dataset.c; };
 /** «زيت 650» ← الاسم والسعر */
-const splitPrice = t => { const m = t.trim().match(/^(.*?\D)[\s:،=\-–]+([\d٠-٩][\d٠-٩.,]*)\s*(دج|د\.ج|da|دينار)?\s*$/i), v = m && Core.parse(m[2]); return m && v > 0 ? [m[1].trim(), v] : [t.trim(), 0]; };
+const bare = t => t.trim().replace(/^[-–•*]\s+/, ''), splitPrice = t => { t = bare(t); const m = t.match(/^(.*?\D)[\s:،=\-–]+([\d٠-٩][\d٠-٩.,]*)\s*(دج|د\.ج|da|دينار)?\s*$/i), v = m && Core.parse(m[2]); return m && v > 0 ? [m[1].trim(), v] : [t.trim(), 0]; };
 
 const HUES = [['', 'دون لون'], ['rose', 'وردي'], ['sand', 'أصفر'], ['mint', 'أخضر'], ['sky', 'أزرق'], ['lilac', 'بنفسجي'], ['clay', 'برتقالي'], ['stone', 'رمادي']];
+
+/* ───── أدوات المذكرة: من داخلها ومن الفهرس ───── */
+const noteName = r => r.title || (r.body || '').split('\n').map(x => bare(x.replace(/^[☐☑•] /, ''))).find(Boolean)?.slice(0, 80) || 'مذكرة', noteText = r => [r.title, plainOf(noteDom(r))].filter(Boolean).join('\n\n');
+async function copyText(t) { try { await navigator.clipboard.writeText(t); toast('نُسخ النص.'); } catch (e) { toast('تعذر النسخ من هذا المتصفح.'); } }
+async function shareText(t) { if (!navigator.share) return copyText(t); try { await navigator.share({ text: t }); } catch (e) { if (e.name !== 'AbortError') copyText(t); } }
+function dupNote(r) { toast('أُضيفت نسخة.', Store.save([Object.assign({}, r, { id: Store.uid(), c: Date.now(), rem: '', pin: '', arch: '', pd: '', px: '', ps: '', title: noteName(r) + ' (نسخة)', html: (r.html || '').replace(/ data-ref="[^"]*"/g, '') })])); }
+function hueMenu(cur, pick) { const d = h('dialog', { class: 'small', 'aria-label': 'لون المذكرة' }); d.append(dlgHead(d, 'لون المذكرة'), h('div', { class: 'db swatches' }, HUES.map(([k, t]) => h('button', { type: 'button', 'data-hue': k, 'aria-pressed': String((cur || '') === k), onclick: () => { closeDlg(d, true); pick(k); } }, h('i', {}, (cur || '') === k && ic('check')), t)))); openDlg(d); }
+function remindNote(r, mark) {
+  const k = refOf(r.rem); if (k && !k.done) return formTask(k.r); const day = F.date('التاريخ', Core.add(today(), 1)), time = F.time('الوقت', D().g.set.hour || '08:00');
+  form('تذكير بهذه المذكرة', () => ({ body: [pair(day.el, time.el), h('p', { class: 'soft sm' }, 'يظهر في المهام بعنوان المذكرة، ويصلك تنبيه في وقته.')], ok: 'ذكّرني', save() { const id = Store.uid(), due = need(day.get(), 'اختر التاريخ.'); need(Core.ms(due, time.get() || '23:59') > Date.now(), 'هذا الوقت فات.'); const undo = Store.save([{ id, t: 'task', title: noteName(r), due, time: time.get(), cat: '', nid: r.id }]); mark({ rem: id }); return ['سيصلك التذكير ' + Core.when(due, today()) + ' ' + time.get() + '.', () => { undo(); mark({ rem: '' }); }]; } }));
+}
+/** أدوات المذكرة دون فتحها. */
+function noteMenu(n) {
+  if (!n) return; const id = n.id, put = o => upsert(Store.find(id), o), name = noteName(n), k = refOf(n.rem);
+  actions(name.length > 34 ? name.slice(0, 34) + '…' : name, [
+    ['star', n.pin ? 'إلغاء التثبيت' : 'تثبيت في الأعلى', () => put({ pin: n.pin ? '' : 1 })], ['tags', 'الوسوم', () => formTags(n.tags || [], l => put({ tags: l }))], ['palette', 'اللون', () => hueMenu(n.hue, c => put({ hue: c }))],
+    ['bellplus', k && !k.done ? 'تعديل التذكير' : 'تذكير', () => remindNote(Store.find(id), put)], [n.arch ? 'unarchive' : 'archive', n.arch ? 'إخراج من الأرشيف' : 'أرشفة', () => toast(n.arch ? 'خرجت من الأرشيف.' : 'نُقلت إلى الأرشيف.', put({ arch: n.arch ? '' : 1 }))],
+    ['route', 'إلى خطة يوم', () => formBlock('note', [Store.find(id)])], ['share', 'إرسال النص', () => shareText(noteText(n))], ['copy', 'نسخ النص', () => copyText(noteText(n))], ['note', 'نسخة من المذكرة', () => dupNote(n)], ['trash', 'حذف المذكرة', () => toast('حُذفت المذكرة.', Store.remove([id])), 'bad'],
+  ]);
+}
 
 /* ───── المذكرة: تُحفظ وحدها أثناء الكتابة ───── */
 function formNote(r, preset) {
   let rec = r && r.id ? r : Object.assign({ t: 'note', date: today(), kind: 'note' }, preset), timer = 0, saving = false, last = null, hist = [], at = -1, snapT = 0; const start = rec.id ? rec : null;
   const dlg = h('dialog', { class: 'paper', 'aria-label': 'مذكرة' }), state = h('span', { class: 'soft sm', role: 'status' });
   const title = h('input', { class: 'nt', type: 'text', placeholder: 'العنوان', 'aria-label': 'العنوان', maxlength: 200, dir: 'auto', value: rec.title || '', enterkeyhint: 'next' }), ed = h('div', { class: 'ed', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'النص', 'data-hint': 'اكتب هنا…' }), tags = h('input', { type: 'text', placeholder: 'وسوم تفصل بينها فاصلة', 'aria-label': 'الوسوم', value: (rec.tags || []).join('، ') }), date = dateBox(rec.date, { 'aria-label': 'التاريخ' });
-  const list = () => [...new Set(tags.value.split(/[،,#]/).map(x => x.trim()).filter(Boolean))].slice(0, 12), kind = F.seg('النوع', rec.kind || 'note', [['note', 'مذكرة', 'note'], ['day', 'يومية', 'cal']], { quiet: 1 }), what = h('p', { class: 'soft sm what' }), chips = h('div', { class: 'chips wrap nchips' });
+  const list = () => [...new Set(tags.value.split(/[،,#]/).map(Core.tagNorm).filter(Boolean))].slice(0, 12), kind = F.seg('النوع', rec.kind || 'note', [['note', 'مذكرة', 'note'], ['day', 'يومية', 'cal']], { quiet: 1 }), what = h('p', { class: 'soft sm what' }), chips = h('div', { class: 'chips wrap nchips' });
   ed.append(noteDom(rec).cloneNode(true));
 
   /* ── الحفظ ── */
@@ -1788,6 +1942,8 @@ function formNote(r, preset) {
   const dirty = () => { state.textContent = '…'; clearTimeout(timer); timer = setTimeout(flush, 900); };
   /** يغيّر خاصية في المذكرة نفسها (لون، تثبيت، أرشيف). */
   const mark = o => { flush(); if (!rec.id) { Object.assign(rec, o); return () => {}; } saving = true; const undo = upsert(rec, o); rec = Store.find(rec.id); saving = false; return undo; };
+
+  const live = o => { if (dlg.isConnected) { mark(o); paint(); } };
 
   /* ── الأسطر والمؤشر ── */
   const units = () => [...ed.querySelectorAll('p,h3,li')], unitOf = (n, o) => { if (n === ed) n = ed.childNodes[Math.min(o, ed.childNodes.length - 1)] || ed; const e = n.nodeType === 1 ? n : n.parentElement, u = e.closest('p,h3,li') || e.querySelector('p,h3,li'); return u && ed.contains(u) ? u : null; };
@@ -1845,7 +2001,7 @@ function formNote(r, preset) {
   function turn(us, k) {
     const ps = us.map(u => { if (u.nodeName === 'LI') return out1(u); if (u.nodeName === 'H3') { const p = document.createElement('p'); p.append(...u.childNodes); u.replaceWith(p); return p; } return u; });
     if (k === 'p') return; if (k === 'h3') return ps.forEach(p => { const e = document.createElement('h3'); e.append(...p.childNodes); p.replaceWith(e); });
-    let l = h(k === 'ol' ? 'ol' : 'ul', { class: k === 'cl' ? 'cl' : null }); ps[0].before(l); ps.forEach(p => { const li = document.createElement('li'); li.append(...p.childNodes); l.append(li); p.remove(); });
+    let l = h(k === 'ol' ? 'ol' : 'ul', { class: k === 'cl' ? 'cl' : null }); ps[0].before(l); ps.forEach(p => { const li = document.createElement('li'); li.append(...p.childNodes); const d = li.firstChild; if (d && d.nodeType === 3 && k !== 'ol') d.data = d.data.replace(/^\s*[-–•*]\s+(?=\S)/, ''); l.append(li); p.remove(); });
     const same = x => x && x.nodeName === l.nodeName && x.className === l.className, b = l.previousElementSibling, a = l.nextElementSibling; if (same(b)) { b.append(...l.childNodes); l.remove(); l = b; } if (same(a)) { l.append(...a.childNodes); a.remove(); }
   }
   function block(k) { const p = sel() || (put(), last), us = picked(); if (!us.length) return; snap(); turn(us, us.every(u => kindOf(u) === k) ? 'p' : k); put(p); after(); put(p); }
@@ -1863,9 +2019,9 @@ function formNote(r, preset) {
   const textOf = li => li.textContent.trim();
   const tie = (lis, ids) => { snap(); lis.forEach((li, i) => { if (ids[i] && ed.contains(li)) li.dataset.ref = ids[i]; }); refs(); snap(); flush(); tools(); };
   function linkMenu(li) {
-    flush(); const x = refOf(li.dataset.ref), t = textOf(li), d = h('dialog', { class: 'small', 'aria-label': 'ربط البند' }), many = [...ed.querySelectorAll('ul.cl>li')].filter(k => textOf(k) && !itemDone(k) && !refOf(k.dataset.ref)), nid = rec.id, [name, price] = splitPrice(t);
+    flush(); const x = refOf(li.dataset.ref), t = bare(textOf(li)), d = h('dialog', { class: 'small', 'aria-label': 'ربط البند' }), many = [...ed.querySelectorAll('ul.cl>li')].filter(k => textOf(k) && !itemDone(k) && !refOf(k.dataset.ref)), nid = rec.id, [name, price] = splitPrice(t);
     const b = (i, label, fn) => h('button', { type: 'button', onclick: () => { closeDlg(d, true); fn(); } }, ic(i), label), what2 = { task: 'مهمة', shop: 'مشترى', tx: 'مصروف' };
-    const bulkTask = () => { const now = Date.now(), l = many.map((k, i) => ({ id: Store.uid(), c: now + i, t: 'task', title: textOf(k), nid })), undo = Store.save(l); tie(many, l.map(k => k.id)); toast('أُضيفت ' + Core.count(l.length, 'مهمة واحدة', 'مهمتان', 'مهام', 'مهمة') + '.', undo); };
+    const bulkTask = () => { const now = Date.now(), l = many.map((k, i) => ({ id: Store.uid(), c: now + i, t: 'task', title: bare(textOf(k)), nid })), undo = Store.save(l); tie(many, l.map(k => k.id)); toast('أُضيفت ' + Core.count(l.length, 'مهمة واحدة', 'مهمتان', 'مهام', 'مهمة') + '.', undo); };
     d.append(dlgHead(d, x ? 'مربوط بـ' + what2[x.k] : 'ربط «' + (t.length > 40 ? t.slice(0, 40) + '…' : t) + '»'), h('div', { class: 'db' }, x ? h('div', { class: 'adds one' }, b('link', 'فتح ' + { task: 'المهمة', shop: 'المشترى', tx: 'المصروف' }[x.k], () => ({ task: formTask, shop: formShop, tx: formTx })[x.k](x.r)), b('x', 'فك الربط، ويبقى الاثنان', () => { snap(); delete li.dataset.ref; after(); flush(); })) : [
       h('p', { class: 'soft sm' }, 'إذا شطبت البند هنا أُنجز هناك، والعكس.'), h('div', { class: 'adds one' }, b('task', 'أضفه إلى المهام', () => formTask(null, { title: t, nid, onsave: id => tie([li], [id]) })), b('shop', 'أضفه إلى المشتريات', () => formShop(null, { titles: [[name, price]], nid, onsave: ids => tie([li], ids) })), b('out', 'سجّله مصروفا دفعته', () => formTx({ kind: 'out', amount: price || '', note: name, nid, onsave: id => tie([li], [id]) }))),
       many.length > 1 && [h('h3', { class: 'gap' }, 'كل البنود الباقية (' + many.length + ')'), h('div', { class: 'adds one' }, b('task', 'أضفها كلها إلى المهام', bulkTask), b('shop', 'أضفها كلها إلى المشتريات', () => formShop(null, { titles: many.map(k => splitPrice(textOf(k))), nid, onsave: ids => tie(many, ids) })))]]));
@@ -1912,7 +2068,7 @@ function formNote(r, preset) {
   const bar = h('div', { class: 'tbar', role: 'toolbar', 'aria-label': 'أدوات الكتابة' }, tb('undo', 'undo', 'تراجع', () => travel(-1)), tb('redo', 'redo', 'إعادة', () => travel(1)), gapEl(),
     tb('cl', 'checks', 'قائمة شطب', () => block('cl')), tb('image', 'image', 'إضافة صورة', () => pickImage(addPic, true)), gapEl(),
     tb('h3', 'head', 'عنوان', () => block('h3')), tb('bold', 'bold', 'خط عريض', () => style('bold')), tb('mark', 'mark', 'تظليل', glow), tb('ul', 'list', 'قائمة نقاط', () => block('ul')), tb('ol', 'nums', 'قائمة مرقمة', () => block('ol')), tb('italic', 'italic', 'خط مائل', () => style('italic')), tb('underline', 'under', 'تسطير', () => style('underline')), tb('strikeThrough', 'strike', 'شطب النص', () => style('strikeThrough')));
-  const tops = [tb('hue', 'palette', 'لون المذكرة', () => hueMenu()), tb('bell', 'bellplus', 'تذكير', later(remind)), tb('arch', rec.arch ? 'unarchive' : 'archive', rec.arch ? 'إخراج من الأرشيف' : 'أرشفة', () => { const on = !rec.arch, undo = mark({ arch: on ? 1 : '' }); if (!rec.id) return toast('اكتب شيئا أولا.'); closeDlg(dlg, true); toast(on ? 'نُقلت إلى الأرشيف.' : 'خرجت من الأرشيف.', undo); })], more = tb('more', 'more', 'المزيد', later(moreNote));
+  const tops = [tb('hue', 'palette', 'لون المذكرة', () => hueMenu(rec.hue, k => live({ hue: k }))), tb('bell', 'bellplus', 'تذكير', later(() => rec.id ? remindNote(rec, live) : toast('اكتب شيئا أولا.'))), tb('arch', rec.arch ? 'unarchive' : 'archive', rec.arch ? 'إخراج من الأرشيف' : 'أرشفة', () => { const on = !rec.arch, undo = mark({ arch: on ? 1 : '' }); if (!rec.id) return toast('اكتب شيئا أولا.'); closeDlg(dlg, true); toast(on ? 'نُقلت إلى الأرشيف.' : 'خرجت من الأرشيف.', undo); })], more = tb('more', 'more', 'المزيد', later(moreNote));
   bar.addEventListener('mousedown', e => e.preventDefault()); // يبقى المؤشر في مكانه
   function tools() {
     T.undo.disabled = at <= 0 && !(at === 0 && hist[0].x !== shot()); T.redo.disabled = at >= hist.length - 1; const inside = ed.contains(document.activeElement) || document.activeElement === ed, u = inside && picked()[0], k = u ? kindOf(u) : '', a = getSelection().anchorNode;
@@ -1920,17 +2076,10 @@ function formNote(r, preset) {
   }
   const moved = () => { if (!dlg.isConnected) return document.removeEventListener('selectionchange', moved); if (ed.contains(getSelection().anchorNode)) { sel(); tools(); } }; document.addEventListener('selectionchange', moved);
   const paint = () => { dlg.dataset.hue = rec.hue || ''; const k = refOf(rec.rem); show(what, !start); what.textContent = kind.get() === 'day' ? 'يومية: ما حدث معك في يوم بعينه، وتُرتب بتاريخها.' : 'مذكرة: فكرة أو معلومة أو قائمة ترجع إليها متى شئت.'; fill(chips, k && h('button', { type: 'button', onclick: () => formTask(k.r) }, ic('bell'), (k.done ? 'انتهى تذكير ' : 'تذكير ') + (k.r.due ? Core.when(k.r.due, today()) + (k.r.time ? ' ' + k.r.time : '') : '')), rec.arch && h('button', { type: 'button', disabled: true }, ic('archive'), 'في الأرشيف')); chips.hidden = !chips.firstChild; };
-  function hueMenu() { const d = h('dialog', { class: 'small', 'aria-label': 'لون المذكرة' }); d.append(dlgHead(d, 'لون المذكرة'), h('div', { class: 'db swatches' }, HUES.map(([k, t]) => h('button', { type: 'button', 'data-hue': k, 'aria-pressed': String((rec.hue || '') === k), onclick: () => { mark({ hue: k }); paint(); closeDlg(d, true); } }, h('i', {}, (rec.hue || '') === k && ic('check')), t)))); openDlg(d); }
-  function remind() {
-    if (!rec.id) return toast('اكتب شيئا أولا.'); const k = refOf(rec.rem); if (k && !k.done) return formTask(k.r); const name = rec.title || (rec.body || '').split('\n')[0].replace(/^[☐☑•] /, '').slice(0, 80) || 'مذكرة', day = F.date('التاريخ', Core.add(today(), 1)), time = F.time('الوقت', D().g.set.hour || '08:00');
-    form('تذكير بهذه المذكرة', () => ({ body: [pair(day.el, time.el), h('p', { class: 'soft sm' }, 'يظهر في المهام بعنوان المذكرة، ويصلك تنبيه في وقته.')], ok: 'ذكّرني', save() { const id = Store.uid(), due = need(day.get(), 'اختر التاريخ.'); need(Core.ms(due, time.get() || '23:59') > Date.now(), 'هذا الوقت فات.'); const undo = Store.save([{ id, t: 'task', title: name, due, time: time.get(), cat: '', nid: rec.id }]); mark({ rem: id }); paint(); return ['سيصلك التذكير ' + Core.when(due, today()) + ' ' + time.get() + '.', () => { undo(); if (dlg.isConnected) { mark({ rem: '' }); paint(); } }]; } }));
-  }
   const whole = () => [rec.title, plainOf(cleanNote(ed))].filter(Boolean).join('\n\n');
-  async function copy() { try { await navigator.clipboard.writeText(whole()); toast('نُسخ النص.'); } catch (e) { toast('تعذر النسخ من هذا المتصفح.'); } }
-  async function share() { if (!rec.id) return toast('اكتب شيئا أولا.'); if (!navigator.share) return copy(); try { await navigator.share({ text: whole() }); } catch (e) { if (e.name !== 'AbortError') copy(); } }
   function moreNote() {
     const d = h('dialog', { class: 'small', 'aria-label': 'المزيد' }), b = (i, t, fn) => h('button', { type: 'button', onclick: () => { closeDlg(d, true); fn(); } }, ic(i), t), items = [...ed.querySelectorAll('ul.cl>li')].filter(textOf), ticked = items.filter(itemDone);
-    d.append(dlgHead(d, 'المزيد'), h('div', { class: 'db adds one' }, b('share', 'إرسال النص إلى شخص أو تطبيق', share), b('copy', 'نسخ النص', copy), rec.id && b('note', 'نسخة من المذكرة', () => { const o = Object.assign({}, rec, { id: Store.uid(), c: 0, rem: '', pin: '', title: ((rec.title || '') + ' (نسخة)').trim(), html: (rec.html || '').replace(/ data-ref="[^"]*"/g, '') }); const undo = Store.save([o]); closeDlg(dlg, true); toast('أُضيفت نسخة.', undo); }), b('clear', 'إزالة التنسيق مما ظللته', plainStyle),
+    d.append(dlgHead(d, 'المزيد'), h('div', { class: 'db adds one' }, b('share', 'إرسال النص إلى شخص أو تطبيق', () => rec.id ? shareText(whole()) : toast('اكتب شيئا أولا.')), b('copy', 'نسخ النص', () => copyText(whole())), rec.id && b('note', 'نسخة من المذكرة', () => { const r = rec; closeDlg(dlg, true); dupNote(r); }), b('clear', 'إزالة التنسيق مما ظللته', plainStyle),
       ticked.length > 0 && b('checks', 'إلغاء شطب الكل', () => { snap(); ticked.forEach(li => { if (!refOf(li.dataset.ref)) delete li.dataset.c; }); after(); flush(); }), ticked.length > 0 && b('trash', 'حذف البنود المشطوبة (' + ticked.length + ')', () => { snap(); ticked.forEach(li => { const l = li.parentNode; li.remove(); if (!l.firstChild) l.remove(); }); after(); flush(); toast('حُذفت من المذكرة. زر التراجع يعيدها.'); }),
       rec.id && b('trash', 'حذف المذكرة', () => { clearTimeout(timer); timer = 0; const id = rec.id; dlg.guard = null; closeDlg(dlg, true); toast('حُذفت المذكرة.', Store.remove([id])); })));
     openDlg(d);
@@ -1938,12 +2087,12 @@ function formNote(r, preset) {
 
   /* ── النافذة ── */
   const pin = icoBtn('star', 'تثبيت في الأعلى', () => { mark({ pin: rec.pin ? '' : 1 }); pin.setAttribute('aria-pressed', String(!!rec.pin)); }, { 'aria-pressed': String(!!rec.pin) });
-  const wrap = h('div', { class: 'db' }, title, h('div', { class: 'nmeta' }, kind.el, date.box, tags), what, chips, ed);
+  const wrap = h('div', { class: 'db' }, title, h('div', { class: 'nmeta' }, kind.el, date.box, h('div', { class: 'tagin' }, tags, icoBtn('tags', 'اختيار الوسوم', () => formTags(list(), l => { tags.value = l.join('، '); dirty(); flush(); })))), what, chips, ed);
   wrap.addEventListener('input', e => { if (!ed.contains(e.target)) { dirty(); paint(); } }); title.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); put({ a: [0, 0], z: [0, 0] }); } });
   wrap.addEventListener('click', e => { if (e.target === wrap) put(); });
   dlg.append(h('div', { class: 'dh' }, btn('go', 'تم', () => closeDlg(dlg)), h('span', { class: 'grow' }, state), pin, tops, more), wrap, bar);
   openDlg(dlg, () => { if (timer) flush(); return false; }); dlg.flush = () => { if (timer) flush(); }; dlg.draw = () => {
-    const n = rec.id && !saving && !timer && Store.find(rec.id); if (n && n !== rec) { const text = ['title', 'body', 'html'].some(k => (n[k] || '') !== (rec[k] || '')); rec = n; if (text) { title.value = n.title || ''; ed.replaceChildren(noteDom(n).cloneNode(true)); norm(); snap(); } } // عُدّلت من جهاز آخر
+    const n = rec.id && !saving && !timer && Store.find(rec.id); if (n && n !== rec) { const text = ['title', 'body', 'html'].some(k => (n[k] || '') !== (rec[k] || '')); rec = n; if (list().join() !== (n.tags || []).join()) tags.value = (n.tags || []).join('، '); if (text) { title.value = n.title || ''; ed.replaceChildren(noteDom(n).cloneNode(true)); norm(); snap(); } } // عُدّلت من جهاز آخر
     refs(); paint();
   };
   norm(); refs(); snap(); paint(); tools(); if (!start) { if (preset && preset.title) put(); else title.focus(); }
@@ -1963,8 +2112,10 @@ function findAll() {
   g.tx.forEach(x => { const c = curOf(x.w); put('العمليات', x.kind === 'move' ? 'swap' : x.cat ? catIcon(x.cat) : x.kind, x.note || x.cat || { in: 'دخل', out: 'مصروف', move: 'تحويل' }[x.kind], [{ in: 'دخل', out: 'مصروف', move: 'تحويل' }[x.kind] + ' ' + M(x.amount, c), day(x.date), x.note && x.cat, wName(x.w) + (x.kind === 'move' ? ' إلى ' + wName(x.w2) : '')], x.date, () => formTx(Store.find(x.id)), [cash(x.amount), cash(x.amount2)]); });
   g.sale.forEach(s => put('البيع', 'tag', s.item, [s.sold ? 'بيع بـ ' + M(s.price) : 'لم يُبع بعد', s.who, day(s.date)], s.date, () => formSale(Store.find(s.id)), [cash(s.price), cash(s.cost), s.note]));
   b.debts.forEach(d => put('السلف والديون', 'debt', d.who, [(d.dir === 'in' ? 'لك عنده ' : 'عليك له ') + M(d.open ? d.left : d.amount, d.cur) + (d.open ? '' : '، سُدّد'), d.note, day(d.date)], d.date, () => openDebt(d.id), [cash(d.amount), cash(d.left), d.phone, ...d.pays.flatMap(p => [p.note, cash(p.amount), day(p.date)])]));
-  g.shop.forEach(x => put('المشتريات', x.done ? 'done' : 'shop', x.title, [x.done ? 'اشتُري' : 'في القائمة', x.cat, +x.price > 0 && M(shopSum(x))], Core.iso(x.c || 0), () => formShop(Store.find(x.id)), [x.note, cash(x.price)]));
-  g.note.forEach(n => put('المذكرات', n.kind === 'day' ? 'cal' : 'note', n.title || (n.body || '').split('\n')[0].slice(0, 80) || 'مذكرة', [day(n.date), ...(n.tags || []).map(t => '#' + t), n.arch && 'في الأرشيف'], n.date, () => formNote(Store.find(n.id)), [n.body], n.body));
+  g.shop.forEach(x => put('المشتريات', x.done ? 'done' : x.wish ? 'star' : 'shop', x.title, [x.done ? 'اشتُري' : x.wish ? 'في الأمنيات' : 'في القائمة', x.cat, x.sub, +x.price > 0 && M(shopSum(x))], Core.iso(x.c || 0), () => formShop(Store.find(x.id)), [x.note, cash(x.price)]));
+  g.note.forEach(n => put('المذكرات', n.kind === 'day' ? 'cal' : 'note', n.title || (n.body || '').split('\n')[0].slice(0, 80) || 'مذكرة', [day(n.date), ...(n.tags || []).map(t => '#' + t.replace('/', ' / ')), n.arch && 'في الأرشيف'], n.date, () => formNote(Store.find(n.id)), [n.body], n.body));
+  g.idea.forEach(n => put('الأفكار', 'bulb', n.title, [n.cat, day(n.date)], n.date, () => formIdea(Store.find(n.id)), [n.note], n.note));
+  g.storm.forEach(n => put('العصف الذهني', 'bolt', n.title, [day(n.date)], n.date, () => openSession(n.id), [n.body], n.body));
   g.wallet.forEach(w => put('المحافظ', 'money', w.name, [M(b.wallets[w.id].qty, w.cur)], T, () => openWallet(w.id)));
   Core.fixes(g, T).forEach(f => put('المصاريف الثابتة', 'rep', f.name, [Core.EVERY[f.every], f.amount > 0 && M(f.amount, fixCur(f)), f.rec.cat], T, () => openFix(f.id), [cash(f.amount)]));
   Core.goals(g, b, T).forEach(x => put('أهداف الادخار', 'target', x.name, ['جمعت ' + M(x.have) + ' من ' + M(x.amount)], x.date || T, () => openGoal(x.id), [cash(x.amount)]));
@@ -2048,9 +2199,395 @@ function openWeek(end) {
   openDlg(dlg); dlg.draw(); return dlg;
 }
 
+/* ───── المشتريات والأمنيات: تصنيف، وتحته مجموعات ───── */
+const LISTS = [['', 'المشتريات', 'shop'], [1, 'الأمنيات', 'star']], NOCAT = 'دون تصنيف';
+const subsOf = c => [...new Set(D().g.shop.filter(x => x.sub && (x.cat || '') === c).map(x => x.sub))];
+/** حقل المجموعة: يعرض مجموعات التصنيف المختار. sync(التصنيف) كلما تغير. */
+function subField(v, cat) { let at = cat || ''; const f = F.one('المجموعة داخل التصنيف (اختياري)', v, subsOf(at), null, 'مثال: المطبخ'); f.sync = c => { if (c !== at) { at = c; f.list(subsOf(c)); } }; return f; }
+const itemsAr = n => Core.count(n, 'عنصر واحد', 'عنصران', 'عناصر', 'عنصرا');
+/** أين يُضاف العنصر الجديد حسب ما هو معروض. */
+const shopAt = o => Object.assign({ wish: S.sl ? 1 : '', cat: S.scat === NOCAT ? '' : S.scat }, o);
+
+function formMove(l) {
+  const same = k => l.every(x => (x[k] || '') === (l[0][k] || '')) ? l[0][k] || '' : '', cat = F.cat('التصنيف', same('cat'), 'catShop'), sub = subField(same('cat') ? same('sub') : '', same('cat'));
+  return form(l.length === 1 ? 'نقل «' + l[0].title + '»' : 'نقل ' + itemsAr(l.length), () => ({
+    body: [cat.el, sub.el], ok: 'نقل', upd() { sub.sync(cat.get()); },
+    save() { const c = cat.get(), s = sub.get(); need(c || s, 'اختر التصنيف أو المجموعة.'); S.pick = null; return ['نُقل إلى «' + (s || c) + '».', Store.save(l.map(x => Object.assign({}, x, { cat: c || x.cat || '', sub: s })))]; },
+  }));
+}
+function wishTo(l, on) { S.pick = null; toast((l.length === 1 ? 'نُقل ' : 'نُقلت ' + itemsAr(l.length) + ' ') + (on ? 'إلى الأمنيات.' : 'إلى المشتريات.'), Store.save(l.map(x => Object.assign({}, x, { wish: on ? 1 : '' })))); }
+function dropShop(l) { S.pick = null; const paid = l.some(x => D().g.tx.some(k => k.shop === x.id)); toast((l.length === 1 ? 'حُذف «' + l[0].title + '».' : 'حُذفت ' + itemsAr(l.length) + '.') + (paid ? ' بقي المصروف مسجلا.' : ''), Store.remove(l.map(x => x.id))); }
+function shopMenu(x) {
+  actions(x.title, [['pen', 'تعديل', () => formShop(Store.find(x.id))], ['layers', 'نقل إلى تصنيف أو مجموعة', () => formMove([x])],
+    !x.done && ['route', 'إلى خطة يوم', () => formBlock('shop', [Store.find(x.id)])], !x.done && (x.wish ? ['shop', 'نقل إلى المشتريات', () => wishTo([x], 0)] : ['star', 'نقل إلى الأمنيات', () => wishTo([x], 1)]), !x.done && x.wish && ['target', 'ادّخر لها (هدف ادخار)', () => formGoal({ name: x.title, amount: shopSum(x) || '' })],
+    ['trash', 'حذف', () => dropShop([x]), 'bad']]);
+}
+
+function vShop() {
+  const { g } = D(), all = g.shop.slice().sort((a, b) => (a.c || 0) - (b.c || 0)), live = all.filter(x => !x.done), wish = !!S.sl, mine = live.filter(x => !!x.wish === wish), done = wish ? [] : all.filter(x => x.done).sort((a, b) => b.done - a.done);
+  const sum = l => l.reduce((a, x) => a + shopSum(x), 0), spent = done.reduce((a, x) => a + (x.real == null || x.real === '' ? shopSum(x) : +x.real), 0), catOf = x => x.cat || NOCAT, cats = [...new Set(mine.map(catOf))]; if (S.scat && !cats.includes(S.scat)) S.scat = '';
+  const open = mine.filter(x => !S.scat || catOf(x) === S.scat), miss = open.filter(x => !+x.price).length, buy = live.filter(x => !x.wish); if (S.pick) { const ids = new Set(open.map(x => x.id)); S.pick = open.length ? new Set([...S.pick].filter(id => ids.has(id))) : null; }
+  const pick = S.pick, flip = l => { const on = l.every(x => pick.has(x.id)); l.forEach(x => on ? pick.delete(x.id) : pick.add(x.id)); render(); };
+  const row = x => {
+    const sel = pick && !x.done, tap = sel ? () => flip([x]) : () => formShop(x), on = sel ? pick.has(x.id) : !!x.done;
+    return h('div', { class: 'tk' + (x.done ? ' done' : '') + (sel ? ' sel' + (on ? ' on' : '') : '') }, h('button', { type: 'button', class: 'ck', role: 'checkbox', 'aria-checked': String(on), 'aria-label': (sel ? 'تحديد ' : 'اشتريت ') + x.title, onclick: sel ? tap : () => buyShop(x) }, ic('check')),
+      h('button', { type: 'button', class: 'b', onclick: tap }, h('span', { class: 'ttl' }, x.title), h('span', { class: 'sub2' }, x.done && x.sub && h('i', {}, x.sub), +x.qty !== 1 && h('i', {}, +x.price ? Core.num(x.qty) + ' × ' + Core.num(x.price) : 'العدد ' + Core.num(x.qty)), x.note && h('i', {}, x.note), x.nid && Store.find(x.nid) && h('i', {}, ic('note'), 'مذكرة'))),
+      h('b', { class: 'amt' }, x.done && x.real != null && x.real !== '' ? M(x.real) : +x.price ? M(shopSum(x)) : h('small', { class: 'soft' }, 'دون سعر')), !sel && icoBtn('more', 'أدوات ' + x.title, () => shopMenu(Store.find(x.id))));
+  };
+  const side = (l, o) => pick ? icoBtn('checks', 'تحديد الكل هنا', () => flip(l)) : icoBtn('plus', 'إضافة إلى ' + (o.sub || o.cat || NOCAT), () => formShop(null, shopAt(o)));
+  /* ملاحظة واحدة تتكرر في عناصر كثيرة هي في الحقيقة مجموعة */
+  const off = Store.ls.get('df.nogrp') || [], hint = c => {
+    const m = {}; all.filter(x => catOf(x) === c && !x.sub && x.note && x.note.length <= 30).forEach(x => { const k = 'k' + Core.fold(x.note.trim()); (m[k] = m[k] || []).push(x); });
+    const l = Object.keys(m).filter(k => m[k].length > 2 && !off.includes(c + k)).map(k => m[k]).sort((a, b) => b.length - a.length)[0]; if (!l) return null; const t = l[0].note.trim();
+    return h('div', { class: 'say grphint' }, ic('layers'), h('span', { class: 'grow' }, 'كتبت «' + t + '» ملاحظة في ' + itemsAr(l.length) + '. هل تجعلها مجموعة؟'), btn('sm', 'اجعلها مجموعة', () => toast('صارت «' + t + '» مجموعة.', Store.save(l.map(x => Object.assign({}, x, { sub: t, note: '' }))))), icoBtn('x', 'لا، أبقها ملاحظة', () => { Store.ls.set('df.nogrp', [...off, c + 'k' + Core.fold(t)]); render(); }));
+  };
+  const shut = Store.ls.get('df.shut') || [], group = (c, s, l) => {
+    const key = c + '/' + s, hid = shut.includes(key), had = done.filter(x => catOf(x) === c && x.sub === s).length;
+    return h('div', { class: 'grp' }, h('div', { class: 'gh' }, h('button', { type: 'button', class: 'gt', 'aria-expanded': String(!hid), onclick: () => { Store.ls.set('df.shut', hid ? shut.filter(k => k !== key) : [...shut, key]); render(); } }, ic('next'), h('b', {}, s), h('span', { class: 'soft sm' }, had ? 'اشتُري ' + had + ' من ' + (had + l.length) : itemsAr(l.length))), sum(l) > 0 && h('span', { class: 'soft sm' }, M(sum(l))), side(l, { cat: c === NOCAT ? '' : c, sub: s })), !hid && h('div', { class: 'list' }, l.map(row)));
+  };
+  const block = c => {
+    const l = open.filter(x => catOf(x) === c), loose = l.filter(x => !x.sub), subs = [...new Set(l.map(x => x.sub).filter(Boolean))]; if (!l.length) return null;
+    return secI(c, catIcon(c), [sum(l) > 0 && h('span', { class: 'soft sm' }, M(sum(l))), side(l, { cat: c === NOCAT ? '' : c, sub: '' })], !pick && hint(c), loose.length > 0 && h('div', { class: 'list' }, loose.map(row)), subs.map(s => group(c, s, l.filter(x => x.sub === s))));
+  };
+  const tile = (t, v) => h('div', { class: 'tile' }, h('span', {}, lab(t)), h('b', {}, v)), got = pick ? open.filter(x => pick.has(x.id)) : [];
+  const act = (i, t, fn, cls) => h('button', { type: 'button', class: cls || null, disabled: !got.length, onclick: fn }, ic(i), h('span', {}, t));
+  return [tabs('المشتريات والأمنيات', 'sl', [['', 'المشتريات' + (buy.length ? ' (' + buy.length + ')' : ''), 'shop'], ['wish', 'الأمنيات' + (live.length > buy.length ? ' (' + (live.length - buy.length) + ')' : ''), 'star']], { scat: '', pick: null }),
+    wish ? [h('p', { class: 'soft sm lead' }, 'ما تتمنى شراءه يوما ما. لا يُحسب في «باقي للشراء»، وتنقله إلى المشتريات حين تقرر.'), mine.length > 0 && h('div', { class: 'tiles three duo' }, tile('العدد', String(mine.length)), tile('ثمنها كلها', M(sum(mine))))]
+      : all.some(x => !x.wish) && h('div', { class: 'tiles three' }, tile('باقي للشراء', M(sum(buy))), tile('اشتُري', M(spent)), tile('المجموع', M(sum(buy) + spent))),
+    cats.length > 1 && h('div', { class: 'chips' }, ['', ...cats].map(c => h('button', { type: 'button', 'aria-pressed': String(S.scat === c), onclick: () => set({ scat: c }) }, ic(c ? catIcon(c) : 'grid'), c || 'الكل'))),
+    mine.length > 0 && h('div', { class: 'tools' }, linkBtn([ic('checks'), pick ? 'إلغاء التحديد' : 'تحديد عدة عناصر'], () => set({ pick: pick ? null : new Set() })), linkBtn([ic('layers'), 'التصنيفات والمجموعات'], () => openTags('shop'))),
+    (S.scat ? [S.scat] : cats).map(block), !mine.length && (wish ? empty('لا أمنيات بعد.', 'أمنية جديدة', () => formShop(null, shopAt())) : all.some(x => !x.wish) ? h('p', { class: 'blank box' }, 'اشتريت كل ما في القائمة.') : empty('قائمة المشتريات فارغة.', 'إضافة عنصر', () => formShop(null, shopAt()))),
+    miss > 0 && h('p', { class: 'foot soft sm' }, itemsAr(miss) + ' دون سعر، فالمجموع أقل من الحقيقي.'),
+    done.length > 0 && !pick && h('section', { class: 'sec' }, h('div', { class: 'sh' }, h('h2', { class: 'grow' }, lab('اشتُري')), linkBtn('إزالة المشتراة', () => toast('أُزيلت من القائمة، وبقي مصروفها مسجلا.', Store.remove(done.map(x => x.id))))), h('div', { class: 'list' }, done.map(row))),
+    pick && h('div', { class: 'pickbar', role: 'toolbar', 'aria-label': 'ما حددته' }, h('b', { 'aria-live': 'polite' }, got.length ? itemsAr(got.length) : 'حدد عناصر'), act('layers', 'نقل', () => formMove(got)), wish ? act('shop', 'مشتريات', () => wishTo(got, 0)) : act('star', 'أمنيات', () => wishTo(got, 1)), act('trash', 'حذف', () => dropShop(got), 'bad'), h('button', { type: 'button', onclick: () => set({ pick: null }) }, ic('x'), h('span', {}, 'إلغاء')))];
+}
+
+/* ───── تعديل الوسوم والتصنيفات: الاسم، وما يتبعه، والحذف ───── */
+const pathOf = (up, name) => up ? up + '/' + name : name;
+const TAGS = {
+  note: {
+    title: 'وسوم المذكرات', word: ['الوسم', 'وسم مستقل'], n: n => Core.count(n, 'مذكرة واحدة', 'مذكرتان', 'مذكرات', 'مذكرة'), icon: x => x.lv === 1 ? 'tag' : 'hash', gone: 'حُذف الوسم، وبقيت مذكراته.',
+    hint: 'اضغط وسما لتغيير اسمه، أو جعله تابعا لوسم آخر، أو حذفه.', tree: () => Core.tagTree(D().g.note.map(n => n.tags)), bad: t => /[\/،,#]/.test(t) && 'اكتب الاسم دون فاصلة أو # أو /.',
+    move(x, to) { const from = pathOf(x.up, x.name), dest = to ? pathOf(to.up, to.name) : ''; if (S.tag && Core.tagIn([S.tag], from)) S.tag = Core.tagMove([S.tag], from, dest)[0] || ''; return Store.save(D().g.note.filter(n => Core.tagIn(n.tags, from)).map(n => Object.assign({}, n, { tags: Core.tagMove(n.tags, from, dest) }))); },
+  },
+  shop: {
+    title: 'التصنيفات والمجموعات', word: ['الاسم', 'تصنيف مستقل'], n: itemsAr, icon: x => x.lv === 1 ? catIcon(x.name) : 'layers', gone: 'حُذف، وبقيت عناصره في القائمة.',
+    hint: 'اضغط أي سطر لتغيير اسمه أو مكانه أو حذفه. المجموعة الجديدة تُنشأ حين تضيف عنصرا أو تنقله إليها.', bad: () => '',
+    tree() {
+      const m = new Map(), top = c => m.get(c) || (m.set(c, { name: c, up: '', lv: 1, n: 0, kids: [] }), m.get(c)); D().g.set.catShop.forEach(top);
+      D().g.shop.forEach(x => { const c = top(x.cat || ''); c.n++; if (x.sub) { let k = c.kids.find(y => y.name === x.sub); if (!k) c.kids.push(k = { name: x.sub, up: c.name, lv: 2, n: 0, kids: [] }); k.n++; } });
+      return [...m.values()].filter(x => x.name || x.kids.length);
+    },
+    move(x, to) {
+      const { g } = D(), at = x.lv === 2 ? y => (y.cat || '') === x.up && y.sub === x.name : y => (y.cat || '') === x.name, sub = to && to.lv === 2;
+      const l = g.shop.filter(at).map(y => Object.assign({}, y, sub ? { cat: to.up, sub: to.name } : x.lv === 2 ? (to ? { cat: to.name, sub: '' } : { sub: '' }) : { cat: to ? to.name : '' }));
+      let c = g.set.catShop; if (x.lv === 1) c = to && !sub ? c.map(y => y === x.name ? to.name : y) : c.filter(y => y !== x.name); if (to && !sub && !c.includes(to.name)) c = [...c, to.name]; c = [...new Set(c)];
+      if (S.scat === x.name && x.lv === 1) S.scat = to ? (sub ? to.up : to.name) : ''; if (c.join('\n') !== g.set.catShop.join('\n')) l.push(Object.assign({}, g.set, { catShop: c })); return Store.save(l);
+    },
+  },
+};
+function openTags(kind) {
+  const K = TAGS[kind], dlg = h('dialog', { 'aria-label': K.title });
+  dlg.draw = () => {
+    const t = K.tree(), at = (dlg.querySelector('.db') || {}).scrollTop || 0, row = x => h('button', { type: 'button', class: 'tgr' + (x.lv === 2 ? ' kid' : ''), disabled: !x.name, onclick: () => formTag(kind, x) }, ic(K.icon(x)), h('span', { class: 'grow' }, x.name || NOCAT), h('span', { class: 'soft sm' }, x.n ? K.n(x.n) : 'فارغ'), x.name && ic('pen'));
+    redraw(dlg, dlgHead(dlg, K.title), h('div', { class: 'db' }, h('p', { class: 'soft sm lead' }, K.hint), t.length ? h('div', { class: 'list' }, t.map(x => [row(x), x.kids.map(row)])) : h('p', { class: 'blank box' }, 'لا وسوم بعد.'))); dlg.querySelector('.db').scrollTop = at;
+  };
+  dlg.draw(); return openDlg(dlg);
+}
+function formTag(kind, x) {
+  const K = TAGS[kind], tops = K.tree().filter(t => t.name && !(x.lv === 1 && t.name === x.name)), name = F.text(K.word[0], x.name, { maxlength: 30 }), up = F.sel('يتبع', x.lv === 2 ? 'k' + x.up : '', [['', 'لا شيء، ' + K.word[1]], ...(x.lv === 2 && !x.up ? [['k', NOCAT]] : []), ...tops.map(t => ['k' + t.name, t.name])]), hint = h('small', { class: 'hint' });
+  const dest = () => { const v = x.kids.length ? '' : up.get(); return { name: name.get().replace(/\s+/g, ' '), up: v.slice(1), lv: v ? 2 : 1 }; }, same = d => d.name === x.name && d.lv === x.lv && d.up === x.up;
+  const twin = d => !same(d) && (d.lv === 1 ? K.tree() : (K.tree().find(t => t.name === d.up) || { kids: [] }).kids).some(t => t.name === d.name); up.el.append(hint);
+  return form('تعديل «' + x.name + '»', dlg => ({
+    body: [name.el, up.el], upd() { up.input.disabled = x.kids.length > 0; const d = dest(); hint.textContent = x.kids.length ? 'له توابع، فلا يمكن أن يتبع غيره.' : ''; if (twin(d)) hint.textContent = '«' + d.name + '» موجود من قبل، فسيُدمجان.'; },
+    save() { const d = dest(); need(d.name, 'اكتب الاسم.'); need(!K.bad(d.name), K.bad(d.name)); if (same(d)) return null; const t = twin(d); return [t ? 'دُمج في «' + d.name + '».' : 'حُفظ التعديل.', K.move(x, d)]; },
+    del: () => { closeDlg(dlg, true); toast(K.gone + (x.kids.length ? (kind === 'note' ? ' وصارت توابعه مستقلة.' : ' ومجموعاته صارت دون تصنيف.') : ''), K.move(x, null)); },
+  }));
+}
+/** اختيار وسوم مذكرة من الموجود، أو إضافة وسم جديد، مستقل أو تابع. */
+function formTags(cur, done) {
+  const on = new Set(cur), seen = new Set(cur), base = D().g.note.map(n => n.tags), tree = () => Core.tagTree([...base, [...seen]]), box = h('div', { class: 'tagpick' }), name = F.text('وسم جديد', '', { maxlength: 30, placeholder: 'مثال: أفكار' }), up = F.sel('يتبع (اختياري)', '', [['', 'وسم مستقل']]);
+  const chip = (path, t, kid) => h('button', { type: 'button', class: kid ? 'kid' : '', 'aria-pressed': String(on.has(path)), onclick: () => { if (on.has(path)) on.delete(path); else on.add(path); draw(); box.dispatchEvent(new Event('input', { bubbles: true })); } }, kid ? t : '#' + t);
+  const draw = () => { const t = tree(); fill(box, t.length ? t.map(x => h('div', { class: 'chips wrap' }, chip(x.name, x.name), x.kids.map(k => chip(x.name + '/' + k.name, k.name, 1)))) : h('p', { class: 'soft sm' }, 'لا وسوم بعد. اكتب أول وسم.')); up.opts([['', 'وسم مستقل'], ...t.map(x => ['k' + x.name, x.name])]); };
+  const add = () => { const t = name.get(); if (!t) return; need(!TAGS.note.bad(t), TAGS.note.bad(t)); const p = Core.tagNorm(pathOf(up.get().slice(1), t)); on.add(p); seen.add(p); name.set(''); draw(); }; draw();
+  return form('وسوم المذكرة', dlg => ({ body: [box, pair(name.el, up.el), btn('wide', [ic('plus'), 'إضافة الوسم'], () => { try { add(); } catch (e) { toast(e.message); } })], save() { add(); need(on.size <= 12, 'اختر 12 وسما على الأكثر.'); done([...on]); return null; } }));
+}
+
+/* ───── خطة اليوم: مهام ومشاوير شراء ومذكرات حول المواعيد ───── */
+const PK = { task: ['task', 'مهمة'], shop: ['shop', 'مشتريات'], note: ['note', 'مذكرة'] }, MINS = [15, 30, 45, 60, 90, 120, 180, 240];
+const durAr = m => { m = Math.round(m); const q = Math.floor(m / 60), r = m % 60; return [q && q + ' س', (r || !q) && r + ' د'].filter(Boolean).join(' و'); };
+const minOpts = v => [...new Set([...MINS, +v || 30])].sort((a, b) => a - b).map(m => [String(m), durAr(m)]);
+const pdayName = d => { const T = today(); return d === T ? 'اليوم' : d === Core.add(T, 1) ? 'غدا' : Core.dayAr(d); };
+const thingsAr = n => Core.count(n, 'شيء واحد', 'شيئان', 'أشياء', 'شيئا');
+const OFFPLAN = { pd: '', ps: '', po: '', pt: '' }, unplan = l => l.map(r => Object.assign({}, r, OFFPLAN));
+/** يضع أشياء في خطة يوم بعد ما فيها. list: [{kind, recs, min, at, d}] */
+function planRecs(list, day) {
+  const last = {}, next = d => (last[d] = (last[d] === undefined ? Math.max(0, ...Core.planned(D().g, d).map(x => x.ord)) : last[d]) + 1);
+  return list.flatMap(x => { const d = x.d || day, po = next(d), pt = x.kind === 'shop' ? Store.uid() : ''; return x.recs.map(r => Object.assign({}, r, { pd: d, px: r.px === d ? '' : r.px || '', po, pm: +x.min || 30, ps: x.at || '', pt })); });
+}
+/** يوم شيء ومدته ووقته. b: مكانه الحالي في الخطة إن كان فيها. */
+function formBlock(kind, recs, b, mk) { // mk: سجل جديد لم يُحفظ بعد
+  const T = today(), r = recs[0], title = b ? b.title : kind === 'shop' && recs.length > 1 ? itemsAr(recs.length) : kind === 'note' ? noteName(r) : r.title, was = r.pd && r.pd >= T ? r.pd : '';
+  const date = F.date('اليوم', b ? b.d : was || S.pday || T), min = F.seg('المدة', String(b ? b.min : +r.pm || (kind === 'shop' ? Core.tripMin(recs.length) : 30)), minOpts(b ? b.min : r.pm), { chips: 1 }), at = F.time('وقت محدد (اختياري)', b ? b.at : r.ps || (r.due && r.due === was ? r.time : '')), hint = h('small', { class: 'hint' }, 'إن تركته فارغا، وضعها دفتري في أول فراغ يناسبها.'); at.el.append(hint);
+  return form(b ? 'تعديل في الخطة' : 'إلى خطة يوم', () => ({
+    body: [h('p', { class: 'lead' }, ic(PK[kind][0]), ' ', title), pair(date.el, at.el), min.el], ok: b ? 'حفظ' : 'أضف إلى الخطة',
+    save() {
+      const d = need(date.get(), 'اختر اليوم.'); need(d >= T, 'اختر اليوم أو يوما بعده.'); const same = b && b.d === d, x = { pm: +min.get(), ps: at.get() }, fresh = mk ? recs : recs.map(y => Store.find(y.id)).filter(Boolean);
+      return [same ? 'حُفظ التعديل.' : 'أُضيفت إلى خطة ' + pdayName(d) + '.', Store.save(same ? fresh.map(y => Object.assign({}, y, x)) : planRecs([{ kind, recs: fresh, min: x.pm, at: x.ps }], d))];
+    },
+  }));
+}
+function formHours() {
+  const w = Core.dayWin(D().g), a = F.time('يبدأ يومك', w.a), z = F.time('وينتهي', w.z), on = F.sw('أرسل لي خطة اليوم في بدايته', !(D().g.set.day || {}).off, 'إشعار صباحي، إن كانت لليوم خطة');
+  form('ساعات يومك', () => ({ body: [h('p', { class: 'soft sm lead' }, 'لا توضع الأشياء إلا بين هاتين الساعتين.'), pair(a.el, z.el), on.el], save() { need(a.get() && z.get() && z.get() > a.get(), 'اجعل النهاية بعد البداية.'); return ['حُفظت ساعات يومك.', upsert(D().g.set, { day: { a: a.get(), z: z.get(), off: on.get() ? '' : 1 } })]; } }));
+}
+/** يقدّم شيئا أو يؤخره بين الأشياء التي ليس لها وقت محدد. */
+function nudge(d, b, n) {
+  const l = Core.planned(D().g, d).filter(x => !x.done && !x.at), i = l.findIndex(x => x.key === b.key), j = i + n; if (i < 0 || j < 0 || j >= l.length) return; l.splice(j, 0, l.splice(i, 1)[0]);
+  Store.save(l.flatMap((x, k) => x.recs.map(r => Object.assign({}, r, { po: k + 1 }))));
+}
+function openBlock(b, d) { const r = Store.find(b.recs[0].id); if (!r) return; if (b.kind === 'task') formTask(r); else if (b.kind === 'note') formNote(r); else openTrip(b, d); }
+function blockMenu(b, d) {
+  const T = today(), l = Core.planned(D().g, d).filter(x => !x.done && !x.at), i = l.findIndex(x => x.key === b.key), move = to => { const recs = b.recs.filter(r => !r.done); toast('نُقلت إلى خطة ' + pdayName(to) + '.', Store.save(planRecs([{ kind: b.kind, recs, min: b.min }], to))); };
+  actions(b.title, [['clock', 'المدة أو الوقت أو اليوم', () => formBlock(b.kind, b.recs, Object.assign({ d }, b))], i > 0 && ['prev', 'قدّمها', () => nudge(d, b, -1), 'up'], i >= 0 && i < l.length - 1 && ['prev', 'أخّرها', () => nudge(d, b, 1), 'dn'],
+    ['next', 'انقلها إلى ' + (d === T ? 'غد' : Core.dayAr(Core.add(d, 1))), () => move(Core.add(d, 1))], [PK[b.kind][0], b.kind === 'shop' ? 'افتح المشوار' : b.kind === 'task' ? 'افتح المهمة' : 'افتح المذكرة', () => openBlock(b, d)],
+    ['x', 'أزلها من الخطة', () => toast('أُزيلت من الخطة، وبقيت في مكانها الأصلي.', Store.save(unplan(b.recs.filter(r => !r.done))))]]);
+}
+function tickBlock(b, d) {
+  if (b.kind === 'shop') return openTrip(b, d); const r = Store.find(b.recs[0].id); if (!r) return;
+  if (b.kind === 'note') return toast(b.done ? 'عادت إلى الخطة.' : 'تم. المذكرة باقية في مكانها.', upsert(r, { px: b.done ? '' : d, pd: d }));
+  if (b.done && !r.done) return toast('هذه مهمة متكررة، وقد انتقلت إلى موعدها التالي.'); toggleTask(r);
+}
+/** مشوار الشراء: عناصره، وكل عنصر يُشطب حين يُشترى. */
+function openTrip(b, d) {
+  const dlg = h('dialog', { 'aria-label': b.title }); dlg.draw = () => {
+    const x = Core.planned(D().g, d).find(y => y.key === b.key); if (!x) return setTimeout(() => closeDlg(dlg, true)); const left = x.recs.filter(r => !r.done), sum = left.reduce((a, r) => a + shopSum(r), 0);
+    redraw(dlg, dlgHead(dlg, x.title), h('div', { class: 'db' }, h('p', { class: 'soft sm lead' }, left.length ? 'باقي ' + itemsAr(left.length) + (sum ? '، ثمنها التقديري ' + M(sum) : '') + '.' : 'اشتريت كل ما في هذا المشوار.'),
+      h('div', { class: 'list' }, x.recs.map(r => h('div', { class: 'tk' + (r.done ? ' done' : '') }, h('button', { type: 'button', class: 'ck', role: 'checkbox', 'aria-checked': String(!!r.done), 'aria-label': 'اشتريت ' + r.title, onclick: () => buyShop(r) }, ic('check')), h('button', { type: 'button', class: 'b', onclick: () => formShop(r) }, h('span', { class: 'ttl' }, r.title), r.note && h('span', { class: 'sub2' }, r.note)), h('b', { class: 'amt' }, +r.price ? M(shopSum(r)) : ''), !r.done && icoBtn('x', 'أزل «' + r.title + '» من المشوار', () => toast('بقي في قائمة المشتريات.', Store.save(unplan([r]))))))),
+      left.length > 0 && left.length < x.recs.length && h('div', { class: 'acts two' }, btn('', 'أنهِ المشوار، والباقي ليوم آخر', () => { closeDlg(dlg, true); toast('انتهى المشوار. الباقي في قائمة المشتريات.', Store.save(unplan(left))); }))));
+  }; dlg.draw(); if (!dlg.firstChild) return; openDlg(dlg);
+}
+
+/* ───── الإضافة إلى الخطة ───── */
+const tripGroups = l => { const m = new Map(); l.forEach(x => { const k = (x.cat || '') + '/' + (x.sub || ''); if (!m.has(k)) m.set(k, { k, name: x.sub || x.cat || NOCAT, up: x.sub ? x.cat || '' : '', l: [] }); m.get(k).l.push(x); }); return [...m.values()]; };
+function formAddPlan(day) {
+  const { g } = D(), T = today(), free = r => !(r.pd && r.pd >= T), on = new Set(); let tab = 'task';
+  const quick = F.text('شيء جديد', '', { placeholder: 'اكتب ما تريد فعله، أو اختر مما يلي', maxlength: 200 }), box = h('div', { class: 'picks' }), sum = h('small', { class: 'hint' });
+  const lists = { task: g.task.filter(k => !k.done && free(k)).sort(Core.byTask(T, g.set.urg)), shop: g.shop.filter(x => !x.done && !x.wish && free(x)).sort((a, b) => (a.c || 0) - (b.c || 0)), note: g.note.filter(n => !n.arch && n.kind !== 'day' && free(n)).sort((a, b) => (b.pin || 0) - (a.pin || 0) || Core.openLines(b) - Core.openLines(a) || b.date.localeCompare(a.date)).slice(0, 60) };
+  const flip = ids => { const all = ids.every(i => on.has(i)); ids.forEach(i => all ? on.delete(i) : on.add(i)); draw(); box.dispatchEvent(new Event('input', { bubbles: true })); };
+  const row = (ids, t, s, cls) => { const n = ids.filter(i => on.has(i)).length; return h('button', { type: 'button', class: 'pk ' + (cls || ''), role: 'checkbox', 'aria-checked': n === ids.length ? 'true' : n ? 'mixed' : 'false', onclick: () => flip(ids) }, h('u', {}, ic('check')), h('span', { class: 'grow' }, h('span', { class: 'ttl' }, t), s && h('span', { class: 'sub2' }, s))); };
+  const draw = () => {
+    const l = lists[tab], at = box.querySelector('.list') ? box.querySelector('.list').scrollTop : 0;
+    fill(box, h('div', { class: 'tabs', role: 'group', 'aria-label': 'من أين' }, [['task', 'المهام'], ['shop', 'المشتريات'], ['note', 'المذكرات']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(tab === k), onclick: () => { tab = k; draw(); } }, ic(PK[k][0]), t))),
+      !l.length ? h('p', { class: 'blank box' }, 'لا شيء هنا خارج الخطة.') : h('div', { class: 'list' }, tab === 'task' ? l.map(k => row([k.id], k.title, k.due ? (k.due < T ? 'متأخرة منذ ' : 'أجلها ') + (k.due < T ? dShort(k.due) : Core.when(k.due, T)) : k.cat || '')) : tab === 'note' ? l.map(n => row([n.id], noteName(n), Core.openLines(n) ? 'فيها ' + Core.count(Core.openLines(n), 'بند باق', 'بندان باقيان', 'بنود باقية', 'بندا باقيا') : Core.dayAr(n.date)))
+        : tripGroups(l).map(x => [row(x.l.map(y => y.id), x.name, (x.up ? x.up + '، ' : '') + 'الكل: ' + itemsAr(x.l.length), 'hd'), x.l.map(y => row([y.id], y.title, '', 'kid'))])));
+    const s = box.querySelector('.list'); if (s) s.scrollTop = at; sum.textContent = on.size ? 'اخترت ' + on.size + '. ' + (lists.shop.filter(x => on.has(x.id)).length > 1 ? 'المشتريات المختارة تصير مشوارا واحدا.' : '') : '';
+  }; draw();
+  return form('أضف إلى خطة ' + pdayName(day), () => ({
+    body: [quick.el, box, sum], ok: 'أضف إلى الخطة',
+    save() {
+      const pick = k => lists[k].filter(x => on.has(x.id)), out = [], buy = pick('shop'), t = quick.get(); need(t || on.size, 'اكتب شيئا أو اختر من القائمة.');
+      if (t) out.push({ kind: 'task', recs: [{ id: Store.uid(), c: Date.now(), t: 'task', title: t, cat: '', due: '' }], min: 30 });
+      pick('task').forEach(k => out.push({ kind: 'task', recs: [k], min: k.pm, at: k.due === day ? k.time : '' })); if (buy.length) out.push({ kind: 'shop', recs: buy, min: Core.tripMin(buy.length) }); pick('note').forEach(n => out.push({ kind: 'note', recs: [n], min: n.pm }));
+      return ['أُضيف إلى خطة ' + pdayName(day) + ': ' + thingsAr(out.length) + '.', Store.save(planRecs(out, day))];
+    },
+  }));
+}
+
+/* ───── الاقتراح ───── */
+function formSuggest(day) {
+  let n = '1', l = []; const off = new Set(), box = h('div', {}), span = F.seg('المدة', n, [['1', pdayName(day).replace(/ \d.*$/, '')], ['3', '3 أيام'], ['7', '7 أيام']], { quiet: 1 });
+  const make = () => { off.clear(); l = Core.suggest(D().g, Array.from({ length: +n }, (_, i) => Core.add(day, i)), Date.now()); }, draw = () => {
+    const days = [...new Set(l.map(x => x.d))];
+    fill(box, !l.length ? h('p', { class: 'blank box' }, 'لا جديد أقترحه: إما أن وقتك ممتلئ، أو أن كل ما عندك في الخطة. أضف مهاما أو مشتريات، ثم عد إلى هنا.') : days.map(d => h('section', { class: 'sec' }, h('div', { class: 'sh' }, h('h3', { class: 'grow' }, pdayName(d)), h('span', { class: 'soft sm' }, durAr(l.filter(x => x.d === d && !off.has(x)).reduce((a, x) => a + x.min, 0)))),
+      h('div', { class: 'list' }, l.filter(x => x.d === d).map(x => { const s = h('select', { 'aria-label': 'مدة ' + x.title, onchange: () => { x.min = +s.value; draw(); } }, minOpts(x.min).map(([v, t]) => h('option', { value: v }, t))); s.value = String(x.min);
+        return h('div', { class: 'sgr' }, h('button', { type: 'button', class: 'pk', role: 'checkbox', 'aria-checked': String(!off.has(x)), onclick: () => { if (off.has(x)) off.delete(x); else off.add(x); draw(); } }, h('u', {}, ic('check')), h('span', { class: 'grow' }, h('span', { class: 'ttl' }, x.title), h('span', { class: 'sub2' }, h('i', {}, ic(PK[x.kind][0]), (x.at ? 'الساعة ' + x.at + '، ' : '') + x.why)))), s); })))));
+  }; make(); draw();
+  return form('خطة مقترحة', () => ({
+    body: [span.el, h('p', { class: 'soft sm lead' }, 'العاجل أولا، ثم مشوار شراء ومذكرة، ثم الباقي حسب أولويته. تركت ثلث وقتك الفارغ لما يطرأ. ألغ ما لا يناسبك وعدّل المدة.'), box], ok: 'اعتمد الخطة',
+    upd() { if (span.get() !== n) { n = span.get(); make(); draw(); } },
+    save() { const x = l.filter(y => !off.has(y)); need(x.length, 'لم يبق شيء لإضافته.'); return ['أُضيف إلى الخطة ' + thingsAr(x.length) + '.', Store.save(planRecs(x))]; },
+  }));
+}
+
+/* ───── العرض ───── */
+const blockSub = (b, d) => {
+  const r = b.recs[0], n = b.recs.length, got = b.recs.filter(x => x.done).length; return [h('i', {}, ic(PK[b.kind][0]), durAr(b.min)), b.at && h('i', {}, ic('lock'), 'وقت محدد'),
+    b.kind === 'shop' && n > 1 && h('i', {}, got ? 'اشتُري ' + got + ' من ' + n : itemsAr(n)), b.kind === 'note' && Core.openLines(r) > 0 && h('i', {}, ic('checks'), Core.count(Core.openLines(r), 'بند باق', 'بندان باقيان', 'بنود باقية', 'بندا باقيا')), b.kind === 'task' && r.due && r.due <= d && !b.done && h('i', { class: 'bad' }, r.due < d ? 'فات أجلها' : 'أجلها في هذا اليوم'), b.late && h('i', { class: 'bad' }, ic('warn'), 'فات وقتها')];
+};
+const blockRow = (b, d, when) => h('div', { class: 'pr0' + (b.done ? ' done' : '') }, h('span', { class: 'm' }, when), h('button', { type: 'button', class: 'ck', role: 'checkbox', 'aria-checked': String(!!b.done), 'aria-label': 'تم: ' + b.title, onclick: () => tickBlock(b, d) }, ic('check')), h('button', { type: 'button', class: 'b', onclick: () => openBlock(b, d) }, h('span', { class: 'ttl' }, b.title), h('span', { class: 'sub2' }, blockSub(b, d))), !b.done && icoBtn('more', 'خيارات ' + b.title, () => blockMenu(b, d)));
+const timeCol = (a, z) => [h('b', {}, Core.hm(a)), h('small', {}, Core.hm(z))];
+/** المواعيد والأشياء معا بترتيب الساعة. */
+function dayRows(P, d, gaps) {
+  const now = Date.now(), l = P.evs.map(x => [x.start, 0, () => evLine(x)]).concat(P.blocks.map(b => [b.start, 1, () => blockRow(b, d, d === today() && !b.at && b.start - now < 5 * 60000 ? [h('b', { class: 'nowt' }, 'الآن'), h('small', {}, Core.hm(b.end))] : timeCol(b.start, b.end))]));
+  if (gaps) P.gaps.filter(x => x[1] - x[0] >= 30 * 60000).forEach(x => l.push([x[0], 2, () => h('button', { type: 'button', class: 'gapr', onclick: () => formAddPlan(d) }, h('span', { class: 'm' }, h('small', {}, Core.hm(x[0]))), h('span', { class: 'b' }, 'فراغ ' + durAr((x[1] - x[0]) / 60000)), ic('plus'))]));
+  return l.sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]());
+}
+function vPlan() {
+  const { g } = D(), T = today(); if (S.pday < T) S.pday = T; const d = S.pday, P = Core.dayPlan(g, d, Date.now()), left = Core.planLeft(g, T), n = P.blocks.length + P.over.length, all = n + P.done.length, days = Array.from({ length: 7 }, (_, i) => Core.add(T, i)); if (!days.includes(d)) days.push(d);
+  const total = Math.max(1, P.free + P.evMin + P.load), part = (c, v) => v > 0 && h('i', { class: c, style: 'width:' + v / total * 100 + '%' }), overMin = P.over.reduce((a, x) => a + x.min, 0), used = P.load / Math.max(1, P.load + P.free);
+  const say = overMin ? ['bad', 'warn', 'الخطة أكبر من وقتك. بقي خارجها ' + thingsAr(P.over.length) + ' (' + durAr(overMin) + ').'] : !n && all ? ['good', 'done', 'أنجزت كل ما خططت له.'] : n && used > .85 ? ['warn', 'clock', 'اليوم شبه ممتلئ. اترك وقتا لما يطرأ.'] : null;
+  const regroup = (l, day) => { const trips = {}, out = []; l.forEach(r => { if (r.t !== 'shop') return out.push({ kind: r.t, recs: [r], min: r.pm }); const k = r.pt || r.id; if (trips[k]) trips[k].recs.push(r); else out.push(trips[k] = { kind: 'shop', recs: [r], min: r.pm }); }); return planRecs(out, day); };
+  const over = P.z <= P.from;
+  return [h('div', { class: 'chips dchips' }, days.map(x => { const c = Core.planned(g, x).filter(y => !y.done).length; return h('button', { type: 'button', 'aria-pressed': String(x === d), onclick: () => set({ pday: x }) }, x === T ? 'اليوم' : x === Core.add(T, 1) ? 'غدا' : Core.DAYS[Core.dow(x)] + ' ' + +x.slice(8), c > 0 && h('em', {}, String(c))); })),
+    left.length > 0 && d === T && h('div', { class: 'say warn grphint' }, ic('hist'), h('span', { class: 'grow' }, 'بقي من خطة أيام سابقة: ' + (left.length === 1 ? 'شيء واحد' : left.length) + '.'), btn('sm', 'انقلها إلى اليوم', () => toast('نُقلت إلى خطة اليوم.', Store.save(regroup(left, T)))), icoBtn('x', 'أزلها من الخطة', () => toast('أُزيلت من الخطة، وبقيت في مكانها الأصلي.', Store.save(unplan(left))))),
+    h('div', { class: 'hero dayh' }, h('div', { class: 'sh' }, h('h2', { class: 'grow' }, Core.dayAr(d)), linkBtn([ic('clock'), h('bdi', { dir: 'ltr' }, Core.hm(P.a) + ' – ' + Core.hm(P.z))], formHours)), h('span', { class: 'daybar', 'aria-hidden': 'true' }, part('e', P.evMin), part('p', P.load - overMin), part('o', overMin)),
+      h('div', {}, h('span', {}, h('i', { class: 'dot e' }), 'مواعيد ' + durAr(P.evMin)), h('span', {}, h('i', { class: 'dot p' }), 'خطة ' + durAr(P.load)), h('span', {}, h('i', { class: 'dot' }), 'فراغ ' + durAr(P.free)), P.done.length > 0 && h('span', {}, ic('done'), 'أُنجز ' + P.done.length + ' من ' + all))),
+    h('div', { class: 'acts' }, btn('go', [ic('bulb'), 'اقترح لي خطة'], () => formSuggest(d)), btn('', [ic('plus'), 'أضف بنفسك'], () => formAddPlan(d))),
+    say && h('div', { class: 'say ' + say[0] + ' dsay' }, ic(say[1]), h('span', { class: 'grow' }, say[2])),
+    P.all.length > 0 && h('p', { class: 'soft sm lead' }, 'طوال اليوم: ' + P.all.map(x => x.ev.title).join('، ')),
+    all || P.evs.length ? (P.blocks.length + P.evs.length > 0 && h('div', { class: 'sheet' }, dayRows(P, d, true))) : h('p', { class: 'blank box' }, over ? 'انتهت ساعات يومك. خطّط لغد، أو غيّر ساعات يومك من الأعلى.' : 'لا شيء في هذا اليوم بعد. اضغط «اقترح لي خطة» ليجمعها لك دفتري من مهامك ومشترياتك ومذكراتك.'),
+    P.over.length > 0 && secI('لا يتسع لها اليوم', 'warn', linkBtn('انقلها كلها إلى ' + (d === T ? 'غد' : Core.DAYS[Core.dow(Core.add(d, 1))]), () => toast('نُقلت إلى اليوم التالي.', Store.save(planRecs(P.over.map(x => ({ kind: x.kind, recs: x.recs.filter(r => !r.done), min: x.min })), Core.add(d, 1))))), h('div', { class: 'sheet' }, P.over.map(b => blockRow(b, d, h('small', {}, '—'))))),
+    P.done.length > 0 && secI('أُنجز', 'done', h('span', { class: 'soft sm' }, String(P.done.length)), h('div', { class: 'sheet' }, P.done.map(b => blockRow(b, d, ic('check'))))),
+    n > 0 && h('p', { class: 'foot soft sm' }, 'الساعات تقديرية: إن تأخرت في شيء، انزلق ما بعده وحده. ما له وقت محدد يبقى في ساعته.')];
+}
+/** ملخص خطة اليوم في الرئيسية. */
+function homePlan() {
+  const { g } = D(), T = today(), P = Core.dayPlan(g, T, Date.now()), l = P.blocks.concat(P.over), all = l.length + P.done.length, open = () => { S.pday = T; go('plan'); };
+  if (!all) return h('button', { type: 'button', class: 'al planbtn', onclick: open }, ic('route'), h('span', { class: 'grow' }, 'خطّط يومك من مهامك ومشترياتك ومذكراتك'), ic('next'));
+  return secI('خطة اليوم', 'route', linkBtn(P.done.length ? 'أُنجز ' + P.done.length + ' من ' + all : 'كلها (' + all + ')', open), l.length ? h('div', { class: 'sheet' }, l.slice(0, 3).map(b => blockRow(b, T, b.start ? timeCol(b.start, b.end) : h('small', {}, '—')))) : h('p', { class: 'blank box' }, 'أنجزت كل ما خططت له اليوم.'));
+}
+
+/* ───── الأفكار: بنك الأفكار وجلسات العصف الذهني ───── */
+/* الفكرة سجل مذكرة kind:'idea'، والجلسة kind:'storm'. ما وُلد من فكرة يحمل معرّفها iid. */
+const IST = { new: ['جديدة', 'bulb'], study: ['أدرسها', 'search'], do: ['أنفذها', 'flag'], later: ['مؤجلة', 'clock'], done: ['تمت', 'done'] };
+const IDEA_VAL = [['1', 'قليلة'], ['2', 'متوسطة'], ['3', 'كبيرة']], IDEA_EFF = [['1', 'قليل'], ['2', 'متوسط'], ['3', 'كبير']];
+const IDEA_LINK = { task: ['task', 'مهمة', r => formTask(r)], shop: ['shop', 'مشتريات', r => formShop(r)], goal: ['target', 'هدف ادخار', r => openGoal(r.id)], note: ['note', 'مذكرة', r => formNote(r)] };
+const ideasAr = n => Core.count(n, 'فكرة واحدة', 'فكرتان', 'أفكار', 'فكرة'), ideaCats = () => [...new Set(D().g.idea.map(x => x.cat).filter(Boolean))], ideaOf = id => Core.ideas(D().g).find(x => x.id === id);
+const short = (t, n) => t.length > n ? t.slice(0, n) + '…' : t;
+/** الحالة التي يختارها المستخدم تبقى حتى يولد من الفكرة شيء جديد. */
+const stTo = (x, st) => ({ st, sl: x.acts });
+
+/* ───── الفكرة ───── */
+function formIdea(r, preset) {
+  const old = r && r.id ? r : null, x = old && ideaOf(old.id); r = Object.assign({}, preset, r);
+  const title = F.text('الفكرة', r.title, { rows: 2, 'data-first': !old, placeholder: 'اكتبها كما خطرت لك' }), cat = F.one('المجال (اختياري)', r.cat, ideaCats(), null, 'مثال: العمل'), st = F.seg('الحالة', x ? x.st : 'new', Object.keys(IST).map(k => [k, ...IST[k]]), { chips: 1 });
+  const val = F.seg('الفائدة', r.val ? String(r.val) : '', IDEA_VAL), eff = F.seg('الجهد', r.eff ? String(r.eff) : '', IDEA_EFF), hint = h('p', { class: 'say idh', hidden: true }), note = F.text('تفاصيل', r.note, { rows: 3, maxlength: 4000 });
+  return form(old ? 'تعديل الفكرة' : 'فكرة جديدة', dlg => ({
+    body: [title.el, val.el, eff.el, hint, cat.el, old && st.el, note.el, x && x.links.length > 0 && h('div', { class: 'f' }, h('span', {}, ic('link'), 'خرج منها'), h('div', { class: 'list' }, x.links.map(l => h('button', { type: 'button', class: 'pk', onclick: () => { if (closeDlg(dlg)) IDEA_LINK[l.t][2](Store.find(l.id)); } }, ic(IDEA_LINK[l.t][0]), h('span', { class: 'grow' }, h('span', { class: 'ttl' }, l.t === 'note' ? noteName(l) : l.title || l.name), h('span', { class: 'sub2' }, IDEA_LINK[l.t][1] + (l.done ? '، تمت' : '')))))))],
+    upd() { const t = Core.ideaHint({ val: val.get(), eff: eff.get() }); hint.hidden = !t; fill(hint, ic(t && t[0] === 'go' ? 'star' : 'scale'), t && t[1]); },
+    save() {
+      const o = { t: 'note', kind: 'idea', title: need(title.get().replace(/\s+/g, ' '), 'اكتب الفكرة.'), cat: cat.get(), val: +val.get() || '', eff: +eff.get() || '', note: note.get(), body: note.get(), date: r.date || today() };
+      if (x && st.get() !== x.st) Object.assign(o, stTo(x, st.get())); return [old ? 'حُفظ التعديل.' : 'حُفظت الفكرة.', upsert(old, o)];
+    },
+    extra: old && btn('', [ic('swap'), 'حوّلها'], () => { if (closeDlg(dlg)) ideaTo(Store.find(old.id)); }),
+    del: old && (() => { closeDlg(dlg, true); dropIdea(old); }),
+  }));
+}
+const dropIdea = r => toast('حُذفت الفكرة.' + (ideaOf(r.id).links.length ? ' ما خرج منها باق في مكانه.' : ''), Store.remove([r.id]));
+/** الفكرة تصير شيئا يُنفَّذ، وتبقى في البنك مرتبطة به. */
+function ideaTo(r) {
+  const p = { title: r.title, note: r.note || '', iid: r.id };
+  actions('حوّل الفكرة إلى', [['task', 'مهمة', () => formTask(null, p)], ['route', 'شيء في خطة يوم', () => formBlock('task', [Object.assign({ id: Store.uid(), c: Date.now(), t: 'task' }, p)], null, true)],
+    ['star', 'أمنية أو مشتريات', () => formShop(null, { title: r.title, wish: 1, iid: r.id })], ['target', 'هدف ادخار', () => formGoal({ name: r.title, iid: r.id })], ['note', 'مذكرة أفصّلها فيها', () => { const id = Store.uid(), undo = Store.save([{ id, t: 'note', kind: 'note', date: today(), title: r.title, body: r.note || '', iid: r.id }]); const d = formNote(Store.find(id)); toast('أُنشئت المذكرة.', () => { if (d) closeDlg(d, true); undo(); }); }]]);
+}
+function ideaState(x) { actions('حالة الفكرة', Object.keys(IST).map(k => [IST[k][1], IST[k][0] + (k === x.st ? ' (الآن)' : ''), () => k !== x.st && toast('صارت الفكرة: ' + IST[k][0] + '.', upsert(Store.find(x.id), stTo(x, k)))])); }
+function ideaMenu(x) {
+  const r = x.r; actions(short(r.title, 40), [['swap', 'حوّلها إلى مهمة أو غيرها', () => ideaTo(r)], ['pen', 'تعديل وتقييم', () => formIdea(r)], [IST[x.st][1], 'الحالة: ' + IST[x.st][0], () => ideaState(x)], ['bolt', 'عصف ذهني حولها', () => openStorm({ q: 'كيف أنفذ هذه الفكرة: ' + short(r.title, 200) })],
+    ['share', 'إرسال النص', () => shareText([r.title, r.note].filter(Boolean).join('\n\n'))], ['trash', 'حذف', () => dropIdea(r), 'bad']]);
+}
+/** تقييم ما لم يُقيَّم، فكرة بعد فكرة. */
+function rateIdeas() {
+  const ids = Core.ideas(D().g).filter(x => !x.rated && x.st !== 'done' && x.st !== 'later').sort((a, b) => b.r.c - a.r.c).map(x => x.id); let i = 0; if (!ids.length) return;
+  const dlg = h('dialog', { class: 'small', 'aria-label': 'تقييم الأفكار' }), step = () => {
+    while (i < ids.length && !Store.find(ids[i])) i++; if (i >= ids.length) { closeDlg(dlg, true); return toast('قيّمت كل أفكارك. الأفضل يظهر أولا.'); }
+    const r = Store.find(ids[i]), val = F.seg('الفائدة', r.val ? String(r.val) : '', IDEA_VAL), eff = F.seg('الجهد', r.eff ? String(r.eff) : '', IDEA_EFF), next = btn('go grow', i + 1 < ids.length ? 'التالية' : 'إنهاء', () => { i++; upsert(Store.find(r.id), { val: +val.get(), eff: +eff.get() }); step(); }, { disabled: true });
+    const db = h('div', { class: 'db', oninput: () => { next.disabled = !(val.get() && eff.get()); } }, h('p', { class: 'soft sm' }, (i + 1) + ' من ' + ids.length), h('p', { class: 'q' }, r.title), r.note && h('p', { class: 'soft sm lead pre' }, r.note), val.el, eff.el);
+    redraw(dlg, dlgHead(dlg, 'تقييم الأفكار'), db, h('div', { class: 'df' }, next, btn('', 'تخطّ', () => { i++; step(); })));
+  }; step(); openDlg(dlg);
+}
+
+/* ───── العصف الذهني ───── */
+const PROMPTS = ['ماذا لو كان بنصف الثمن؟', 'ماذا تفعل لو كان عندك يوم واحد فقط؟', 'ماذا لو لم يكن المال عائقا؟', 'ما الجزء الذي يمكن حذفه؟', 'ما الذي يمكن دمجه مع شيء آخر؟', 'من يحل هذا جيدا؟ وماذا يفعل؟', 'كيف تجعل الأمر أسوأ؟ ثم اعكس الجواب.', 'ماذا تفعل لو بدأت من الصفر؟', 'بماذا ينصحك صديق خبير؟', 'كيف يحل هذا طفل في العاشرة؟', 'ما أصغر خطوة تنفع؟', 'ما أكثر ما يزعج في الحل الحالي؟', 'ماذا لو جرى وحده دون تدخل منك؟', 'من يمكنه أن يساعدك؟', 'ما الذي عندك الآن ولا تستعمله؟', 'ماذا لو كان أسرع عشر مرات؟', 'ما الفكرة التي تبدو غريبة؟ اكتبها.', 'كيف يُحل هذا في مجال بعيد عنه؟', 'ماذا لو عكست الترتيب؟', 'ما الذي يجعل الناس يتحدثون عنه؟'];
+const Draft = { get: () => { const z = Store.ls.get('df.storm'); return z && z.q && Array.isArray(z.list) ? z : null; }, set: z => Store.ls.set('df.storm', z) };
+const stormList = r => (r.body || '').split('\n').map(t => t.replace(/^• /, '').trim()).filter(Boolean);
+function saveStorm(z) { const id = z.id || Store.uid(); Draft.set(null); const undo = Store.save([Object.assign({ date: today() }, Store.find(id), { id, t: 'note', kind: 'storm', title: z.q, body: z.list.map(t => '• ' + t).join('\n') })]); return [id, undo]; }
+/** نافذة الجلسة: السؤال، ثم الكتابة بالمؤقت، ثم اختيار الأفضل. z: مسودة تُكمَّل أو سؤال مقترح. */
+function openStorm(z) {
+  const was = Draft.get(); if (was && z !== was && (!z || z.id !== was.id || !z.list)) { if (was.list.length) saveStorm(was); else Draft.set(null); }
+  const dlg = h('dialog', { class: 'storm', 'aria-label': 'عصف ذهني' }); openDlg(dlg); if (z && z.list) stormWrite(dlg, z); else stormAsk(dlg, z || {});
+}
+function stormAsk(dlg, z) {
+  const q = F.text('السؤال', z.q, { rows: 2, placeholder: 'مثال: كيف أوفر وقتا في الصباح؟' }), min = F.seg('المدة', '10', [['5', '5 دقائق'], ['10', '10 دقائق'], ['15', '15 دقيقة']]), err = h('p', { class: 'err', role: 'alert' });
+  const start = () => { const t = q.get().replace(/\s+/g, ' '); if (!t) { err.textContent = 'اكتب السؤال الذي تبحث له عن أفكار.'; return q.input.focus(); } stormWrite(dlg, { q: t, mins: +min.get(), left: min.get() * 60000, list: [] }); };
+  fill(dlg, dlgHead(dlg, 'عصف ذهني'), h('div', { class: 'db' }, q.el, min.el, h('ol', { class: 'steps sm soft' }, h('li', {}, 'اكتب كل ما يخطر لك، ولو بدا غريبا.'), h('li', {}, 'لا تحكم على فكرة الآن ولا تحسّنها. العدد أهم.'), h('li', {}, 'في النهاية تختار الأفضل، فيذهب إلى بنك الأفكار.')), err), h('div', { class: 'df' }, btn('go grow', [ic('bolt'), 'ابدأ'], start))); q.input.focus();
+}
+function stormWrite(dlg, z) {
+  const inp = h('input', { type: 'text', dir: 'auto', autocomplete: 'off', maxlength: 300, enterkeyhint: 'send', 'aria-label': 'فكرة', placeholder: 'اكتب فكرة' }), clock = h('b', { class: 'num' }), bar = h('i', {}), n = h('span', { class: 'soft sm' }), list = h('div', { class: 'list' }), tip = h('span', { class: 'grow', role: 'status' }), more = btn('sm', '+ 5 دقائق', () => { z.left = 5 * 60000; z.mins = 5; end = Date.now() + z.left; rang = false; more.hidden = true; tick(); inp.focus(); }), err = h('p', { class: 'err', role: 'alert' });
+  let end = Date.now() + z.left, idle = Date.now(), rang = z.left <= 0, fresh = [], over = false, kept = Date.now(); more.hidden = !rang;
+  const keep = () => { if (!over) Draft.set(z); }, hint = () => { if (!fresh.length) fresh = PROMPTS.slice().sort(() => Math.random() - .5); tip.textContent = fresh.pop(); idle = Date.now(); };
+  const tick = () => {
+    const now = Date.now(), s = Math.ceil(Math.max(0, z.left = end - now) / 1000); clock.textContent = s ? Core.two(Math.floor(s / 60)) + ':' + Core.two(s % 60) : 'انتهى الوقت'; bar.style.width = Math.min(100, Math.max(0, z.left / (z.mins * 600))) + '%';
+    if (!s && !rang) { rang = true; more.hidden = false; tip.textContent = 'انتهى الوقت. أكمل فكرتك الأخيرة، ثم انتقل إلى الاختيار.'; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+    if (s && now - idle > 20000) hint(); if (now - kept > 5000) { kept = now; keep(); }
+  };
+  const draw = () => { n.textContent = z.list.length ? ideasAr(z.list.length) : ''; list.hidden = !z.list.length; fill(list, z.list.map((t, i) => h('div', { class: 'stl' }, h('small', {}, String(i + 1)), h('span', { class: 'grow' }, t), icoBtn('x', 'إزالة: ' + t, () => { z.list.splice(i, 1); keep(); draw(); inp.focus(); }))).reverse()); done.disabled = !z.list.length; };
+  const add = () => {
+    const t = inp.value.replace(/\s+/g, ' ').trim(); err.textContent = ''; idle = Date.now(); if (!t) return true; if (z.list.some(x => Core.fold(x) === Core.fold(t))) { err.textContent = 'كتبت هذه الفكرة من قبل.'; inp.select(); return false; }
+    if (z.list.join('').length + t.length > 35000) { err.textContent = 'امتلأت هذه الجلسة. انتقل إلى الاختيار، ثم ابدأ جلسة أخرى.'; return false; } z.list.push(t); inp.value = ''; keep(); draw(); return true;
+  };
+  const done = btn('go grow', 'أنهيت، إلى الاختيار', () => { if (!add()) return; over = true; clearInterval(timer); dlg.after = dlg.flush = null; stormPick(dlg, saveStorm(z)[0]); });
+  inp.oninput = () => { idle = Date.now(); }; inp.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); add(); } };
+  const timer = setInterval(tick, 500); dlg.flush = keep; dlg.after = () => { clearInterval(timer); if (inp.value.trim()) add(); if (z.list.length) { keep(); toast('توقفت الجلسة. تجدها في الأفكار متى أردت متابعتها.'); } else Draft.set(null); if (S.page === 'ideas') render(); };
+  tip.textContent = 'اكتب أول ما يخطر لك. إن توقفت، أعطيتك سؤالا يحفزك.';
+  fill(dlg, dlgHead(dlg, 'عصف ذهني'), h('div', { class: 'db' }, h('p', { class: 'q' }, z.q), h('div', { class: 'stc' }, clock, h('span', { class: 'grow' }), n, more), h('span', { class: 'meter stm', 'aria-hidden': 'true' }, bar), h('div', { class: 'cap' }, inp, btn('go', [ic('plus')], () => { add(); inp.focus(); }, { 'aria-label': 'أضف الفكرة' })), err, h('div', { class: 'say' }, ic('bulb'), tip, btn('sm', 'سؤال آخر', () => { hint(); inp.focus(); })), list), h('div', { class: 'df' }, done));
+  tick(); draw(); keep(); inp.focus();
+}
+/** اختيار الأفضل من جلسة محفوظة. ما لم يُختر يبقى فيها. */
+function stormPick(dlg, id) {
+  const on = new Set(), cat = F.one('المجال (اختياري)', '', ideaCats(), null, 'مثال: العمل'), box = h('div', {}), save = btn('go grow', '', () => {
+    const l = stormList(Store.find(id)).filter(t => on.has(t)), now = Date.now(); if (!l.length) return; closeDlg(dlg, true); S.ik = ''; S.ist = ''; S.icat = '';
+    const undo = Store.save(l.map((t, i) => ({ id: Store.uid(), c: now + i, t: 'note', kind: 'idea', title: t, cat: cat.get(), date: today(), from: id, src: t }))); if (S.page !== 'ideas') go('ideas'); else render(); toast('إلى بنك الأفكار: ' + ideasAr(l.length) + '.', undo);
+  });
+  const head = h('p', { class: 'q' }), top = h('p', { class: 'soft sm lead' });
+  dlg.draw = () => {
+    const r = Store.find(id); if (!r) return setTimeout(() => closeDlg(dlg, true)); const l = stormList(r), got = new Set(D().g.idea.filter(x => x.from === id).map(x => x.src)), at = box.firstChild ? box.firstChild.scrollTop : 0, free = l.filter(t => !got.has(t)); [...on].forEach(t => { if (!free.includes(t)) on.delete(t); });
+    head.textContent = r.title; top.textContent = !l.length ? 'لا أفكار في هذه الجلسة.' : free.length ? 'اختر ما يستحق أن تعود إليه. الباقي يبقى محفوظا في هذه الجلسة.' : 'كل أفكار هذه الجلسة في البنك.'; show(cat, free.length > 0);
+    fill(box, h('div', { class: 'list', hidden: !l.length }, l.map(t => h('button', { type: 'button', class: 'pk', role: 'checkbox', 'aria-checked': String(got.has(t) || on.has(t)), disabled: got.has(t), onclick: () => { if (on.has(t)) on.delete(t); else on.add(t); dlg.draw(); } }, h('u', {}, ic('check')), h('span', { class: 'grow' }, h('span', { class: 'ttl' }, t), got.has(t) && h('span', { class: 'sub2' }, 'في البنك')))))); box.firstChild.scrollTop = at;
+    save.disabled = !on.size; save.textContent = on.size ? 'إلى البنك: ' + ideasAr(on.size) : 'إلى بنك الأفكار';
+  };
+  redraw(dlg, dlgHead(dlg, 'اختر الأفضل'), h('div', { class: 'db' }, head, top, box, cat.el), h('div', { class: 'df' }, save, btn('', [ic('pen'), 'أضف أفكارا'], () => { const r = Store.find(id); dlg.draw = null; stormWrite(dlg, { id, q: r.title, mins: 5, left: 5 * 60000, list: stormList(r) }); }), btn('bad', [ic('trash')], () => { closeDlg(dlg, true); toast('حُذفت الجلسة. ما أرسلته منها إلى البنك باق.', Store.remove([id])); }, { 'aria-label': 'حذف الجلسة' })));
+  dlg.draw();
+}
+const openSession = id => { const dlg = h('dialog', { class: 'storm', 'aria-label': 'جلسة عصف ذهني' }); stormPick(dlg, id); openDlg(dlg); };
+
+/* ───── الصفحة ───── */
+/** تدوين سريع: سطر واحد وEnter. */
+function addQuick(e) {
+  e.preventDefault(); const i = $('cap'), t = i.value.replace(/\s+/g, ' ').trim(); if (!t) return i.focus();
+  if (D().g.idea.some(x => Core.fold(x.title) === Core.fold(t))) { i.select(); return toast('هذه الفكرة في البنك من قبل.'); }
+  i.value = S.itx = ''; S.ist = S.icat = ''; toast('حُفظت الفكرة.', Store.save([{ t: 'note', kind: 'idea', title: t, date: today() }])); $('cap').focus();
+}
+function vIdeas() {
+  return [tabs('الأفكار', 'ik', [['', 'بنك الأفكار', 'bulb'], ['storm', 'العصف الذهني', 'bolt']]),
+    S.ik !== 'storm' && h('form', { class: 'cap', onsubmit: addQuick }, h('input', { id: 'cap', type: 'text', dir: 'auto', autocomplete: 'off', maxlength: 300, enterkeyhint: 'done', 'aria-label': 'فكرة جديدة', placeholder: 'خطرت لك فكرة؟ اكتبها هنا', value: S.itx, oninput: e => { S.itx = e.target.value; } }), h('button', { type: 'submit', class: 'btn go', 'aria-label': 'حفظ الفكرة' }, ic('plus'))),
+    h('div', { id: 'ideas' }, S.ik === 'storm' ? stormPage() : bankPage())];
+}
+function bankPage() {
+  const all = Core.ideas(D().g), T = Date.now(), n = k => all.filter(x => k ? x.st === k : x.st !== 'later' && x.st !== 'done').length; if (S.ist && !n(S.ist)) S.ist = '';
+  if (!all.length) return [h('p', { class: 'blank box' }, 'هنا تجمع كل فكرة تخطر لك قبل أن تنساها: للعمل أو البيت أو هدية أو مشروع. اكتبها في سطر، ثم قيّمها لاحقا وحوّلها إلى مهمة أو أمنية أو هدف.'), h('div', { class: 'acts gap' }, btn('', [ic('bolt'), 'ابدأ جلسة عصف ذهني'], () => openStorm()))];
+  const some = all.filter(x => S.ist ? x.st === S.ist : x.st !== 'later' && x.st !== 'done'), cats = [...new Set(some.map(x => x.r.cat).filter(Boolean))]; if (S.icat && !cats.includes(S.icat)) S.icat = '';
+  const late = Store.ls.get('df.isort') === 'new', l = some.filter(x => !S.icat || x.r.cat === S.icat).sort((a, b) => (late ? 0 : b.score - a.score) || b.r.c - a.r.c), raw = all.filter(x => !x.rated && x.st !== 'done' && x.st !== 'later').length, old = Core.ideaRecall(all, T);
+  const row = x => { const r = x.r, t0 = Core.ideaHint(r), t = t0 && (x.st === 'new' || x.st === 'study') && t0, fin = x.links.filter(k => k.t === 'task' || k.t === 'shop'), ok = fin.filter(k => k.done).length;
+    return h('div', { class: 'tk idr' + (x.st === 'done' ? ' done' : '') }, icoBtn(IST[x.st][1], 'الحالة: ' + IST[x.st][0], () => ideaState(x), { class: 'ico ist ' + x.st }), h('button', { type: 'button', class: 'b', onclick: () => formIdea(Store.find(x.id)) }, h('span', { class: 'ttl' }, r.title), h('span', { class: 'sub2' }, t && h('i', { class: t[0] === 'go' ? 'good' : '' }, t[0] === 'go' && ic('star'), t[1]), x.st !== 'new' && h('i', {}, IST[x.st][0]), r.cat && h('i', { class: 'ct' }, ic(catIcon(r.cat)), r.cat), fin.length > 0 && h('i', {}, ic('link'), ok === fin.length ? 'أُنجز ما خرج منها' : fin.length > 1 ? 'أُنجز ' + ok + ' من ' + fin.length : IDEA_LINK[fin[0].t][1]), r.note && h('i', {}, short(r.note.replace(/\s+/g, ' '), 60)))), icoBtn('more', 'أدوات ' + r.title, () => ideaMenu(x))); };
+  return [old && h('div', { class: 'say idold' }, ic('hist'), h('div', { class: 'grow' }, h('small', {}, 'فكرة كتبتها منذ ' + Core.count(Math.floor((T - old.r.c) / 6048e5), 'أسبوع', 'أسبوعين', 'أسابيع', 'أسبوعا')), h('button', { type: 'button', class: 'ttl', onclick: () => formIdea(Store.find(old.id)) }, old.r.title), h('div', { class: 'acts' }, btn('sm', 'ما زالت تهمني', () => toast('بقيت في البنك. أعيد لك غيرها بعد أسبوع.', upsert(old.r, { seen: T }))), btn('sm', 'حوّلها', () => ideaTo(old.r)), btn('sm', 'أجّلها', () => toast('أُجّلت الفكرة.', upsert(old.r, Object.assign({ seen: T }, stTo(old, 'later')))))))),
+    h('div', { class: 'acts' }, btn('', [ic('bolt'), 'عصف ذهني'], () => openStorm()), raw > 0 && btn('', [ic('scale'), 'قيّم أفكارك (' + raw + ')'], rateIdeas)),
+    h('div', { class: 'chips' }, ['', ...Object.keys(IST)].filter(k => !k || n(k)).map(k => h('button', { type: 'button', 'aria-pressed': String(S.ist === k), onclick: () => set({ ist: k }) }, ic(k ? IST[k][1] : 'grid'), (k ? IST[k][0] : 'النشطة') + ' (' + n(k) + ')'))),
+    cats.length > 1 && h('div', { class: 'chips' }, ['', ...cats].map(c => h('button', { type: 'button', 'aria-pressed': String(S.icat === c), onclick: () => set({ icat: c }) }, ic(c ? catIcon(c) : 'tags'), c || 'كل المجالات'))),
+    l.length > 1 && h('div', { class: 'tools' }, linkBtn([ic(late ? 'hist' : 'star'), late ? 'الترتيب: الأحدث أولا' : 'الترتيب: الأفضل أولا'], () => { Store.ls.set('df.isort', late ? null : 'new'); render(); })),
+    l.length ? h('div', { class: 'list' }, l.map(row)) : h('p', { class: 'blank box' }, 'لا أفكار نشطة. اكتب فكرة جديدة، أو راجع ما أجّلته.')];
+}
+function stormPage() {
+  const { g } = D(), z = Draft.get(), l = g.storm.slice().sort((a, b) => b.c - a.c), T = today();
+  return [h('p', { class: 'soft sm lead' }, 'سؤال واحد ووقت قصير: اكتب كل ما يخطر لك دون حكم، ثم اختر الأفضل.'),
+    z && h('div', { class: 'say warn' }, ic('clock'), h('span', { class: 'grow' }, 'جلسة لم تكتمل: ' + z.q + ' (' + ideasAr(z.list.length) + ')'), btn('sm', 'تابعها', () => openStorm(z)), icoBtn('x', 'أنهها كما هي', () => { toast('حُفظت الجلسة كما هي.', saveStorm(z)[1]); render(); })),
+    h('div', { class: 'acts' + (z ? ' gap' : '') }, btn('go', [ic('bolt'), 'ابدأ جلسة'], () => openStorm())),
+    l.length ? sheet(l.map(r => { const n = stormList(r).length, k = g.idea.filter(x => x.from === r.id).length; return line(dm(r.date), [h('span', { class: 'ttl' }, r.title), h('span', { class: 'sub2' }, ideasAr(n) + '، ' + (k ? 'في البنك: ' + k : 'لم تختر منها بعد'))], null, () => openSession(r.id)); })) : !z && h('p', { class: 'blank box' }, 'لا جلسات بعد. جرّب سؤالا بسيطا مثل: ما الهدية المناسبة لصديق؟')];
+}
+
 /* ───── الصفحات ───── */
-const S = { page: 'home', cal: 'month', day: today(), tasks: 'list', tcat: '', done: false, money: 'sum', month: today().slice(0, 7), scope: '', q: '', debt: 'in', tag: '', nk: '', nq: '', scat: '' };
-const PAGES = { home: ['الرئيسية', 'home'], cal: ['المواعيد', 'cal'], tasks: ['المهام', 'task'], money: ['المال', 'money'], debts: ['السلف والديون', 'debt'], shop: ['المشتريات', 'shop'], notes: ['المذكرات', 'note'], set: ['الإعدادات', 'gear'] };
+const S = { page: 'home', cal: 'month', day: today(), tasks: 'list', tcat: '', done: false, money: 'sum', month: today().slice(0, 7), scope: '', q: '', debt: 'in', tag: '', nk: '', nq: '', scat: '', sl: '', pick: null, pday: today(), ik: '', ist: '', icat: '', itx: '' };
+const PAGES = { home: ['الرئيسية', 'home'], cal: ['المواعيد', 'cal'], tasks: ['المهام', 'task'], money: ['المال', 'money'], plan: ['خطة اليوم', 'route'], ideas: ['الأفكار', 'bulb'], debts: ['السلف والديون', 'debt'], shop: ['المشتريات', 'shop'], notes: ['المذكرات', 'note'], set: ['الإعدادات', 'gear'] };
 const set = o => { Object.assign(S, o); render(); };
 const tabs = (label, key, list, more) => h('div', { class: 'tabs', role: 'group', 'aria-label': label }, list.map(([k, t, i]) => h('button', { type: 'button', 'aria-pressed': String(S[key] === k), onclick: () => set({ [key]: k, ...(more || {}) }) }, i && ic(i), t)));
 const empty = (t, label, fn) => h('div', { class: 'empty' }, h('p', {}, t), label && btn('go', [ic('plus'), label], fn));
@@ -2071,7 +2608,7 @@ const dShort = d => +d.slice(8) + ' ' + Core.MONTHS[+d.slice(5, 7) - 1] + (d.sli
 function taskLine(k, grip) {
   const T = today(), s = D().g.set, q = Core.quad(k, T, s.urg), late = !k.done && k.due && k.due < T;
   return h('div', { class: 'tk' + (k.done ? ' done' : ''), 'data-id': k.id }, h('button', { type: 'button', class: 'ck q' + q, role: 'checkbox', 'aria-checked': String(!!k.done), 'aria-label': 'إنجاز: ' + k.title, onclick: () => toggleTask(k) }, ic('check')),
-    h('button', { type: 'button', class: 'b', onclick: () => formTask(k) }, h('span', { class: 'ttl' }, k.title), h('span', { class: 'sub2' }, k.due && h('i', { class: late ? 'bad' : '' }, ic(late ? 'warn' : 'cal'), (late ? 'متأخرة منذ ' + (Core.gap(k.due, T) === 1 ? 'أمس' : dShort(k.due)) : Core.gap(T, k.due) < 3 ? Core.when(k.due, T) : dShort(k.due)) + (k.time ? ' ' + k.time : '')), k.cat && h('i', { class: 'ct' }, ic(catIcon(k.cat)), k.cat), k.rep && h('i', {}, ic('rep'), Core.REPS[k.rep]), k.nid && Store.find(k.nid) && h('i', {}, ic('note'), 'مذكرة'))), grip || h('span', { class: 'pr q' + q, title: Core.QUADS[q].name }, String(q)));
+    h('button', { type: 'button', class: 'b', onclick: () => formTask(k) }, h('span', { class: 'ttl' }, k.title), h('span', { class: 'sub2' }, k.due && h('i', { class: late ? 'bad' : '' }, ic(late ? 'warn' : 'cal'), (late ? 'متأخرة منذ ' + (Core.gap(k.due, T) === 1 ? 'أمس' : dShort(k.due)) : Core.gap(T, k.due) < 3 ? Core.when(k.due, T) : dShort(k.due)) + (k.time ? ' ' + k.time : '')), k.cat && h('i', { class: 'ct' }, ic(catIcon(k.cat)), k.cat), k.pd >= T && !k.done && h('i', { class: 'ct' }, ic('route'), 'في خطة ' + (k.pd === T ? 'اليوم' : Core.when(k.pd, T))), k.rep && h('i', {}, ic('rep'), Core.REPS[k.rep]), k.nid && Store.find(k.nid) && h('i', {}, ic('note'), 'مذكرة'))), grip || h('span', { class: 'pr q' + q, title: Core.QUADS[q].name }, String(q)));
 }
 
 /* ───── الرئيسية ───── */
@@ -2085,6 +2622,7 @@ function vHome() {
   b.debts.filter(d => d.open && d.due && d.due <= Core.add(T, 2)).forEach(d => al('debt', (d.dir === 'in' ? 'لك عند ' : 'عليك لـ ') + d.who + ' ' + M(d.left, d.cur) + (d.late ? '، فات أجله' : '، أجله ' + Core.when(d.due, T)), () => openDebt(d.id), d.late ? 'bad' : ''));
   const bud = Core.budget(g, b, T.slice(0, 7)); if (bud) bud.parts.filter(p => !p.save && p.left < 0).forEach(p => al(partIcon(p), 'تجاوزت «' + p.name + '» في ميزانية هذا الشهر بـ' + M(-p.left), () => { S.money = 'bud'; S.month = T.slice(0, 7); go('money'); }));
   g.wallet.filter(w => w.cur !== 'DZD' && b.wallets[w.id].qty < 0).forEach(w => al('warn', 'رصيد ' + w.name + ' أقل من الصفر. سجّل عمليات الشحن.', () => { S.money = 'wal'; go('money'); }));
+  const idea = Core.ideaRecall(Core.ideas(g), now); if (idea) al('bulb', 'فكرة قديمة تستحق نظرة: ' + short(idea.r.title, 70), () => { S.ik = ''; go('ideas'); });
   const fix = Core.fixes(g, T).filter(f => f.due), goals = Core.goals(g, b, T).filter(x => !x.done), money = k => () => { S.money = k; go('money'); };
   const tile = (label, v, fn, cls) => h('button', { type: 'button', class: 'tile ' + (cls || ''), onclick: fn }, h('span', {}, lab(label)), h('b', {}, M(v)));
   return [
@@ -2094,6 +2632,7 @@ function vHome() {
       h('div', { class: 'c1' },
         h('section', { class: 'today' }, h('div', { class: 'date' }, h('b', {}, String(+T.slice(8))), h('div', {}, h('h2', {}, Core.DAYS[Core.dow(T)]), h('p', {}, Core.MONTHS[+T.slice(5, 7) - 1] + ' ' + T.slice(0, 4))), h('span', { class: 'grow' }), linkBtn('ملخص الأسبوع', () => openWeek())),
           day.length ? sheet(day.map(x => evLine(x, bad[x.key], true))) : sheet(h('p', { class: 'blank' }, 'لا موعد اليوم. ', linkBtn('أضف موعدا', () => formEv())))),
+        homePlan(),
         alerts.length > 0 && sec('تنبيهات', null, h('div', { class: 'als' }, alerts)),
         fix.length > 0 && secI('مصاريف ثابتة حان موعدها', 'rep', linkBtn('كلها', money('fix')), sheet(fix.map(fixRow))),
         soon.length > 0 && sec('قريبا', linkBtn('كل المواعيد', () => { S.cal = 'list'; go('cal'); }), sheet(soon.map(x => line(dm(x.date), [h('span', { class: 'ttl' }, x.ev.title), h('span', { class: 'sub2' }, [Core.when(x.date, T), hours(x), x.ev.place].filter(Boolean).join('، ')), bad[x.key] && h('span', { class: 'chip bad' }, ic('warn'), 'متعارض')], null, () => openEv(x.ev.id, x.date)))))),
@@ -2248,18 +2787,6 @@ function vDebts() {
     open.length ? sheet(open.map(row)) : empty(S.debt === 'in' ? 'لا أحد مدين لك.' : 'ليس عليك دين.', S.debt === 'in' ? 'تسجيل سلفة أعطيتها' : 'تسجيل دين عليّ', () => formDebt({ dir: S.debt })), done.length > 0 && h('details', {}, h('summary', {}, 'المسدّدة (' + done.length + ')'), sheet(done.map(row)))];
 }
 
-/* ───── المشتريات ───── */
-function vShop() {
-  const { g } = D(), all = g.shop, cats = [...new Set(all.filter(x => !x.done).map(x => x.cat || 'دون تصنيف'))]; if (S.scat && !cats.includes(S.scat)) S.scat = '';
-  const open = all.filter(x => !x.done && (!S.scat || (x.cat || 'دون تصنيف') === S.scat)), done = all.filter(x => x.done).sort((a, b) => b.done - a.done), sum = l => l.reduce((a, x) => a + shopSum(x), 0), spent = done.reduce((a, x) => a + (x.real == null ? shopSum(x) : +x.real), 0), miss = open.filter(x => !+x.price).length;
-  const row = x => h('div', { class: 'tk' + (x.done ? ' done' : '') }, h('button', { type: 'button', class: 'ck', role: 'checkbox', 'aria-checked': String(!!x.done), 'aria-label': 'اشتريت ' + x.title, onclick: () => buyShop(x) }, ic('check')), h('button', { type: 'button', class: 'b', onclick: () => formShop(x) }, h('span', { class: 'ttl' }, x.title), h('span', { class: 'sub2' }, +x.qty !== 1 && h('i', {}, +x.price ? Core.num(x.qty) + ' × ' + Core.num(x.price) : 'العدد ' + Core.num(x.qty)), x.note && h('i', {}, x.note), x.nid && Store.find(x.nid) && h('i', {}, ic('note'), 'مذكرة'))), h('b', { class: 'amt' }, x.done && x.real != null ? M(x.real) : +x.price ? M(shopSum(x)) : h('small', { class: 'soft' }, 'دون سعر')));
-  if (!all.length) return [empty('قائمة المشتريات فارغة.', 'إضافة عنصر', () => formShop())];
-  return [h('div', { class: 'tiles three' }, h('div', { class: 'tile' }, h('span', {}, lab('باقي للشراء')), h('b', {}, M(sum(all.filter(x => !x.done))))), h('div', { class: 'tile' }, h('span', {}, lab('اشتُري')), h('b', {}, M(spent))), h('div', { class: 'tile' }, h('span', {}, 'المجموع'), h('b', {}, M(sum(all.filter(x => !x.done)) + spent)))),
-    cats.length > 1 && h('div', { class: 'chips' }, ['', ...cats].map(c => h('button', { type: 'button', 'aria-pressed': String(S.scat === c), onclick: () => set({ scat: c }) }, ic(c ? catIcon(c) : 'grid'), c || 'الكل'))),
-    (S.scat ? [S.scat] : cats).map(c => { const l = open.filter(x => (x.cat || 'دون تصنيف') === c); return l.length > 0 && secI(c, catIcon(c), h('span', { class: 'soft sm' }, M(sum(l))), h('div', { class: 'list' }, l.map(row))); }), !open.length && h('p', { class: 'blank box' }, 'اشتريت كل ما في القائمة.'), miss > 0 && h('p', { class: 'foot soft sm' }, Core.count(miss, 'عنصر واحد', 'عنصران', 'عناصر', 'عنصرا') + ' دون سعر، فالمجموع أقل من الحقيقي.'),
-    done.length > 0 && h('section', { class: 'sec' }, h('div', { class: 'sh' }, h('h2', { class: 'grow' }, lab('اشتُري')), linkBtn('إزالة المشتراة', () => toast('أُزيلت من القائمة، وبقي مصروفها مسجلا.', Store.remove(done.map(x => x.id))))), h('div', { class: 'list' }, done.map(row)))];
-}
-
 /* ───── المذكرات ───── */
 /** أول أسطر المذكرة في بطاقتها، وبنود الشطب بحالها الآن. */
 function notePeek(n) {
@@ -2270,16 +2797,18 @@ function notePeek(n) {
 }
 const KINDS = { '': 'كل ما كتبته، والمثبّت أولا.', note: 'المذكرة: فكرة أو معلومة أو قائمة ترجع إليها متى شئت.', day: 'اليومية: ما حدث معك في يوم بعينه، يومية لكل يوم، مرتبة بالتاريخ.', arch: 'ما أرشفته محفوظ هنا، ولا يظهر مع البقية.' };
 function vNotes() {
-  const { g } = D(), T = today(), live = g.note.filter(n => S.nk === 'arch' ? n.arch : !n.arch && (!S.nk || (n.kind || 'note') === S.nk)), tags = [...new Set(live.flatMap(n => n.tags || []))].sort((a, b) => a.localeCompare(b, 'ar')); if (S.tag && !tags.includes(S.tag)) S.tag = '';
-  const q = Core.fold(S.nq), l = live.filter(n => (!S.tag || (n.tags || []).includes(S.tag)) && (!q || Core.fold([n.title, n.body, ...(n.tags || [])].join(' ')).includes(q))).sort((a, b) => (b.pin || 0) - (a.pin || 0) || b.date.localeCompare(a.date) || b.c - a.c), mine = g.note.find(n => n.kind === 'day' && n.date === T), arch = g.note.filter(n => n.arch).length;
+  const { g } = D(), T = today(), live = g.note.filter(n => S.nk === 'arch' ? n.arch : !n.arch && (!S.nk || (n.kind || 'note') === S.nk)), tree = Core.tagTree(live.map(n => n.tags)); if (S.tag && !live.some(n => Core.tagIn(n.tags, S.tag))) S.tag = '';
+  const top = tree.find(t => t.name === S.tag.split('/')[0]), chip = (t, label) => h('button', { type: 'button', 'aria-pressed': String(S.tag === t || (!!t && !t.includes('/') && S.tag.startsWith(t + '/'))), onclick: () => set({ tag: t }) }, label);
+  const q = Core.fold(S.nq), l = live.filter(n => (!S.tag || Core.tagIn(n.tags, S.tag)) && (!q || Core.fold([n.title, n.body, ...(n.tags || [])].join(' ')).includes(q))).sort((a, b) => (b.pin || 0) - (a.pin || 0) || b.date.localeCompare(a.date) || b.c - a.c), mine = g.note.find(n => n.kind === 'day' && n.date === T), arch = g.note.filter(n => n.arch).length;
   const card = n => {
     const p = notePeek(n), rem = refOf(n.rem); let hit = ''; if (q) { const i = Core.fold(n.body).indexOf(q); if (i > 60) hit = '…' + n.body.slice(Math.max(0, i - 30), i + 200); }
-    return h('button', { type: 'button', class: 'nc', 'data-hue': n.hue || null, onclick: () => formNote(n) }, p.img, h('small', {}, n.pin && ic('star'), ic(n.kind === 'day' ? 'cal' : 'note'), (n.kind === 'day' ? 'يومية ' : '') + Core.dayAr(n.date, n.date.slice(0, 4) !== T.slice(0, 4))), n.title && h('b', {}, n.title), hit ? h('p', {}, hit) : p.out.length > 0 && h('span', { class: 'peek' }, p.out),
-      (p.items > 0 || (rem && !rem.done)) && h('span', { class: 'nfoot' }, p.items > 0 && h('i', {}, ic('checks'), p.done + ' من ' + p.items), rem && !rem.done && rem.r.due && h('i', {}, ic('bell'), Core.when(rem.r.due, T) + ' ' + (rem.r.time || ''))), (n.tags || []).length > 0 && h('span', { class: 'tgs' }, n.tags.map(x => h('i', {}, '#' + x))));
+    return h('div', { class: 'ncw' }, h('button', { type: 'button', class: 'nc', 'data-hue': n.hue || null, onclick: () => formNote(n) }, p.img, h('small', {}, n.pin && ic('star'), ic(n.kind === 'day' ? 'cal' : 'note'), (n.kind === 'day' ? 'يومية ' : '') + Core.dayAr(n.date, n.date.slice(0, 4) !== T.slice(0, 4))), n.title && h('b', {}, n.title), hit ? h('p', {}, hit) : p.out.length > 0 ? h('span', { class: 'peek' }, p.out) : !n.title && !p.img && h('p', { class: 'soft' }, 'مذكرة فارغة'),
+      (p.items > 0 || (rem && !rem.done)) && h('span', { class: 'nfoot' }, p.items > 0 && h('i', {}, ic('checks'), p.done + ' من ' + p.items), rem && !rem.done && rem.r.due && h('i', {}, ic('bell'), Core.when(rem.r.due, T) + ' ' + (rem.r.time || ''))), (n.tags || []).length > 0 && h('span', { class: 'tgs' }, n.tags.map(x => h('i', {}, '#' + x.replace('/', ' / '))))), icoBtn('more', 'أدوات المذكرة', () => noteMenu(Store.find(n.id)), { class: 'ico' + (p.img ? ' on' : '') }));
   };
   return [h('div', { class: 'acts' }, btn('go', [ic('plus'), 'مذكرة جديدة'], () => formNote()), btn('', [ic('cal'), mine ? 'افتح يومية اليوم' : 'اكتب يومية اليوم'], () => mine ? formNote(mine) : formNote(null, { kind: 'day', title: Core.dayAr(T) }))),
     g.note.length > 0 && [tabs('نوع المذكرات', 'nk', [['', 'الكل', 'grid'], ['note', 'المذكرات', 'note'], ['day', 'اليوميات', 'cal'], ...(arch || S.nk === 'arch' ? [['arch', 'الأرشيف', 'archive']] : [])], { tag: '' }), h('p', { class: 'soft sm lead' }, KINDS[S.nk]), search('nq', 'ابحث في العناوين والنصوص والوسوم')],
-    tags.length > 0 && h('div', { class: 'chips' }, ['', ...tags].map(t => h('button', { type: 'button', 'aria-pressed': String(S.tag === t), onclick: () => set({ tag: t }) }, t ? '#' + t : 'كل الوسوم'))), l.length ? h('div', { class: 'notes' }, l.map(card)) : empty(S.nq || S.tag ? 'لا مذكرة تطابق بحثك.' : S.nk === 'day' ? 'لم تكتب يومية بعد.' : S.nk === 'arch' ? 'الأرشيف فارغ.' : 'لم تكتب شيئا بعد.')];
+    tree.length > 0 && h('div', { class: 'chips' }, chip('', 'كل الوسوم'), h('button', { type: 'button', class: 'add', onclick: () => openTags('note') }, ic('pen'), 'تعديل الوسوم'), tree.map(t => chip(t.name, '#' + t.name))),
+    top && top.kids.length > 0 && h('div', { class: 'chips kids' }, h('button', { type: 'button', 'aria-pressed': String(S.tag === top.name), onclick: () => set({ tag: top.name }) }, 'كل ' + top.name), top.kids.map(k => chip(top.name + '/' + k.name, k.name))), l.length ? h('div', { class: 'notes' }, l.map(card)) : empty(S.nq || S.tag ? 'لا مذكرة تطابق بحثك.' : S.nk === 'day' ? 'لم تكتب يومية بعد.' : S.nk === 'arch' ? 'الأرشيف فارغ.' : 'لم تكتب شيئا بعد.')];
 }
 
 /* ───── الإعدادات ───── */
@@ -2339,14 +2868,14 @@ async function setupApp() {
   dlg.append(dlgHead(dlg, 'تثبيت دفتري'), h('div', { class: 'db' }, h('ol', { class: 'steps' }, STEPS[device()].map(s => h('li', {}, Array.isArray(s) ? [s[0], h('b', { dir: 'ltr' }, s[1]), s[2]] : s))), h('p', { class: 'soft sm' }, 'إن كان في القائمة «فتح في دفتري» بدل التثبيت، فهو مثبّت على هذا الجهاز من قبل.')));
   openDlg(dlg);
 }
-const VIEWS = { home: vHome, cal: vCal, tasks: vTasks, money: vMoney, debts: vDebts, shop: vShop, notes: vNotes, set: vSet };
-const PLUS = { cal: () => formEv(null, { date: S.day }), tasks: () => formTask(), money: () => S.money === 'sale' ? formSale() : S.money === 'wal' ? formTx({ kind: 'move' }) : S.money === 'fix' ? formFix() : S.money === 'goal' ? formGoal() : formTx(), debts: () => formDebt({ dir: S.debt }), shop: () => formShop(), notes: () => formNote() };
-const MAIN = ['home', 'cal', 'tasks', 'money'], MORE = ['debts', 'shop', 'notes', 'set'];
+const VIEWS = { home: vHome, cal: vCal, tasks: vTasks, money: vMoney, debts: vDebts, plan: vPlan, ideas: vIdeas, shop: vShop, notes: vNotes, set: vSet };
+const PLUS = { cal: () => formEv(null, { date: S.day }), tasks: () => formTask(), money: () => S.money === 'sale' ? formSale() : S.money === 'wal' ? formTx({ kind: 'move' }) : S.money === 'fix' ? formFix() : S.money === 'goal' ? formGoal() : formTx(), debts: () => formDebt({ dir: S.debt }), shop: () => formShop(null, shopAt()), notes: () => formNote(), plan: () => formAddPlan(S.pday), ideas: () => S.ik === 'storm' ? openStorm() : formIdea() };
+const MAIN = ['home', 'cal', 'tasks', 'money'], MORE = ['plan', 'ideas', 'debts', 'shop', 'notes', 'set'];
 function go(p, quiet) {
   if (p === S.page) { scrollTo(0, 0); return render(); }
   if (!quiet) { const s = { p }; if (pushed) { history.replaceState(s, ''); pushed = false; } else if (S.page === 'home') history.pushState(s, ''); else history.replaceState(s, ''); } // زر الرجوع يعود إلى الرئيسية
   if (p === 'set') { info = null; infoErr = ''; }
-  S.page = p; S.q = S.nq = ''; render(); scrollTo(0, 0);
+  S.page = p; S.q = S.nq = ''; S.pick = null; render(); scrollTo(0, 0);
 }
 addEventListener('popstate', e => {
   const t = stack[stack.length - 1];
@@ -2371,14 +2900,15 @@ function frame() {
 let shown = '';
 function render() {
   const a = document.activeElement; if (S.page === 'set' && a && a.closest('#view') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && shown === 'set') { frame(); return; } // لا نمسح ما يُكتب
+  if (S.page === 'ideas' && shown === 'ideas' && a && a.id === 'cap') { frame(); fill($('ideas'), S.ik === 'storm' ? stormPage() : bankPage()); stack.forEach(d => d.draw && d.draw()); return; }
   frame(); $('view').className = 'p-' + S.page;
   try { fill($('view'), ...[VIEWS[S.page]()].flat(9).filter(Boolean)); } catch (e) { console.error(e); fill($('view'), h('div', { class: 'empty' }, h('p', {}, 'تعذر عرض هذه الصفحة: ' + e.message), btn('', 'الرئيسية', () => go('home')))); }
-  stack.forEach(d => d.draw && d.draw());
+  document.body.classList.toggle('picking', !!(S.page === 'shop' && S.pick)); stack.forEach(d => d.draw && d.draw());
   shown = S.page; document.title = S.page === 'home' ? APP : PAGES[S.page][0] + ' · ' + APP;
 }
 theme.show = () => { if (shown) render(); };
 /* فتح ما يشير إليه التنبيه أو اختصار الشاشة */
-function goTo(t) { const [k, ...id] = String(t || '').split(':'), x = id.join(':'); if (k === 'ev') { const m = x.match(/^(.+):(\d{4}-\d\d-\d\d)$/); if (m) openEv(m[1], m[2]); } else if (k === 'task') { const r = Store.find(x); if (r) formTask(r); } else if (k === 'debt') openDebt(x); else if (k === 'fix') openFix(x); else if (k === 'week') openWeek(x); }
+function goTo(t) { const [k, ...id] = String(t || '').split(':'), x = id.join(':'); if (k === 'ev') { const m = x.match(/^(.+):(\d{4}-\d\d-\d\d)$/); if (m) openEv(m[1], m[2]); } else if (k === 'task') { const r = Store.find(x); if (r) formTask(r); } else if (k === 'debt') openDebt(x); else if (k === 'fix') openFix(x); else if (k === 'week') openWeek(x); else if (k === 'plan') { if (Core.isDate(x)) S.pday = x; go('plan'); } }
 async function start() {
   const q = new URLSearchParams(location.search), here = location.origin + location.pathname, came = Store.parseLink(location.hash), was = Store.ls.get('df.link');
   await Store.open();
@@ -2386,10 +2916,10 @@ async function start() {
   if (came && was && (came.id !== was.id || came.key !== was.key)) setTimeout(() => ask('هذا الجهاز مربوط برابط آخر. هل تستبدله بالرابط الجديد؟', [['استبداله', 'go', () => { Store.connect('#' + came.id + '.' + came.key); location.reload(); }]]));
   else if (came && !was) { Store.connect('#' + came.id + '.' + came.key); toast('رُبط هذا الجهاز بحسابك.'); }
   Store.on(render); render();
-  const add = ADD.find(x => x[0] === q.get('add')); if (add) add[3](); else if (q.has('go')) { const t = q.get('go'), had = /^week:/.test(t) || Store.find(t.split(':')[1]); if (had) goTo(t); else Store.sync().then(() => goTo(t)); }
+  const add = ADD.find(x => x[0] === q.get('add')); if (add) add[3](); else if (q.has('go')) { const t = q.get('go'), had = /^(week|plan):/.test(t) || Store.find(t.split(':')[1]); if (had) goTo(t); else Store.sync().then(() => goTo(t)); }
   Store.sync().then(() => Pics.push()).catch(e => console.warn(e)); Store.bell.check().catch(e => console.warn(e));
   setInterval(() => { if (document.visibilityState === 'visible') Store.sync(); }, 60000);
-  setInterval(() => { if (document.visibilityState === 'visible' && !stack.length && (S.page === 'home' || S.page === 'cal')) render(); }, 60000); // الوقت الباقي
+  setInterval(() => { if (document.visibilityState === 'visible' && !stack.length && /^(home|cal|plan)$/.test(S.page)) render(); }, 60000); // الوقت الباقي
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (!stack.length) render(); Store.sync(); } else { stack.forEach(d => d.flush && d.flush()); if (Store.status().wait) Store.sync(); } });
   addEventListener('online', () => { Store.sync(); Pics.push(); });
   addEventListener('hashchange', () => { if (Store.parseLink(location.hash)) location.reload(); });
