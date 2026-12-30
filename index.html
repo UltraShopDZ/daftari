@@ -383,6 +383,17 @@ p.lead:has(>svg){display:flex;align-items:center;gap:8px;font-weight:600}p.lead>
 .storm .list+.f,.storm div:has(>.list)+.f{margin-top:16px}.stl{display:flex;align-items:center;gap:10px;min-height:46px;padding-inline-start:14px}.stl+.stl{border-top:1px solid var(--rule)}.stl small{color:var(--soft);min-width:20px}.stl .grow{overflow-wrap:anywhere;padding:8px 0}.stl .ico{color:var(--soft);flex:none}
 .pk:disabled{opacity:.6}.f .list .pk>svg{width:20px;height:20px;color:var(--main);flex:none}
 @media (min-width:900px){.p-ideas{max-width:900px!important;margin:0!important}}
+/* المحافظ: زر الاختيار، والقائمة، والدفع من عدة محافظ */
+.wsel{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-align:start}.wsel:focus-visible{outline:2px solid var(--main);outline-offset:-1px}.wsel>svg{width:19px;height:19px;color:var(--soft)}
+.wt{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px}.wt>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wt b,.wopt b{font-weight:600;white-space:nowrap}.wsel .nil,.wopt .nil{color:var(--soft);font-weight:400}
+.wsel.two{min-height:52px;padding:5px 9px;gap:9px}.wsel.two .wt{flex-direction:column;align-items:stretch;gap:0;line-height:1.35;font-size:14.5px}.wsel.two .wt b{font-size:13px;font-weight:500;color:var(--soft)}.wsel.two .wt b.neg{color:var(--bad)}.wsel.two .wi{width:30px;height:30px}
+.wi.none{background:var(--rule);color:var(--soft)}
+.wlist h3{color:var(--soft);font-size:13.5px;font-weight:500;margin:16px 0 7px}.wlist h3:first-child{margin-top:0}.wlist .list+.list{margin-top:12px}
+.wopt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 12px;text-align:start}.wopt+.wopt{border-top:1px solid var(--rule)}.wopt .grow{overflow-wrap:anywhere;line-height:1.35}.wopt small{display:block;color:var(--soft)}.wopt .ok{width:20px;display:flex;flex:none;color:var(--main)}.wopt .ok svg{width:20px;height:20px;stroke-width:2.6}.wopt[aria-pressed=true]{background:var(--tint)}.wopt[aria-pressed=true] .grow{font-weight:500}@media (hover:hover){.wopt:not([aria-pressed=true]):hover{background:var(--rule)}}
+.sprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,34%) 40px;gap:8px;align-items:center;margin-bottom:8px}.sprow input{min-height:52px}.sprow .ico{width:40px}.splits{margin-top:-6px}.splitadd{display:inline-flex;align-items:center;gap:6px;margin:-8px 0 12px}.splits:not([hidden])+.splitadd{margin-top:0}.wsel+.hint:not(:empty){margin-top:6px;color:var(--main);font-weight:500}
+button.bar{width:100%}.tagk{margin:-4px 0 16px}
+.rl{display:block}.wsel+.hint.bad:not(:empty){color:var(--bad)}
+.wt>span{text-align:right}
 
 </style>
 </head>
@@ -1036,6 +1047,7 @@ const ICONS = {
   out: 'M7 7h10v10M7 17 17 7',
   in: 'M17 7 7 17M17 17H7V7',
   swap: 'M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4',
+  down2: 'M6 9l6 6 6-6',
   tag: 'M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42zM7 7.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0',
   down: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10 12 15 17 10M12 15L12 3',
   up: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8 12 3 7 8M12 3L12 15',
@@ -1231,6 +1243,21 @@ const F = {
   date(label, v, o) { const d = dateBox(v, o); return Object.assign(d, { el: field(label, d.box) }); },
   time(label, v) { const i = h('input', { type: 'time', value: v || '' }), el = field(label, i); fill(el.firstChild, ic('clock'), label); return { el, input: i, get: () => i.value, set: x => { i.value = x; } }; },
   sel(label, v, opts) { const i = h('select', {}, opts.map(([k, t]) => h('option', { value: k }, t))); i.value = v == null ? '' : v; if (i.selectedIndex < 0) i.selectedIndex = 0; return { el: field(label, i), input: i, get: () => i.value, set: x => { i.value = x; }, opts: l => { const c = i.value; fill(i, ...l.map(([k, t]) => h('option', { value: k }, t))); i.value = c; if (i.selectedIndex < 0) i.selectedIndex = 0; } }; },
+  /* محفظة: زر فيه رمزها ورصيدها، يفتح قائمة المحافظ. الخيار الذي ليس محفظة نص فقط، مثل «دون محفظة». */
+  wal(label, v, opts, o) {
+    let cur = '', list = opts; const of = k => D().g.wallet.find(w => w.id === k), bal = w => { const x = D().b.wallets[w.id]; return h('b', { class: x.qty < 0 ? 'neg' : x.qty ? '' : 'nil' }, M(x.qty, x.cur)); };
+    const b = h('button', { type: 'button', class: 'wsel' + (o && o.two ? ' two' : ''), 'aria-haspopup': 'dialog', 'aria-label': o && o.name, onclick: () => open() });
+    const other = k => h('span', { class: 'wi none' }, ic(k === '+' ? 'plus' : 'skip')), draw = () => { const w = of(cur), x = list.find(y => y[0] === cur); fill(b, w ? walIcon(w) : other(cur), h('span', { class: 'wt' }, h('span', { dir: x && !/[\u0600-\u06ff]/.test(x[1]) ? 'ltr' : null }, x ? x[1] : ''), w && bal(w)), ic('down2')); };
+    const put = x => { cur = list.some(y => y[0] === x) ? x : list.some(y => y[0] === '') || !list.length ? '' : list[0][0]; draw(); };
+    const open = () => {
+      const dlg = h('dialog', { class: 'small', 'aria-label': 'اختيار المحفظة' }), pick = k => { put(k); closeDlg(dlg, true); ['input', 'change'].forEach(t => b.dispatchEvent(new Event(t, { bubbles: true }))); };
+      const row = ([k, t]) => { const w = of(k), x = w && D().b.wallets[k]; return h('button', { type: 'button', class: 'wopt', 'aria-pressed': String(k === cur), onclick: () => pick(k) }, w ? walIcon(w) : other(k), h('span', { class: 'grow' }, t, w && w.cur !== 'DZD' && x.qty > 0 && h('small', {}, 'نحو ' + M(Math.round(x.val)))), w && bal(w), h('span', { class: 'ok' }, k === cur && ic('check'))); };
+      const has = f => list.filter(x => f(of(x[0]))), dz = has(w => w && w.cur === 'DZD'), fx = has(w => w && w.cur !== 'DZD'), rest = has(w => !w), box = h('div', { class: 'db wlist' }, [['بالدينار', dz], ['بعملات أخرى', fx], ['', rest]].filter(x => x[1].length).map(([t, l]) => [t && dz.length > 0 && fx.length > 0 && h('h3', {}, t), h('div', { class: 'list' }, l.map(row))]));
+      box.addEventListener('keydown', e => { const l = [...box.querySelectorAll('.wopt')], n = l.indexOf(document.activeElement), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); (l[n + d] || l[n]).focus(); });
+      const t = el.firstChild.textContent; dlg.append(dlgHead(dlg, t && t !== 'من' && t !== 'إلى' ? t : t ? t + ' أي محفظة؟' : 'اختر المحفظة'), box); openDlg(dlg); const on = box.querySelector('[aria-pressed=true]'); if (on) { on.focus(); on.scrollIntoView({ block: 'nearest' }); }
+    };
+    const el = field(label, b); put(v == null ? '' : v); return { el, input: b, get: () => cur, set: put, opts: l => { list = l; put(cur); } };
+  },
   /* أزرار متجاورة، واختيار واحد أو أكثر */
   seg(label, v, opts, o) {
     const many = o && o.many, val = many ? new Set(v || []) : { v: v == null ? '' : v };
@@ -1280,16 +1307,24 @@ const walletsOf = f => D().g.wallet.filter(w => !w.arch && (!f || f(w)));
 const wName = id => { const w = D().g.wallet.find(x => x.id === id); return w ? w.name : ''; };
 const curOf = id => { const w = D().b.wallets[id]; return w ? w.cur : 'DZD'; };
 /** المحفظة المستعملة تبقى في القائمة ولو أُخفيت. */
-const wOpts = (keep, f) => D().g.wallet.filter(w => (!w.arch && (!f || f(w))) || w.id === keep).map(w => [w.id, w.name + '\u200f: ' + M(D().b.wallets[w.id].qty, w.cur)]);
-/** كم يصير في المحفظة بعد الحفظ. l: [[المحفظة، ما يدخلها أو يخرج منها بالسالب]]، وold العملية قبل تعديلها حتى لا تُحسب مرتين. */
-function walLine(el, l, old) {
-  const was = id => !old ? 0 : (old.w === id ? (old.kind === 'in' ? 1 : -1) * (+old.amount || 0) : 0) + (old.kind === 'move' && old.w2 === id ? +old.amount2 || 0 : 0);
+const wOpts = (keep, f) => D().g.wallet.filter(w => (!w.arch && (!f || f(w))) || w.id === keep).map(w => [w.id, w.name]);
+/** كم يصير في المحفظة بعد الحفظ. l: [[المحفظة، ما يدخلها أو يخرج منها بالسالب]]، وolds سجلات العملية قبل تعديلها حتى لا تُحسب مرتين. */
+function walLine(el, l, olds) {
+  const was = id => (olds || []).reduce((a, old) => a + (old.w === id ? (old.kind === 'in' ? 1 : -1) * (+old.amount || 0) : 0) + (old.kind === 'move' && old.w2 === id ? +old.amount2 || 0 : 0), 0);
   const out = l.filter(([id, q]) => id && q).map(([id, q]) => { const w = D().b.wallets[id], left = Math.round((w.qty - was(id) + q) * 1e6) / 1e6, n = '«' + wName(id) + '»'; return q > 0 ? 'يصير في ' + n + ' ' + M(left, w.cur) : left < 0 ? { bad: 'رصيد ' + n + ' لا يكفي، ينقصه ' + M(-left, w.cur) } : 'يبقى في ' + n + ' ' + M(left, w.cur); });
-  const bad = out.some(x => x.bad); el.hidden = !out.length; el.className = 'room' + (bad ? ' bad' : ''); fill(el, ic(bad ? 'warn' : 'money'), h('span', {}, out.map((x, i) => [i ? '، و' : '', x.bad || x])));
+  const bad = out.some(x => x.bad); el.hidden = !out.length; el.className = 'room' + (bad ? ' bad' : ''); fill(el, ic(bad ? 'warn' : 'money'), h('span', {}, out.map(x => h('span', { class: 'rl' }, x.bad || x))));
 }
 const CUR_OPTS = Object.keys(Core.CURS).map(k => [k, k === 'DZD' ? 'دينار' : k]);
 const people = () => { const { g } = D(); return g.debt.map(d => d.who).concat(g.sale.map(s => s.who)); };
 const REP_OPTS = [['', 'لا يتكرر'], ...Object.entries(Core.REPS)];
+
+/* مصروف دُفع من عدة محافظ: سجل لكل محفظة حتى يبقى كل رصيد صحيحا، وكلها تشير إلى السجل الأول في sp، وتُعرض مصروفا واحدا. */
+const partsOf = id => { const d = D(); if (partsOf.d !== d) { partsOf.d = d; partsOf.m = new Map(); d.g.tx.forEach(x => { if (x.sp && x.sp !== x.id) partsOf.m.set(x.sp, [...(partsOf.m.get(x.sp) || []), x]); }); } return partsOf.m.get(id) || []; };
+const rootOf = x => { const m = x.sp && x.sp !== x.id && Store.find(x.sp); return m && m.t === 'tx' && m.kind === 'out' ? m : x; };
+const isPart = x => rootOf(x) !== x;
+const valOf = x => Core.r2([x, ...partsOf(x.id)].reduce((a, y) => a + (D().b.vals[y.id] || 0), 0));
+const walsOf = x => [...new Set([x, ...partsOf(x.id)].map(y => wName(y.w)).filter(Boolean))].join(' + ');
+const tagText = x => (x.tags || []).map(t => '#' + t.replace('/', ' / ')).join(' ');
 
 /* الإضافة من أي مكان */
 const ADD = [['out', 'مصروف', 'out', () => formTx({ kind: 'out' })], ['in', 'دخل', 'in', () => formTx({ kind: 'in' })], ['sale', 'بيع', 'tag', () => formSale()], ['task', 'مهمة', 'task', () => formTask()], ['ev', 'موعد', 'cal', () => formEv()], ['debt', 'سلفة أو دين', 'debt', () => formDebt()], ['shop', 'مشتريات', 'shop', () => formShop()], ['note', 'مذكرة', 'note', () => formNote()], ['idea', 'فكرة', 'bulb', () => formIdea()], ['fix', 'مصروف ثابت', 'rep', () => formFix()], ['goal', 'هدف ادخار', 'target', () => formGoal()]];
@@ -1375,45 +1410,63 @@ function toggleTask(k) {
 
 /* ───── دخل ومصروف وتحويل ───── */
 function formTx(r) {
-  const old = r && r.id ? r : null, { g, b } = D(), s = g.set; r = Object.assign({ kind: 'out', date: today(), scope: 'me' }, r);
+  if (r && r.id) r = rootOf(r); const old = r && r.id ? r : null, { g, b } = D(), s = g.set, had = old ? partsOf(old.id) : [], olds = old ? [old, ...had] : [], R6 = n => Math.round(n * 1e6) / 1e6; r = Object.assign({ kind: 'out', date: today(), scope: 'me' }, r);
+  /* سعر وحدة المحفظة بالدينار. ما لم يتغير في التعديل يبقى بقيمته المحسوبة أول مرة. */
+  const rateOf = id => b.wallets[id] && b.wallets[id].avg || s.rates[curOf(id)] || 1, unit = (id, n, x) => x && x.kind === 'out' && x.w === id && +x.amount && (n == null || n === +x.amount) && b.vals[x.id] ? b.vals[x.id] / x.amount : rateOf(id);
   const kind = F.seg('النوع', r.kind, [['out', 'مصروف', 'out'], ['in', 'دخل', 'in'], ['move', 'تحويل أو شحن عملة', 'swap']], { quiet: 1 });
-  const amt = F.num('المبلغ', r.kind === 'move' ? '' : r.amount, { 'data-first': !old && r.kind !== 'move' }), w = F.sel('المحفظة', r.w || s.w, wOpts(r.w)), rate = F.num('سعر الصرف', r.rate), catO = F.cat('التصنيف', r.kind === 'out' ? r.cat : '', 'catOut'), catI = F.cat('التصنيف', r.kind === 'in' ? r.cat : '', 'catIn'), scope = F.seg('القسم', r.scope || 'me', [['me', 'شخصي', 'user'], ['biz', 'تجارة', 'work']]), date = F.date('التاريخ', r.date), note = F.text('ملاحظة', r.note), room = h('p', { class: 'room', hidden: true }), wl = h('p', { class: 'room', hidden: true, 'aria-live': 'polite' }), ml = h('p', { class: 'room', hidden: true, 'aria-live': 'polite' }), again = F.sw('يتكرر كل شهر', false, 'يُضاف إلى مصاريفك الثابتة، فتسجله لاحقا بضغطة');
+  const amt = F.num('المبلغ', r.kind === 'move' ? '' : had.length ? R6(+old.amount + had.reduce((a, x) => a + (b.vals[x.id] || 0), 0) / unit(old.w, null, old)) : r.amount, { 'data-first': !old && r.kind !== 'move' }), w = F.wal('المحفظة', r.w || s.w, wOpts(r.w)), rate = F.num('سعر الصرف', r.rate), catO = F.cat('التصنيف', r.kind === 'out' ? r.cat : '', 'catOut'), catI = F.cat('التصنيف', r.kind === 'in' ? r.cat : '', 'catIn'), scope = F.seg('القسم', r.scope || 'me', [['me', 'شخصي', 'user'], ['biz', 'تجارة', 'work']]), date = F.date('التاريخ', r.date), note = F.text('ملاحظة', r.note), room = h('p', { class: 'room', hidden: true }), wl = h('p', { class: 'room', hidden: true, 'aria-live': 'polite' }), ml = h('p', { class: 'room', hidden: true, 'aria-live': 'polite' }), again = F.sw('يتكرر كل شهر', false, 'يُضاف إلى مصاريفك الثابتة، فتسجله لاحقا بضغطة');
   /* التحويل: من محفظة إلى أخرى، وإن اختلفت العملة فالكمية × السعر = المبلغ */
-  const mw = F.sel('من', r.kind === 'move' ? r.w : s.w, wOpts(r.w)), mw2 = F.sel('إلى', r.w2 || (walletsOf(x => x.cur !== 'DZD')[0] || {}).id || s.bw, wOpts(r.w2)), dzFrom = () => curOf(mw.get()) === 'DZD', dzTo = () => curOf(mw2.get()) === 'DZD', mixed = () => dzFrom() !== dzTo();
+  const mw = F.wal('من', r.kind === 'move' ? r.w : s.w, wOpts(r.w)), mw2 = F.wal('إلى', r.w2 || (walletsOf(x => x.cur !== 'DZD')[0] || {}).id || s.bw, wOpts(r.w2)), dzFrom = () => curOf(mw.get()) === 'DZD', dzTo = () => curOf(mw2.get()) === 'DZD', mixed = () => dzFrom() !== dzTo();
   const a0 = r.kind === 'move' ? [r.amount, r.amount2] : ['', ''], fz = r.kind === 'move' && curOf(r.w) !== 'DZD' && curOf(r.w2) === 'DZD';
   const qty = F.num('الكمية', fz ? a0[0] : a0[1]), mrate = F.num('سعر الصرف', a0[0] ? Core.r2(fz ? a0[1] / a0[0] : a0[0] / a0[1]) : ''), total = F.num('المبلغ بالدينار', fz ? a0[1] : a0[0]), m1 = F.num('المبلغ', a0[0]), m2 = F.num('المبلغ الذي وصل', a0[1]);
   const foreign = () => mixed() ? (dzFrom() ? curOf(mw2.get()) : curOf(mw.get())) : '';
   qty.input.addEventListener('input', () => { const q = qty.get(), x = mrate.get() || s.rates[foreign()]; if (q) { if (!mrate.get()) mrate.set(x); total.set(Core.r2(q * x)); } });
   mrate.input.addEventListener('input', () => { const q = qty.get(), x = mrate.get(); if (q && x) total.set(Core.r2(q * x)); });
   total.input.addEventListener('input', () => { const q = qty.get(), t = total.get(); if (q && t) mrate.set(Math.round(t / q * 1e4) / 1e4); });
-  const plain = h('div', {}, amt.el, w.el, wl, rate.el, catO.el, room, catI.el, scope.el, !old && !r.fix && !r.nid && again.el), move = h('div', {}, mw.el, mw2.el, qty.el, pair(mrate.el, total.el), m1.el, m2.el, ml);
+  /* محافظ أخرى تدفع جزءا، والأولى تدفع الباقي */
+  const rows = [], splits = h('div', { class: 'splits' }), restHint = h('small', { class: 'hint' }), fire = () => splits.dispatchEvent(new Event('input', { bubbles: true })); w.el.append(restHint);
+  const others = () => rows.reduce((a, x) => { const n = x.a.get(); return a + (n > 0 ? n * unit(x.w.get(), n, x.old) : 0); }, 0) / unit(w.get(), null, old), rest = () => { const v = (amt.get() || 0) - (rows.length ? others() : 0); return curOf(w.get()) === 'DZD' ? Core.r2(v) : R6(v); };
+  const addRow = x => {
+    const used = [w.get(), ...rows.map(y => y.w.get())], free = walletsOf(y => !used.includes(y.id)).sort((x1, y1) => b.wallets[y1.id].val - b.wallets[x1.id].val), full = y => b.wallets[y.id].qty > 0, c = curOf(w.get()), to = x ? x.w : (free.find(y => y.cur === c && full(y)) || free.find(full) || free[0] || {}).id; if (!to) return toast('لا توجد محفظة أخرى.');
+    const short = !x && !rows.length && curOf(to) === c ? Core.r2((amt.get() || 0) - b.wallets[w.get()].qty - (old && old.w === w.get() ? +old.amount : 0)) : 0, o = { old: x, w: F.wal('', to, wOpts(to), { two: 1, name: 'المحفظة الأخرى' }), a: F.num('', x ? x.amount : short > 0 && short < amt.get() ? short : '', { 'aria-label': 'ما تدفعه منها' }) };
+    o.el = h('div', { class: 'sprow' }, o.w.input, o.a.input, icoBtn('x', 'إزالة هذه المحفظة', () => { rows.splice(rows.indexOf(o), 1); o.el.remove(); fire(); })); rows.push(o); splits.append(o.el); if (!x) { fire(); o.a.input.focus(); }
+  };
+  const more = h('button', { type: 'button', class: 'link splitadd', onclick: () => addRow() }, ic('plus'), h('span', {}, 'ادفع جزءا من محفظة أخرى')), tags = tagField(r.kind === 'out' ? r.tags : [], 'tx'); had.forEach(addRow);
+  const plain = h('div', {}, amt.el, w.el, splits, more, wl, rate.el, catO.el, room, tags.el, catI.el, scope.el, !old && !r.fix && !r.nid && again.el), move = h('div', {}, mw.el, mw2.el, qty.el, pair(mrate.el, total.el), m1.el, m2.el, ml);
   return form(old ? 'تعديل العملية' : 'عملية جديدة', dlg => ({
     body: [fromNote(r), kind.el, plain, move, date.el, note.el],
     upd() {
-      const k = kind.get(), c = curOf(w.get()); show(plain, k !== 'move'); show(move, k === 'move'); show(catO, k === 'out'); show(catI, k === 'in'); show(again, k === 'out'); show(rate, k === 'in' && c !== 'DZD');
-      amt.label('المبلغ (' + Core.CURS[c] + ')'); rate.input.placeholder = String(s.rates[c] || ''); amt.hint.textContent = c !== 'DZD' && amt.get() > 0 ? '= ' + M(amt.get() * (k === 'in' ? rate.get() || s.rates[c] : b.wallets[w.get()].avg)) : '';
-      walLine(wl, [[w.get(), amt.get() > 0 ? (k === 'in' ? 1 : -1) * amt.get() : 0]], old);
+      const k = kind.get(), c = curOf(w.get()); show(plain, k !== 'move'); show(move, k === 'move'); show(catO, k === 'out'); show(catI, k === 'in'); show(again, k === 'out'); show(tags, k === 'out'); show(splits, k === 'out' && rows.length > 0); show(more, k === 'out' && rows.length < 4 && walletsOf().length > rows.length + 1); show(rate, k === 'in' && c !== 'DZD');
+      const cut = k === 'out' && rows.length > 0, left0 = cut ? rest() : amt.get(); rows.forEach(x => { x.a.input.placeholder = Core.CURS[curOf(x.w.get())]; });
+      restHint.textContent = !cut || !(amt.get() > 0) ? '' : left0 > 0 ? 'تدفع منها الباقي: ' + M(left0, c) : 'المحافظ الأخرى تغطي المبلغ كله أو أكثر.'; restHint.classList.toggle('bad', cut && !(left0 > 0)); amt.label((cut ? 'المبلغ كله (' : 'المبلغ (') + Core.CURS[c] + ')'); rate.input.placeholder = String(s.rates[c] || ''); amt.hint.textContent = c !== 'DZD' && amt.get() > 0 ? '= ' + M(amt.get() * (k === 'in' ? rate.get() || s.rates[c] : b.wallets[w.get()].avg)) : '';
+      walLine(wl, [[w.get(), left0 > 0 ? (k === 'in' ? 1 : -1) * left0 : 0], ...(cut ? rows.map(x => [x.w.get(), x.a.get() > 0 ? -x.a.get() : 0]) : [])], olds);
       const R = k === 'out' && scope.get() === 'me' && date.get() ? budRoom(catO.get(), date.get().slice(0, 7), old) : null; room.hidden = !R;
       if (R) { const left = Core.r2(R.left - (amt.get() || 0) * (c === 'DZD' ? 1 : b.wallets[w.get()].avg)); room.className = 'room' + (left < 0 ? ' bad' : ''); fill(room, ic(partIcon(R)), left < 0 ? 'يتجاوز «' + R.name + '» بـ' + M(-left) : 'يبقى في «' + R.name + '» ' + M(left)); }
       if (k !== 'move') return;
       const x = mixed(), f = foreign(), two = !x && curOf(mw.get()) !== curOf(mw2.get()); show(qty, x); show(mrate, x); show(total, x); show(m1, !x); show(m2, two); qty.label('الكمية (' + f + ')'); mrate.input.placeholder = String(s.rates[f] || ''); m1.label('المبلغ (' + Core.CURS[curOf(mw.get())] + ')'); m2.label('المبلغ الذي وصل (' + Core.CURS[curOf(mw2.get())] + ')');
       const wf = b.wallets[mw.get()]; total.hint.textContent = x && !dzFrom() && qty.get() && total.get() ? 'ربح الصرف ' + M(total.get() - qty.get() * wf.avg) : '';
-      const mout = x ? (dzFrom() ? total : qty) : m1, min = x ? (dzFrom() ? qty : total) : two ? m2 : m1, ok = mw.get() !== mw2.get(); walLine(ml, [[mw.get(), ok && mout.get() > 0 ? -mout.get() : 0], [mw2.get(), ok && min.get() > 0 ? min.get() : 0]], old);
+      const mout = x ? (dzFrom() ? total : qty) : m1, min = x ? (dzFrom() ? qty : total) : two ? m2 : m1, ok = mw.get() !== mw2.get(); walLine(ml, [[mw.get(), ok && mout.get() > 0 ? -mout.get() : 0], [mw2.get(), ok && min.get() > 0 ? min.get() : 0]], olds);
     },
     save() {
-      const k = kind.get(), o = { t: 'tx', kind: k, date: date.get(), note: note.get() }; need(Core.isDate(o.date), 'اختر تاريخا صحيحا.');
+      const k = kind.get(), o = { t: 'tx', kind: k, date: date.get(), note: note.get(), tags: k === 'out' ? tags.get() : [], sp: '' }, cut = k === 'out' ? rows : []; let whole = 0; need(Core.isDate(o.date), 'اختر تاريخا صحيحا.');
       if (k === 'move') {
         o.w = mw.get(); o.w2 = mw2.get(); need(o.w !== o.w2, 'اختر محفظتين مختلفتين.');
         if (mixed()) { const q = needNum(qty, 'اكتب الكمية.'), t = needNum(total, 'اكتب السعر أو المبلغ بالدينار.'); o.amount = dzFrom() ? t : q; o.amount2 = dzFrom() ? q : t; }
         else { o.amount = needNum(m1, 'اكتب المبلغ.'); o.amount2 = curOf(o.w) === curOf(o.w2) ? o.amount : needNum(m2, 'اكتب المبلغ الذي وصل.'); }
         Object.assign(o, { cat: '', scope: '', rate: '', cur: '' });
-      } else { o.amount = needNum(amt, 'اكتب المبلغ.'); o.w = w.get(); o.cat = k === 'out' ? catO.get() : catI.get(); o.scope = scope.get(); o.rate = k === 'in' && curOf(o.w) !== 'DZD' ? (rate.get() || s.rates[curOf(o.w)]) : ''; Object.assign(o, { w2: '', amount2: '' }); }
+      } else { o.amount = whole = needNum(amt, 'اكتب المبلغ.'); o.w = w.get();
+        if (cut.length) {
+          const ids = [o.w, ...cut.map(x => x.w.get())]; need(new Set(ids).size === ids.length, 'اخترت المحفظة نفسها مرتين.'); cut.forEach(x => needNum(x.a, 'اكتب ما دفعته من «' + wName(x.w.get()) + '».'));
+          o.amount = rest(); need(o.amount > 0, 'ما كتبته للمحافظ الأخرى يساوي المبلغ كله أو أكثر. أنقصه، أو صحّح المبلغ كله.');
+        } o.cat = k === 'out' ? catO.get() : catI.get(); o.scope = scope.get(); o.rate = k === 'in' && curOf(o.w) !== 'DZD' ? (rate.get() || s.rates[curOf(o.w)]) : ''; Object.assign(o, { w2: '', amount2: '' }); }
       o.id = old ? old.id : Store.uid(); if (r.nid) o.nid = r.nid; if (r.fix && k === 'out') { o.fix = r.fix; o.fm = r.fm; } else o.fix = o.fm = ''; if (r.onsave) setTimeout(() => r.onsave(o.id));
       const list = [Object.assign({}, old || {}, o)];
-      if (k === 'out' && !old && again.get()) { const f = { id: Store.uid(), t: 'fix', name: need(o.note || o.cat, 'اكتب ملاحظة أو اختر تصنيفا، ليُعرف المصروف الذي يتكرر.'), amount: o.amount, every: 1, day: +o.date.slice(8), from: o.date.slice(0, 7), w: o.w, cat: o.cat, scope: o.scope }; list[0].fix = f.id; list[0].fm = f.from; list.push(f); }
-      return [list[1] ? 'سُجّل المصروف، وأُضيف إلى مصاريفك الثابتة.' : { out: 'سُجّل المصروف.', in: 'سُجّل الدخل.', move: 'سُجّل التحويل.' }[k], Store.save(list)];
+      if (k === 'out' && !old && again.get()) { const f = { id: Store.uid(), t: 'fix', name: need(o.note || o.cat, 'اكتب ملاحظة أو اختر تصنيفا، ليُعرف المصروف الذي يتكرر.'), amount: whole, every: 1, day: +o.date.slice(8), from: o.date.slice(0, 7), w: o.w, cat: o.cat, scope: o.scope }; list[0].fix = f.id; list[0].fm = f.from; list.push(f); }
+      const twin = list.length > 1, m = list[0], c0 = m.c || Date.now(); m.c = c0; cut.forEach(x => list.push(Object.assign({}, m, { id: x.old ? x.old.id : Store.uid(), c: c0, w: x.w.get(), amount: x.a.get(), sp: m.id })));
+      had.filter(x => !cut.some(y => y.old === x)).forEach(x => list.push({ id: x.id, t: 'tx', c: x.c, del: 1 }));
+      return [twin ? 'سُجّل المصروف، وأُضيف إلى مصاريفك الثابتة.' : { out: 'سُجّل المصروف.', in: 'سُجّل الدخل.', move: 'سُجّل التحويل.' }[k], Store.save(list)];
     },
-    del: old && (() => { closeDlg(dlg, true); toast('حُذفت العملية.', Store.remove([old.id])); }),
+    del: old && (() => { closeDlg(dlg, true); toast('حُذفت العملية.', Store.remove(olds.map(x => x.id))); }),
   }));
 }
 
@@ -1421,8 +1474,8 @@ function formTx(r) {
 /** sell: بيع ما اشتريته من قبل ولم يُبع. */
 function formSale(r, sell) {
   const old = r && r.id ? r : null, { g, b } = D(), s = g.set; r = Object.assign({ date: today(), sold: 1, cw: (walletsOf(w => w.cur !== 'DZD')[0] || {}).id || '', pw: s.bw }, r);
-  const item = F.pick('ماذا بعت؟', r.item, g.sale.map(x => x.item), { 'data-first': !old, placeholder: 'مثال: اشتراك شهر' }), cost = F.num('التكلفة', r.cost), cw = F.sel('دفعت ثمنه من', r.cw || '', [...wOpts(r.cw), ['', 'خارج محافظي']]), cur = F.sel('العملة', r.cur || 'USDT', CUR_OPTS), rate = F.num('سعر الصرف (اختياري)', r.rate), bdate = F.date('تاريخ الشراء', r.bdate || r.date);
-  const sold = F.sw('بعته لزبون', sell || r.sold, 'أوقفه إن اشتريته ولم تبعه بعد'), n = F.num('العدد', 1), price = F.num('سعر البيع بالدينار', r.price), date = F.date('تاريخ البيع', old && !old.sold ? today() : r.date), who = F.pick('الزبون (اختياري)', r.who, people()), full = F.seg('الدفع', old && old.sold && (+old.paid || 0) < old.price ? 0 : 1, [[1, 'دفع كل المبلغ'], [0, 'بقي عليه جزء']]), paid = F.num('دفع الآن', old ? old.paid || 0 : 0), due = F.date('أجل الباقي (اختياري)', r.due), pw = F.sel('دخل المال إلى', r.pw || s.bw, wOpts(r.pw, w => w.cur === 'DZD')), note = F.text('ملاحظة', r.note), res = h('div', { class: 'sum' });
+  const item = F.pick('ماذا بعت؟', r.item, g.sale.map(x => x.item), { 'data-first': !old, placeholder: 'مثال: اشتراك شهر' }), cost = F.num('التكلفة', r.cost), cw = F.wal('دفعت ثمنه من', r.cw || '', [...wOpts(r.cw), ['', 'خارج محافظي']]), cur = F.sel('العملة', r.cur || 'USDT', CUR_OPTS), rate = F.num('سعر الصرف (اختياري)', r.rate), bdate = F.date('تاريخ الشراء', r.bdate || r.date);
+  const sold = F.sw('بعته لزبون', sell || r.sold, 'أوقفه إن اشتريته ولم تبعه بعد'), n = F.num('العدد', 1), price = F.num('سعر البيع بالدينار', r.price), date = F.date('تاريخ البيع', old && !old.sold ? today() : r.date), who = F.pick('الزبون (اختياري)', r.who, people()), full = F.seg('الدفع', old && old.sold && (+old.paid || 0) < old.price ? 0 : 1, [[1, 'دفع كل المبلغ'], [0, 'بقي عليه جزء']]), paid = F.num('دفع الآن', old ? old.paid || 0 : 0), due = F.date('أجل الباقي (اختياري)', r.due), pw = F.wal('دخل المال إلى', r.pw || s.bw, wOpts(r.pw, w => w.cur === 'DZD')), note = F.text('ملاحظة', r.note), res = h('div', { class: 'sum' });
   const cc = () => cw.get() ? curOf(cw.get()) : cur.get(), same = () => old && +old.cost === cost.get() && (old.cw || '') === cw.get() && (+old.rate || 0) === (rate.get() || 0) && (cw.get() || (old.cur || 'DZD') === cur.get());
   const auto = () => cw.get() ? b.wallets[cw.get()].avg : s.rates[cur.get()] || 1, costDz = () => same() ? b.costs[old.id] : Core.r2((cost.get() || 0) * (cc() === 'DZD' ? 1 : rate.get() || auto()));
   const box = h('div', { class: 'sub' }, pair(price.el, date.el), full.el, pair(paid.el, due.el), pw.el, who.el);
@@ -1454,12 +1507,12 @@ function formSale(r, sell) {
 /* ───── سلفة أو دين ───── */
 function formDebt(r) {
   const old = r && r.id ? r : null, { g } = D(), s = g.set; r = Object.assign({ dir: 'in', cur: 'DZD', date: today(), w: old ? '' : s.w }, r);
-  const dir = F.seg('الاتجاه', r.dir, [['in', 'لي عنده', 'in'], ['out', 'عليّ له', 'out']], { quiet: 1 }), who = F.pick('الشخص', r.who, people(), { 'data-first': !old }), amt = F.num('المبلغ', r.amount), cur = F.sel('العملة', r.cur, CUR_OPTS), rate = F.num('سعر الصرف', r.rate), w = F.sel('', r.w || '', []), date = F.date('التاريخ', r.date), due = F.date('أجل التسديد (اختياري)', r.due), note = F.text('ملاحظة', r.note), past = h('small', { class: 'hint' });
+  const dir = F.seg('الاتجاه', r.dir, [['in', 'لي عنده', 'in'], ['out', 'عليّ له', 'out']], { quiet: 1 }), who = F.pick('الشخص', r.who, people(), { 'data-first': !old }), amt = F.num('المبلغ', r.amount), cur = F.sel('العملة', r.cur, CUR_OPTS), rate = F.num('سعر الصرف', r.rate), w = F.wal('', r.w || '', []), date = F.date('التاريخ', r.date), due = F.date('أجل التسديد (اختياري)', r.due), note = F.text('ملاحظة', r.note), past = h('small', { class: 'hint' });
   w.el.append(past); let want = r.w || ''; const pays = h('div', { class: 'pays' }), drawPays = () => { const d = old && D().b.debts.find(x => x.id === old.id); if (d) fill(pays, payList(d, drawPays)); }; drawPays();
   w.input.addEventListener('input', () => { want = w.get(); }); // قبل أن يعيد upd بناء القائمة
   return form(old ? 'تعديل الدين' : 'سلفة أو دين', dlg => ({
     body: [dir.el, who.el, pair(amt.el, cur.el), rate.el, w.el, pair(date.el, due.el), note.el, old && pays],
-    upd() { const c = cur.get(); show(rate, c !== 'DZD'); rate.input.placeholder = String(s.rates[c] || ''); w.opts([...wOpts(r.w, x => x.cur === c).filter(x => curOf(x[0]) === c), ['', 'دين قديم، لا تغيّر أرصدتي']]); w.set(curOf(want) === c || !want ? want : ''); if (w.input.selectedIndex < 0) w.input.selectedIndex = w.input.options.length - 1; relabel(w.el, dir.get() === 'in' ? 'خرج المال من' : 'دخل المال إلى');
+    upd() { const c = cur.get(); show(rate, c !== 'DZD'); rate.input.placeholder = String(s.rates[c] || ''); w.opts([...wOpts(r.w, x => x.cur === c).filter(x => curOf(x[0]) === c), ['', 'دين قديم، لا تغيّر أرصدتي']]); w.set(curOf(want) === c || !want ? want : ''); relabel(w.el, dir.get() === 'in' ? 'خرج المال من' : 'دخل المال إلى');
       past.textContent = w.get() && date.get() && date.get() < today() ? 'تاريخه قديم. إن كان هذا المال محسوبا في رصيد المحفظة من قبل، فاختر «دين قديم» حتى لا يُحسب مرتين.' : ''; },
     save() {
       const o = { t: 'debt', dir: dir.get(), who: need(who.get(), 'اكتب اسم الشخص.'), amount: needNum(amt, 'اكتب المبلغ.'), cur: cur.get(), rate: cur.get() === 'DZD' ? '' : rate.get() || s.rates[cur.get()], w: w.get(), date: need(date.get(), 'اختر التاريخ.'), due: due.get(), note: note.get() };
@@ -1494,7 +1547,7 @@ function payList(d, again) {
 }
 /** دفعة جديدة من دين، أو تعديل دفعة سابقة. */
 function formPay(d, p) {
-  const s = D().g.set, room = Core.r2(d.left + (p ? +p.amount : 0)), amt = F.num('المبلغ (' + Core.CURS[d.cur] + ')', p ? p.amount : '', { 'data-first': !p, placeholder: String(room) }), w = F.sel(d.dir === 'in' ? 'دخل المال إلى' : 'خرج المال من', p ? p.w || '' : d.cur === 'DZD' ? s.w : (walletsOf(x => x.cur === d.cur)[0] || {}).id, [...wOpts(p && p.w), ['', 'لا تغيّر أرصدتي']]), wamt = F.num('المبلغ في المحفظة', p ? p.wamt : ''), date = F.date('تاريخ الدفعة', p ? p.date : today()), note = F.text('ملاحظة (اختياري)', p && p.note, { placeholder: 'مثال: أعطاني إياها نقدا' }), past = h('small', { class: 'hint' }); let typed = !!(p && p.wamt);
+  const s = D().g.set, room = Core.r2(d.left + (p ? +p.amount : 0)), amt = F.num('المبلغ (' + Core.CURS[d.cur] + ')', p ? p.amount : '', { 'data-first': !p, placeholder: String(room) }), w = F.wal(d.dir === 'in' ? 'دخل المال إلى' : 'خرج المال من', p ? p.w || '' : d.cur === 'DZD' ? s.w : (walletsOf(x => x.cur === d.cur)[0] || {}).id, [...wOpts(p && p.w), ['', 'لا تغيّر أرصدتي']]), wamt = F.num('المبلغ في المحفظة', p ? p.wamt : ''), date = F.date('تاريخ الدفعة', p ? p.date : today()), note = F.text('ملاحظة (اختياري)', p && p.note, { placeholder: 'مثال: أعطاني إياها نقدا' }), past = h('small', { class: 'hint' }); let typed = !!(p && p.wamt);
   const whole = h('button', { type: 'button', class: 'link', onclick: () => { amt.set(room); amt.input.dispatchEvent(new Event('input', { bubbles: true })); } }, 'كل الباقي: ' + M(room, d.cur));
   wamt.input.addEventListener('input', () => { typed = true; }); w.el.append(past);
   const diff = () => w.get() && curOf(w.get()) !== d.cur;
@@ -1514,7 +1567,7 @@ function moveInfo(e) {
     const other = plus ? r.w : r.w2, c = curOf(r.w), c2 = curOf(r.w2), dz = c === 'DZD' ? r.amount / r.amount2 : c2 === 'DZD' ? r.amount2 / r.amount : 0;
     return { k: 'move', icon: 'swap', title: (plus ? 'تحويل من ' : 'تحويل إلى ') + (wName(other) || 'محفظة محذوفة'), sub: said(c !== c2 && (plus ? 'مقابل ' + M(r.amount, c) : 'وصل ' + M(r.amount2, c2)), c !== c2 && dz > 0 && 'بسعر ' + Core.num(dz), r.note), open: () => formTx(r) };
   }
-  if (r.t === 'tx') return { k: r.kind, icon: r.kind, title: r.note || r.cat || (plus ? 'دخل' : 'مصروف'), sub: said(plus ? 'دخل' : 'مصروف', r.note && r.cat, r.scope === 'biz' && 'تجارة'), open: () => formTx(r) };
+  if (r.t === 'tx') return { k: r.kind, icon: r.kind, title: r.note || r.cat || (plus ? 'دخل' : 'مصروف'), sub: said(plus ? 'دخل' : 'مصروف', r.note && r.cat, (isPart(r) || partsOf(r.id).length > 0) && 'جزء من ' + M(valOf(rootOf(r))), r.scope === 'biz' && 'تجارة', tagText(r)), open: () => formTx(r) };
   if (r.t === 'sale') return plus ? { k: 'sale', icon: 'tag', title: 'بيع ' + r.item, sub: said('ثمن دفعه ' + (r.who || 'الزبون'), +r.paid < +r.price && 'من أصل ' + M(r.price)), open: () => formSale(r) } : { k: 'buy', icon: 'tag', title: 'شراء ' + r.item, sub: r.sold ? 'تكلفة ما بعته' : 'بضاعة لم تُبع بعد', open: () => formSale(r) };
   if (r.t === 'debt') return { k: 'debt', icon: 'debt', title: (plus ? 'سلفة من ' : 'سلفة إلى ') + r.who, sub: said(plus ? 'دين عليك' : 'دين لك', r.note), open: () => openDebt(r.id) };
   const d = b.debts.find(x => x.id === r.debt); return { k: 'debt', icon: 'debt', title: (plus ? 'دفعة من ' : 'دفعة إلى ') + (d ? d.who : ''), sub: said(d && d.sale ? 'باقي بيع ' + d.sale.item : plus ? 'من دين لك' : 'من دين عليك', r.note), open: () => openDebt(r.debt) };
@@ -1606,7 +1659,7 @@ function formShopMany(r) {
 }
 function buyShop(x) {
   if (x.done) { const tx = D().g.tx.filter(k => k.shop === x.id), undo = Store.save([Object.assign({}, x, { done: '', real: '' }), ...tx.map(k => ({ id: k.id, t: 'tx', c: k.c, del: 1 }))]); return toast(tx.length ? 'عاد إلى القائمة، وحُذف مصروفه.' : 'عاد إلى القائمة.', undo); }
-  const s = D().g.set, real = F.num('كم دفعت؟ (دج)', shopSum(x) || '', { 'data-first': true }), log = F.sw('سجّله في المصروف', Store.ls.get('df.shoplog') !== 0), w = F.sel('المحفظة', s.w, wOpts('', k => k.cur === 'DZD')), wl = h('p', { class: 'room', hidden: true, 'aria-live': 'polite' });
+  const s = D().g.set, real = F.num('كم دفعت؟ (دج)', shopSum(x) || '', { 'data-first': true }), log = F.sw('سجّله في المصروف', Store.ls.get('df.shoplog') !== 0), w = F.wal('المحفظة', s.w, wOpts('', k => k.cur === 'DZD')), wl = h('p', { class: 'room', hidden: true, 'aria-live': 'polite' });
   form('اشتريت: ' + x.title, () => ({
     body: [real.el, log.el, w.el, wl], ok: 'تم الشراء', upd() { show(w, log.get()); walLine(wl, [[w.get(), log.get() && real.get() > 0 ? -real.get() : 0]]); },
     save() { const p = log.get() ? needNum(real, 'اكتب كم دفعت، أو أوقف التسجيل في المصروف.') : real.get(); need(!Number.isNaN(p), 'المبلغ غير صحيح.'); Store.ls.set('df.shoplog', log.get() ? 1 : 0); const id = x.id; return ['تم شراء ' + x.title + '.', Store.save([Object.assign({}, x, { done: Date.now(), real: p }), log.get() && { t: 'tx', kind: 'out', amount: p, w: w.get(), cat: x.cat === 'بقالة' ? 'طعام' : 'مصروف آخر', scope: 'me', date: today(), note: x.title, shop: id }].filter(Boolean))]; },
@@ -1631,7 +1684,7 @@ const partsNow = () => { const P = Core.plan(D().g.set, S.month); return JSON.pa
 /** ما بقي في قسم هذا التصنيف، قبل تسجيل مصروف جديد فيه. */
 function budRoom(cat, m, old) {
   const { g, b } = D(), B = Core.budget(g, b, m), k = cat || 'مصروف آخر', p = B && B.parts.find(x => (x.cats || []).includes(k)); if (!p) return null;
-  const mine = old && old.kind === 'out' && old.scope !== 'biz' && (old.date || '').slice(0, 7) === m && (p.cats || []).includes(old.cat || 'مصروف آخر') ? b.vals[old.id] || 0 : 0;
+  const mine = old && old.kind === 'out' && old.scope !== 'biz' && (old.date || '').slice(0, 7) === m && (p.cats || []).includes(old.cat || 'مصروف آخر') ? valOf(old) : 0;
   return Object.assign({}, p, { left: Core.r2(p.left + mine) });
 }
 function mBud() {
@@ -1689,7 +1742,7 @@ function formPlan(way) {
 function formPart(id) {
   const { g } = D(), P = Core.plan(g.set, S.month), W = Core.WAYS[P.way], list = partsNow(), old = list.find(p => p.id === id), p = old || {};
   const name = F.text('الاسم', p.name, { 'data-first': !old, placeholder: 'مثال: الدراسة' }), size = F.num(W.pct ? 'النسبة من الدخل %' : 'المبلغ (دج)', W.pct ? p.pct : p.amt), kind = F.seg('نوعه', p.save ? 1 : 0, [[0, 'للصرف', 'out'], [1, 'يُوضع جانبا', 'pig']]);
-  const all = [...new Set([...g.set.catOut, ...(p.cats || [])])], cats = F.seg('التصنيفات التي تُحسب منه', p.cats || [], all.map(c => [c, c, catIcon(c)]), { many: 1 }), whose = h('small', { class: 'hint' }), w = F.sel('محفظته', p.w || '', [['', 'دون محفظة'], ...wOpts(p.w), ['+', '+ محفظة جديدة بهذا الاسم']]);
+  const all = [...new Set([...g.set.catOut, ...(p.cats || [])])], cats = F.seg('التصنيفات التي تُحسب منه', p.cats || [], all.map(c => [c, c, catIcon(c)]), { many: 1 }), whose = h('small', { class: 'hint' }), w = F.wal('محفظته', p.w || '', [['', 'دون محفظة'], ...wOpts(p.w), ['+', '+ محفظة جديدة بهذا الاسم']]);
   cats.el.append(whose); w.el.append(h('small', { class: 'hint' }, 'ما تحوّله إليها كل شهر يُحسب من هذا القسم.'));
   return form(old ? p.name : 'قسم جديد', dlg => ({
     body: [name.el, size.el, kind.el, cats.el, w.el],
@@ -1754,7 +1807,7 @@ function openFix(id) {
       n && h('div', { class: 'acts two' }, f.amount > 0 && btn('grow', [ic('pen'), 'بمبلغ آخر'], () => payFix(f, true)), btn('grow', [ic('skip'), 'تخطَّ هذه المرة'], () => toast('تُركت دفعة ' + monthAr(n.m) + '.', upsert(f.rec, { skip: [...(f.rec.skip || []), n.m].slice(-60) })))),
       h('p', { class: 'line' }, ic('rep'), h('span', {}, Core.EVERY[f.every] + '، يوم ' + f.rec.day)), h('p', { class: 'line' }, ic('money'), h('span', {}, wName(fixW(f.rec)) + (f.rec.cat ? '، ' + f.rec.cat : ''))),
       f.txs.length > 0 && h('section', { class: 'paybox' }, h('div', { class: 'sh' }, h('h3', { class: 'grow' }, ic('hist'), 'ما سُجّل'), h('span', { class: 'soft sm' }, 'في ' + T.slice(0, 4) + ': ' + M(f.txs.filter(x => x.date.slice(0, 4) === T.slice(0, 4)).reduce((a, x) => a + (D().b.vals[x.id] || 0), 0)))),
-        f.txs.slice(0, 24).map(x => h('button', { type: 'button', class: 'payrow', onclick: () => formTx(x) }, h('span', { class: 'grow' }, monthAr(x.fm), h('small', {}, x.date.replace(/-/g, '/') + (wName(x.w) ? '، ' + wName(x.w) : ''))), h('b', {}, M(x.amount, curOf(x.w))), ic('pen'))))),
+        f.txs.filter(x => !isPart(x)).slice(0, 24).map(x => h('button', { type: 'button', class: 'payrow', onclick: () => formTx(x) }, h('span', { class: 'grow' }, monthAr(x.fm), h('small', {}, x.date.replace(/-/g, '/') + (wName(x.w) ? '، ' + walsOf(x) : ''))), h('b', {}, partsOf(x.id).length ? M(valOf(x)) : M(x.amount, curOf(x.w))), ic('pen'))))),
     h('div', { class: 'df' }, btn('grow', [ic('pen'), 'تعديل'], () => formFix(f.rec))));
     dlg.querySelector('.db').scrollTop = at;
   };
@@ -1762,7 +1815,7 @@ function openFix(id) {
 }
 function formFix(r) {
   const old = r && r.id ? r : null, s = D().g.set, was = old && Core.fixes(D().g, today()).find(x => x.id === old.id), next = was && was.now ? was.now.date : today(); r = Object.assign({ w: s.w, scope: 'me' }, r);
-  const name = F.pick('المصروف', r.name, ['الكراء', 'الأنترنت', 'الكهرباء والغاز', 'الماء', 'الهاتف', 'النقل المدرسي', 'اشتراك'], { 'data-first': !old, placeholder: 'مثال: الأنترنت' }), amt = F.num('المبلغ', r.amount, { placeholder: 'اختياري' }), every = F.sel('التكرار', String(r.every || 1), Object.entries(Core.EVERY)), date = F.date('موعد الدفع القادم', next), w = F.sel('المحفظة', fixW(r), wOpts(r.w)), cat = F.cat('التصنيف', r.cat, 'catOut'), scope = F.seg('القسم', r.scope, [['me', 'شخصي', 'user'], ['biz', 'تجارة', 'work']]), rem = F.sw('ذكّرني يوم الدفع', r.rem !== '0'), off = F.sw('متوقف', !!r.off, 'يبقى ما سجلته منه');
+  const name = F.pick('المصروف', r.name, ['الكراء', 'الأنترنت', 'الكهرباء والغاز', 'الماء', 'الهاتف', 'النقل المدرسي', 'اشتراك'], { 'data-first': !old, placeholder: 'مثال: الأنترنت' }), amt = F.num('المبلغ', r.amount, { placeholder: 'اختياري' }), every = F.sel('التكرار', String(r.every || 1), Object.entries(Core.EVERY)), date = F.date('موعد الدفع القادم', next), w = F.wal('المحفظة', fixW(r), wOpts(r.w)), cat = F.cat('التصنيف', r.cat, 'catOut'), scope = F.seg('القسم', r.scope, [['me', 'شخصي', 'user'], ['biz', 'تجارة', 'work']]), rem = F.sw('ذكّرني يوم الدفع', r.rem !== '0'), off = F.sw('متوقف', !!r.off, 'يبقى ما سجلته منه');
   return form(old ? 'تعديل المصروف الثابت' : 'مصروف ثابت', dlg => ({
     body: [name.el, amt.el, w.el, pair(every.el, date.el), cat.el, scope.el, rem.el, old && off.el],
     upd() { amt.label('المبلغ (' + Core.CURS[curOf(w.get())] + ')'); amt.hint.textContent = amt.get() > 0 ? '' : 'اتركه فارغا إن كان يتغير كل مرة، كفاتورة الكهرباء.'; show(date, !off.get()); },
@@ -1827,7 +1880,7 @@ function openGoal(id) {
 }
 function formGoal(r) {
   const old = r && r.id ? r : null, { g, b } = D(); r = r || {};
-  const name = F.text('الهدف', r.name, { 'data-first': !old, placeholder: 'مثال: العرس' }), amt = F.num('المبلغ الذي تحتاجه (دج)', r.amount), date = F.date('تريده قبل (اختياري)', r.date), w = F.sel('أين تضع المال؟', r.w || '', [['', 'أكتب ما أجمعه هنا فقط'], ...wOpts(r.w), ['+', '+ محفظة جديدة لهذا الهدف']]), had = F.num('ما جمعته من قبل (دج)', '', { placeholder: '0' }), res = h('div', { class: 'say', hidden: true }), hint = h('small', { class: 'hint' }); w.el.append(hint);
+  const name = F.text('الهدف', r.name, { 'data-first': !old, placeholder: 'مثال: العرس' }), amt = F.num('المبلغ الذي تحتاجه (دج)', r.amount), date = F.date('تريده قبل (اختياري)', r.date), w = F.wal('أين تضع المال؟', r.w || '', [['', 'أكتب ما أجمعه هنا فقط'], ...wOpts(r.w), ['+', '+ محفظة جديدة لهذا الهدف']]), had = F.num('ما جمعته من قبل (دج)', '', { placeholder: '0' }), res = h('div', { class: 'say', hidden: true }), hint = h('small', { class: 'hint' }); w.el.append(hint);
   return form(old ? 'تعديل الهدف' : 'هدف ادخار جديد', dlg => ({
     body: [fromNote(r), name.el, pair(amt.el, date.el), w.el, had.el, res],
     upd() {
@@ -2123,7 +2176,7 @@ function findAll() {
   const put = (k, icon, title, sub, date, open, more, body) => out.push({ k, icon, body, title: title || '', sub: sub.filter(Boolean).join('، '), date: date || '', open, head: Core.fold(title), text: Core.fold([title, ...sub, day(date), ...(more || [])].filter(Boolean).join(' ')) });
   g.ev.forEach(e => put('المواعيد', 'cal', e.title, [e.rep ? Core.REPS[e.rep] : day(e.date), e.start, e.place], e.date, () => openEv(e.id), [e.note]));
   g.task.forEach(k => put('المهام', k.done ? 'done' : 'task', k.title, [k.done ? 'منجزة' : k.due && day(k.due), k.cat], k.due || Core.iso(k.c || 0), () => formTask(Store.find(k.id)), [k.note]));
-  g.tx.forEach(x => { const c = curOf(x.w); put('العمليات', x.kind === 'move' ? 'swap' : x.cat ? catIcon(x.cat) : x.kind, x.note || x.cat || { in: 'دخل', out: 'مصروف', move: 'تحويل' }[x.kind], [{ in: 'دخل', out: 'مصروف', move: 'تحويل' }[x.kind] + ' ' + M(x.amount, c), day(x.date), x.note && x.cat, wName(x.w) + (x.kind === 'move' ? ' إلى ' + wName(x.w2) : '')], x.date, () => formTx(Store.find(x.id)), [cash(x.amount), cash(x.amount2)]); });
+  g.tx.forEach(x => { if (isPart(x)) return; const c = curOf(x.w), cut = partsOf(x.id); put('العمليات', x.kind === 'move' ? 'swap' : x.cat ? catIcon(x.cat) : x.kind, x.note || x.cat || { in: 'دخل', out: 'مصروف', move: 'تحويل' }[x.kind], [{ in: 'دخل', out: 'مصروف', move: 'تحويل' }[x.kind] + ' ' + (cut.length ? M(valOf(x)) : M(x.amount, c)), day(x.date), x.note && x.cat, tagText(x), walsOf(x) + (x.kind === 'move' ? ' إلى ' + wName(x.w2) : '')], x.date, () => formTx(Store.find(x.id)), [cash(x.amount), cash(x.amount2), ...cut.map(y => cash(y.amount)), cut.length && cash(valOf(x))]); });
   g.sale.forEach(s => put('البيع', 'tag', s.item, [s.sold ? 'بيع بـ ' + M(s.price) : 'لم يُبع بعد', s.who, day(s.date)], s.date, () => formSale(Store.find(s.id)), [cash(s.price), cash(s.cost), s.note]));
   b.debts.forEach(d => put('السلف والديون', 'debt', d.who, [(d.dir === 'in' ? 'لك عنده ' : 'عليك له ') + M(d.open ? d.left : d.amount, d.cur) + (d.open ? '' : '، سُدّد'), d.note, day(d.date)], d.date, () => openDebt(d.id), [cash(d.amount), cash(d.left), d.phone, ...d.pays.flatMap(p => [p.note, cash(p.amount), day(p.date)])]));
   g.shop.forEach(x => put('المشتريات', x.done ? 'done' : x.wish ? 'star' : 'shop', x.title, [x.done ? 'اشتُري' : x.wish ? 'في الأمنيات' : 'في القائمة', x.cat, x.sub, +x.price > 0 && M(shopSum(x))], Core.iso(x.c || 0), () => formShop(Store.find(x.id)), [x.note, cash(x.price)]));
@@ -2278,12 +2331,14 @@ function vShop() {
 
 /* ───── تعديل الوسوم والتصنيفات: الاسم، وما يتبعه، والحذف ───── */
 const pathOf = (up, name) => up ? up + '/' + name : name;
+/* وسوم المذكرات ووسوم المصاريف قائمتان منفصلتان بالطريقة نفسها. at: اسم خانة الوسم المختار في S */
+const tagKind = (at, recs, o) => Object.assign({
+  word: ['الوسم', 'وسم مستقل'], icon: x => x.lv === 1 ? 'tag' : 'hash', hint: 'اضغط وسما لتغيير اسمه، أو جعله تابعا لوسم آخر، أو حذفه.', lists: () => recs().filter(x => !x.sp).map(x => x.tags), tree() { return Core.tagTree(this.lists()); }, bad: t => /[\/،,#]/.test(t) && 'اكتب الاسم دون فاصلة أو # أو /.',
+  move(x, to) { const from = pathOf(x.up, x.name), dest = to ? pathOf(to.up, to.name) : ''; if (S[at] && Core.tagIn([S[at]], from)) S[at] = Core.tagMove([S[at]], from, dest)[0] || ''; return Store.save(recs().filter(n => Core.tagIn(n.tags, from)).map(n => Object.assign({}, n, { tags: Core.tagMove(n.tags, from, dest) }))); },
+}, o);
 const TAGS = {
-  note: {
-    title: 'وسوم المذكرات', word: ['الوسم', 'وسم مستقل'], n: n => Core.count(n, 'مذكرة واحدة', 'مذكرتان', 'مذكرات', 'مذكرة'), icon: x => x.lv === 1 ? 'tag' : 'hash', gone: 'حُذف الوسم، وبقيت مذكراته.',
-    hint: 'اضغط وسما لتغيير اسمه، أو جعله تابعا لوسم آخر، أو حذفه.', tree: () => Core.tagTree(D().g.note.map(n => n.tags)), bad: t => /[\/،,#]/.test(t) && 'اكتب الاسم دون فاصلة أو # أو /.',
-    move(x, to) { const from = pathOf(x.up, x.name), dest = to ? pathOf(to.up, to.name) : ''; if (S.tag && Core.tagIn([S.tag], from)) S.tag = Core.tagMove([S.tag], from, dest)[0] || ''; return Store.save(D().g.note.filter(n => Core.tagIn(n.tags, from)).map(n => Object.assign({}, n, { tags: Core.tagMove(n.tags, from, dest) }))); },
-  },
+  tx: tagKind('xtag', () => D().g.tx, { title: 'وسوم المصاريف', one: 'وسوم المصروف', n: n => Core.count(n, 'مصروف واحد', 'مصروفان', 'مصاريف', 'مصروفا'), gone: 'حُذف الوسم، وبقيت مصاريفه.', eg: 'مثال: سفر', kids: 1 }),
+  note: tagKind('tag', () => D().g.note, { title: 'وسوم المذكرات', one: 'وسوم المذكرة', n: n => Core.count(n, 'مذكرة واحدة', 'مذكرتان', 'مذكرات', 'مذكرة'), gone: 'حُذف الوسم، وبقيت مذكراته.', eg: 'مثال: أفكار', kids: 1 }),
   shop: {
     title: 'التصنيفات والمجموعات', word: ['الاسم', 'تصنيف مستقل'], n: itemsAr, icon: x => x.lv === 1 ? catIcon(x.name) : 'layers', gone: 'حُذف، وبقيت عناصره في القائمة.',
     hint: 'اضغط أي سطر لتغيير اسمه أو مكانه أو حذفه. المجموعة الجديدة تُنشأ حين تضيف عنصرا أو تنقله إليها.', bad: () => '',
@@ -2315,16 +2370,23 @@ function formTag(kind, x) {
   return form('تعديل «' + x.name + '»', dlg => ({
     body: [name.el, up.el], upd() { up.input.disabled = x.kids.length > 0; const d = dest(); hint.textContent = x.kids.length ? 'له توابع، فلا يمكن أن يتبع غيره.' : ''; if (twin(d)) hint.textContent = '«' + d.name + '» موجود من قبل، فسيُدمجان.'; },
     save() { const d = dest(); need(d.name, 'اكتب الاسم.'); need(!K.bad(d.name), K.bad(d.name)); if (same(d)) return null; const t = twin(d); return [t ? 'دُمج في «' + d.name + '».' : 'حُفظ التعديل.', K.move(x, d)]; },
-    del: () => { closeDlg(dlg, true); toast(K.gone + (x.kids.length ? (kind === 'note' ? ' وصارت توابعه مستقلة.' : ' ومجموعاته صارت دون تصنيف.') : ''), K.move(x, null)); },
+    del: () => { closeDlg(dlg, true); toast(K.gone + (x.kids.length ? (K.kids ? ' وصارت توابعه مستقلة.' : ' ومجموعاته صارت دون تصنيف.') : ''), K.move(x, null)); },
   }));
 }
-/** اختيار وسوم مذكرة من الموجود، أو إضافة وسم جديد، مستقل أو تابع. */
-function formTags(cur, done) {
-  const on = new Set(cur), seen = new Set(cur), base = D().g.note.map(n => n.tags), tree = () => Core.tagTree([...base, [...seen]]), box = h('div', { class: 'tagpick' }), name = F.text('وسم جديد', '', { maxlength: 30, placeholder: 'مثال: أفكار' }), up = F.sel('يتبع (اختياري)', '', [['', 'وسم مستقل']]);
+/** اختيار وسوم مذكرة أو مصروف من الموجود، أو إضافة وسم جديد، مستقل أو تابع. */
+function formTags(cur, done, kind) {
+  const K = TAGS[kind || 'note'], on = new Set(cur), seen = new Set(cur), base = K.lists(), tree = () => Core.tagTree([...base, [...seen]]), box = h('div', { class: 'tagpick' }), name = F.text('وسم جديد', '', { maxlength: 30, placeholder: K.eg }), up = F.sel('يتبع (اختياري)', '', [['', 'وسم مستقل']]);
   const chip = (path, t, kid) => h('button', { type: 'button', class: kid ? 'kid' : '', 'aria-pressed': String(on.has(path)), onclick: () => { if (on.has(path)) on.delete(path); else on.add(path); draw(); box.dispatchEvent(new Event('input', { bubbles: true })); } }, kid ? t : '#' + t);
   const draw = () => { const t = tree(); fill(box, t.length ? t.map(x => h('div', { class: 'chips wrap' }, chip(x.name, x.name), x.kids.map(k => chip(x.name + '/' + k.name, k.name, 1)))) : h('p', { class: 'soft sm' }, 'لا وسوم بعد. اكتب أول وسم.')); up.opts([['', 'وسم مستقل'], ...t.map(x => ['k' + x.name, x.name])]); };
-  const add = () => { const t = name.get(); if (!t) return; need(!TAGS.note.bad(t), TAGS.note.bad(t)); const p = Core.tagNorm(pathOf(up.get().slice(1), t)); on.add(p); seen.add(p); name.set(''); draw(); }; draw();
-  return form('وسوم المذكرة', dlg => ({ body: [box, pair(name.el, up.el), btn('wide', [ic('plus'), 'إضافة الوسم'], () => { try { add(); } catch (e) { toast(e.message); } })], save() { add(); need(on.size <= 12, 'اختر 12 وسما على الأكثر.'); done([...on]); return null; } }));
+  const add = () => { const t = name.get(); if (!t) return; need(!K.bad(t), K.bad(t)); const p = Core.tagNorm(pathOf(up.get().slice(1), t)); on.add(p); seen.add(p); name.set(''); draw(); }; draw();
+  return form(K.one, dlg => ({ body: [box, pair(name.el, up.el), btn('wide', [ic('plus'), 'إضافة الوسم'], () => { try { add(); } catch (e) { toast(e.message); } })], save() { add(); need(on.size <= 12, 'اختر 12 وسما على الأكثر.'); done([...on]); return null; } }));
+}
+/** وسوم المصروف داخل استمارته: المختار والأكثر استعمالا بضغطة، والباقي من النافذة. */
+function tagField(cur, kind) {
+  let on = [...(cur || [])]; const use = {}; TAGS[kind].lists().forEach(l => (l || []).forEach(t => { use[t] = (use[t] || 0) + 1; })); const often = Object.keys(use).sort((a, b) => use[b] - use[a]).slice(0, 5);
+  const box = h('div', { class: 'chips wrap', role: 'group', 'aria-label': 'الوسوم' }), put = l => { on = l; draw(); box.dispatchEvent(new Event('input', { bubbles: true })); };
+  const draw = () => fill(box, [...new Set([...often, ...on])].map(t => h('button', { type: 'button', 'aria-pressed': String(on.includes(t)), onclick: () => on.includes(t) ? put(on.filter(x => x !== t)) : on.length < 12 ? put([...on, t]) : toast('اختر 12 وسما على الأكثر.') }, '#' + t.replace('/', ' / '))), h('button', { type: 'button', class: 'add', onclick: () => formTags(on, put, kind) }, ic('tags'), often.length ? 'وسم آخر' : 'إضافة وسم'));
+  draw(); return { el: h('div', { class: 'f' }, h('span', {}, ic('tags'), 'الوسوم (اختياري)'), box), get: () => on };
 }
 
 /* ───── خطة اليوم: مهام ومشاوير شراء ومذكرات حول المواعيد ───── */
@@ -2600,7 +2662,7 @@ function stormPage() {
 }
 
 /* ───── الصفحات ───── */
-const S = { page: 'home', cal: 'month', day: today(), tasks: 'list', tcat: '', done: false, money: 'sum', month: today().slice(0, 7), scope: '', q: '', debt: 'in', tag: '', nk: '', nq: '', scat: '', sl: '', pick: null, pday: today(), ik: '', ist: '', icat: '', itx: '' };
+const S = { page: 'home', cal: 'month', day: today(), tasks: 'list', tcat: '', done: false, money: 'sum', month: today().slice(0, 7), scope: '', q: '', debt: 'in', tag: '', nk: '', nq: '', scat: '', sl: '', pick: null, pday: today(), ik: '', ist: '', icat: '', itx: '', xtag: '', xall: '' };
 const PAGES = { home: ['الرئيسية', 'home'], cal: ['المواعيد', 'cal'], tasks: ['المهام', 'task'], money: ['المال', 'money'], plan: ['خطة اليوم', 'route'], ideas: ['الأفكار', 'bulb'], debts: ['السلف والديون', 'debt'], shop: ['المشتريات', 'shop'], notes: ['المذكرات', 'note'], set: ['الإعدادات', 'gear'] };
 const set = o => { Object.assign(S, o); render(); };
 const tabs = (label, key, list, more) => h('div', { class: 'tabs', role: 'group', 'aria-label': label }, list.map(([k, t, i]) => h('button', { type: 'button', 'aria-pressed': String(S[key] === k), onclick: () => set({ [key]: k, ...(more || {}) }) }, i && ic(i), t)));
@@ -2746,10 +2808,18 @@ function mSum() {
       h('div', {},
         h('div', { class: 'hero' }, h('span', {}, 'الصافي'), h('b', { class: v.net < 0 ? 'bad' : '' }, M(v.net)), h('div', {}, h('span', {}, h('i', { class: 'k in' }), 'دخل ', h('b', {}, M(v.in))), h('span', {}, h('i', { class: 'k out' }), 'مصروف ', h('b', {}, M(v.out))))),
         S.scope !== 'me' && s.n > 0 && sec('البيع', linkBtn('كل المبيعات', () => set({ money: 'sale' })), h('div', { class: 'box' }, kv(Core.count(s.n, 'عملية بيع واحدة', 'عمليتا بيع', 'عمليات بيع', 'عملية بيع'), s.sales), kv('تكلفتها', s.cost), s.fx !== 0 && kv('ربح الصرف', s.fx), kv('ربح البيع', s.profit, 'tot'))),
-        sec('أين ذهب المصروف', null, top.length ? h('div', { class: 'box bars' }, top.map(([k, n]) => h('div', { class: 'bar' }, h('span', {}, ic(catIcon(k)), k), h('b', {}, M(n)), h('u', {}, h('i', { style: 'width:' + Math.max(1, n / top[0][1] * 100) + '%' }))))) : h('p', { class: 'blank box' }, 'لا مصروف مسجل في هذا الشهر.'))),
+        sec('أين ذهب المصروف', null, top.length ? h('div', { class: 'box bars' }, top.map(([k, n]) => h('div', { class: 'bar' }, h('span', {}, ic(catIcon(k)), k), h('b', {}, M(n)), h('u', {}, h('i', { style: 'width:' + Math.max(1, n / top[0][1] * 100) + '%' }))))) : h('p', { class: 'blank box' }, 'لا مصروف مسجل في هذا الشهر.')), tagSums()),
       h('div', {},
         sec('آخر 6 أشهر', null, h('div', { class: 'box' }, chart(months))),
         sec('ما تملكه الآن', null, h('div', { class: 'box' }, kv('في المحافظ', W.wallets), W.stock > 0 && kv('بضاعة لم تُبع، بتكلفتها', W.stock), kv('لي عند الناس', W.in), kv('عليّ للناس', -W.out), kv('المجموع', W.all, 'tot')))))];
+}
+/** مجموع المصروف لكل وسم في الشهر المعروض. الوسم الأب يشمل توابعه. */
+const outWith = (tag, all) => D().g.tx.filter(x => x.kind === 'out' && Core.tagIn(x.tags, tag) && (all || x.date.slice(0, 7) === S.month));
+const sumOf = l => Core.r2(l.reduce((a, x) => a + (D().b.vals[x.id] || 0), 0));
+const tagBars = (l, top) => h('div', { class: 'box bars' }, l.map(([t, n, go]) => h('button', { type: 'button', class: 'bar', onclick: go }, h('span', {}, ic('tag'), t), h('b', {}, M(n)), h('u', {}, h('i', { style: 'width:' + Math.max(1, n / top * 100) + '%' })))));
+function tagSums() {
+  const l = TAGS.tx.tree().map(t => [t.name, sumOf(outWith(t.name).filter(x => !S.scope || (x.scope === 'biz' ? 'biz' : 'me') === S.scope)), () => set({ money: 'tx', xtag: t.name, xall: '', q: '' })]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 7);
+  return l.length > 0 && secI('حسب الوسوم', 'tags', linkBtn('تعديل الوسوم', () => openTags('tx')), tagBars(l, l[0][1]), h('p', { class: 'foot soft sm' }, 'المصروف الذي له وسمان يُحسب في كل منهما.'));
 }
 /** أعمدة الدخل والمصروف لكل شهر، مع القيم عند المرور أو اللمس، وجدول بالأرقام. */
 function chart(list) {
@@ -2761,18 +2831,22 @@ function chart(list) {
     h('details', {}, h('summary', {}, 'عرض الأرقام'), h('table', {}, h('tr', {}, ['الشهر', 'دخل', 'مصروف', 'صافي'].map(t => h('th', {}, t))), list.map(x => h('tr', {}, h('td', {}, name(x.m)), [x.in, x.out, x.in - x.out].map(n => h('td', {}, '\u2066' + Core.num(n) + '\u2069'))))))];
 }
 function mTx() {
-  const { g, b } = D(), q = Core.fold(S.q), P = S.month, rows = [];
-  const put = (date, c, title, sub, v, fn, icon, text) => { if (q ? Core.fold(title + ' ' + sub).includes(q) : date.slice(0, 7) === P) rows.push({ date, c, el: () => h('button', { type: 'button', class: 'ln', onclick: fn }, h('span', { class: 'm' }, ic(icon)), h('span', { class: 'b' }, h('span', { class: 'ttl' }, title), h('span', { class: 'sub2' }, sub)), h('span', { class: 't' }, text ? h('b', { class: 'amt' }, text) : signed(v))) }); };
+  const { g, b } = D(), q = Core.fold(S.q), P = S.month, rows = [], tree = TAGS.tx.tree(); if (S.xtag && !g.tx.some(x => Core.tagIn(x.tags, S.xtag))) S.xtag = '';
+  const tag = q ? '' : S.xtag, all = !!(tag && S.xall), top = tree.find(t => t.name === S.xtag.split('/')[0]), chip = (t, label) => h('button', { type: 'button', 'aria-pressed': String(S.xtag === t || (!!t && !t.includes('/') && S.xtag.startsWith(t + '/'))), onclick: () => set({ xtag: t }) }, label);
+  const put = (date, c, title, sub, v, fn, icon, text) => { if (q ? Core.fold(title + ' ' + sub).includes(q) : all || date.slice(0, 7) === P) rows.push({ date, c, el: () => h('button', { type: 'button', class: 'ln', onclick: fn }, h('span', { class: 'm' }, ic(icon)), h('span', { class: 'b' }, h('span', { class: 'ttl' }, title), h('span', { class: 'sub2' }, sub)), h('span', { class: 't' }, text ? h('b', { class: 'amt' }, text) : signed(v))) }); };
   const cur = id => curOf(id);
-  g.tx.forEach(x => { const c = x.w ? cur(x.w) : 'DZD', f = x.kind !== 'move' && c !== 'DZD' ? M(x.amount, c) : '';
+  g.tx.forEach(x => { if (isPart(x) || (tag && !(x.kind === 'out' && Core.tagIn(x.tags, tag)))) return; const c = x.w ? cur(x.w) : 'DZD', cut = partsOf(x.id).length > 0, f = x.kind !== 'move' && !cut && c !== 'DZD' ? M(x.amount, c) : '';
     if (x.kind === 'move') { const c2 = cur(x.w2), fx = b.gains[x.id]; put(x.date, x.c, x.note || (c !== 'DZD' || c2 === 'DZD' ? 'تحويل' : 'شحن ' + c2), wName(x.w) + ' إلى ' + wName(x.w2) + (c !== c2 && x.amount2 ? '، بسعر ' + Core.num(c === 'DZD' ? x.amount / x.amount2 : x.amount2 / x.amount) : '') + (fx ? '، ربح الصرف ' + M(fx) : ''), 0, () => formTx(x), 'swap', M(c2 !== 'DZD' ? x.amount2 : x.amount, c2 !== 'DZD' ? c2 : c)); }
-    else put(x.date, x.c, x.note || x.cat || (x.kind === 'in' ? 'دخل' : 'مصروف'), [x.note && x.cat, wName(x.w), f, x.scope === 'biz' && 'تجارة'].filter(Boolean).join('، '), (x.kind === 'in' ? 1 : -1) * (b.vals[x.id] || 0), () => formTx(x), x.cat ? catIcon(x.cat) : x.kind); });
-  g.sale.forEach(s => { if (s.sold) put(s.date, s.c, 'بيع ' + s.item, [s.who, 'سعره ' + M(s.price)].filter(Boolean).join('، '), Core.r2(s.price - b.costs[s.id]), () => formSale(s), 'tag'); });
-  b.debts.forEach(d => { if (d.rec.t === 'debt') put(d.date, d.rec.c, (d.dir === 'in' ? 'سلفة إلى ' : 'سلفة من ') + d.who, 'لا تُحسب دخلا ولا مصروفا', 0, () => openDebt(d.id), 'debt', M(d.amount, d.cur)); d.pays.forEach(p => put(p.date, p.c, 'دفعة ' + (d.dir === 'in' ? 'من ' : 'إلى ') + d.who, [wName(p.w), p.note].filter(Boolean).join('، '), 0, () => openDebt(d.id), 'debt', M(p.amount, d.cur))); });
+    else put(x.date, x.c, x.note || x.cat || (x.kind === 'in' ? 'دخل' : 'مصروف'), [x.note && x.cat, walsOf(x), f, x.scope === 'biz' && 'تجارة', tagText(x)].filter(Boolean).join('، '), (x.kind === 'in' ? 1 : -1) * valOf(x), () => formTx(x), x.cat ? catIcon(x.cat) : x.kind); });
+  if (!tag) g.sale.forEach(s => { if (s.sold) put(s.date, s.c, 'بيع ' + s.item, [s.who, 'سعره ' + M(s.price)].filter(Boolean).join('، '), Core.r2(s.price - b.costs[s.id]), () => formSale(s), 'tag'); });
+  if (!tag) b.debts.forEach(d => { if (d.rec.t === 'debt') put(d.date, d.rec.c, (d.dir === 'in' ? 'سلفة إلى ' : 'سلفة من ') + d.who, 'لا تُحسب دخلا ولا مصروفا', 0, () => openDebt(d.id), 'debt', M(d.amount, d.cur)); d.pays.forEach(p => put(p.date, p.c, 'دفعة ' + (d.dir === 'in' ? 'من ' : 'إلى ') + d.who, [wName(p.w), p.note].filter(Boolean).join('، '), 0, () => openDebt(d.id), 'debt', M(p.amount, d.cur))); });
   rows.sort((x, y) => y.date.localeCompare(x.date) || y.c - x.c);
   const days = [...new Set(rows.slice(0, 300).map(r => r.date))];
-  return [search('q', 'ابحث في كل العمليات'), !q && monthBar(), rows.length ? days.map(d => h('section', { class: 'sec tight' }, h('h2', { class: 'dayh' }, Core.dayAr(d, d.slice(0, 4) !== today().slice(0, 4))), sheet(rows.filter(r => r.date === d).map(r => r.el())))) : empty(q ? 'لا عملية تطابق بحثك.' : 'لا عمليات في هذا الشهر.', !q && 'عملية جديدة', () => formTx()),
-    rows.length > 0 && h('p', { class: 'foot soft sm' }, 'المبلغ الظاهر أمام البيع هو ربحه.')];
+  const kids = tag && !tag.includes('/') && top ? top.kids.map(k => [k.name, sumOf(outWith(tag + '/' + k.name, all)), () => set({ xtag: tag + '/' + k.name })]).filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]) : [];
+  return [search('q', 'ابحث في كل العمليات'), !q && tree.length > 0 && [h('div', { class: 'chips' }, chip('', 'كل العمليات'), h('button', { type: 'button', class: 'add', onclick: () => openTags('tx') }, ic('pen'), 'تعديل الوسوم'), tree.map(t => chip(t.name, '#' + t.name))), top && top.kids.length > 0 && h('div', { class: 'chips kids' }, h('button', { type: 'button', 'aria-pressed': String(S.xtag === top.name), onclick: () => set({ xtag: top.name }) }, 'كل ' + top.name), top.kids.map(k => chip(top.name + '/' + k.name, k.name)))],
+    tag && tabs('المدة', 'xall', [['', 'شهر واحد', 'cal'], ['1', 'كل الأشهر', 'hist']]), !q && !all && monthBar(),
+    tag && h('div', { class: 'hero' }, h('span', {}, 'مصروف #' + tag.replace('/', ' / ') + (all ? ' منذ البداية' : '')), h('b', {}, M(sumOf(outWith(tag, all)))), h('small', { class: 'soft' }, rows.length ? Core.count(rows.length, 'مصروف واحد', 'مصروفان', 'مصاريف', 'مصروفا') : 'لا مصاريف')), kids.length > 0 && h('div', { class: 'tagk' }, tagBars(kids, kids[0][1])), rows.length ? days.map(d => h('section', { class: 'sec tight' }, h('h2', { class: 'dayh' }, Core.dayAr(d, d.slice(0, 4) !== today().slice(0, 4))), sheet(rows.filter(r => r.date === d).map(r => r.el())))) : empty(q ? 'لا عملية تطابق بحثك.' : tag ? 'لا مصروف بهذا الوسم في هذا الشهر.' : 'لا عمليات في هذا الشهر.', !q && !tag && 'عملية جديدة', () => formTx()),
+    rows.length > 0 && !tag && h('p', { class: 'foot soft sm' }, 'المبلغ الظاهر أمام البيع هو ربحه.')];
 }
 const search = (key, label) => h('input', { class: 'search', type: 'search', id: 's-' + key, placeholder: label, 'aria-label': label, value: S[key], oninput: e => { S[key] = e.target.value; const at = e.target.selectionStart; render(); const i = $('s-' + key); i.focus(); try { i.setSelectionRange(at, at); } catch (x) { /* نوع لا يدعمه */ } } });
 function mSale() {
@@ -2835,7 +2909,7 @@ function vSet() {
   const doLink = () => { if (!Store.connect(link.value)) { lerr.textContent = 'هذا ليس رابطا خاصا. انسخه كاملا من قائمة «دفتري» في جدول Google.'; return; } location.reload(); };
   const swt = (t, v, fn, sub) => { const f = F.sw(t, v, sub); f.el.addEventListener('input', () => fn(f.get(), f.el)); return f.el; };
   const cats = (t, key) => { const i = h('textarea', { rows: 6, value: s[key].join('\n'), 'aria-label': t, onchange: e => { const l = [...new Set(e.target.value.split('\n').map(x => x.trim()).filter(Boolean))]; if (l.length) save({ [key]: l }, 'حُفظت التصنيفات.'); else e.target.value = s[key].join('\n'); } }); return field(t, i); };
-  const wsel = (t, key) => { const f = F.sel(t, s[key], wOpts(s[key], w => w.cur === 'DZD')); f.input.addEventListener('change', () => save({ [key]: f.get() })); return f.el; };
+  const wsel = (t, key) => { const f = F.wal(t, s[key], wOpts(s[key], w => w.cur === 'DZD')); f.input.addEventListener('change', () => save({ [key]: f.get() })); return f.el; };
   const urg = F.num('المهمة عاجلة قبل موعدها بكم يوم؟', s.urg), hour = F.time('ساعة تنبيهات الصباح', s.hour); urg.input.addEventListener('change', () => { const v = urg.get(); if (v >= 0 && v <= 60) save({ urg: Math.floor(v) }); else urg.set(s.urg); }); hour.input.addEventListener('change', () => { if (hour.get()) save({ hour: hour.get() }); });
   const wk = s.wk || {}, wd = F.sel('الملخص الأسبوعي', wk.off ? '' : String(wk.d), [['', 'لا ترسله'], ...Core.DAYS.map((t, i) => [String(i), 'كل ' + t.replace(/^ال/, '')])]), wh = F.time('ساعة الملخص', wk.h || '20:00'), saveWk = () => { if (wh.get()) save({ wk: { d: +(wd.get() || wk.d || 0), h: wh.get(), off: wd.get() === '' ? 1 : 0 } }); }; wd.input.addEventListener('change', saveWk); wh.input.addEventListener('change', saveWk); wh.el.hidden = !!wk.off;
   const clock = t => Core.when(Core.iso(t), today()) + ' ' + Core.hm(t);
