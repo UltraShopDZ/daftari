@@ -1,5 +1,5 @@
 /* يفتح دفتري دون اتصال، ويعرض التنبيهات. */
-const V = 'df-98d10ec8c8', FONTS = 'df-fonts', PUSH = 'df-push';
+const V = 'df-dfc2601e05', FONTS = 'df-fonts', PUSH = 'df-push';
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 /* الصفحة وحدها شرط، فلا يمنع تعثر أيقونة على شبكة ضعيفة حفظ دفتري */
 const bring = async (c, f) => { const x = await fetch(new Request(f, { cache: 'reload' })); if (!x.ok) throw new Error(f + ' ' + x.status); await c.put(f, x); };
